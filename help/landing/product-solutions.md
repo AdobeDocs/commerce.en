@@ -41,6 +41,10 @@ This badge identifies documentation related to [Adobe Commerce on Cloud](https:/
 >
 >Unless otherwise noted, this also includes self-hosted projects based on the Magento Open Source code base.
 
+#### [!BADGE Roadmap]{type=Neutral tooltip="Coming soon"}
+
+This badge identifies documentation for features that are planned for future release. These features are currently in development or planning stages and are not yet available for general use. The roadmap badge helps customers understand what capabilities are coming and plan accordingly for future implementations.
+
 ### Rules
 
 Use these rules to understand what content applies to each Adobe Commerce solution:
