@@ -1,9 +1,8 @@
 ---
 title: Integration Limits and Boundaries
-description: Learn scope limits for third-party catalogs, auto-fix coverage, crawling prerequisites, enterprise scale considerations, and restricted beta access constraints for Adobe Brand Visibility with Commerce.
+description: Learn limits for connecting Adobe Commerce or third-party catalogs to [!DNL Adobe Brand Visibility] through [!DNL Adobe Commerce Optimizer].
 role: Admin, User, Leader
 recommendations: noCatalog
-badgePaas: label="PaaS only" type="Informative" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."
 ---
 # Integration limits and boundaries
 
@@ -11,16 +10,17 @@ badgePaas: label="PaaS only" type="Informative" url="https://experienceleague.ad
 >
 >Access to this integration is restricted. Contact your Technical Account Manager for details.
 
-Use this topic to set expectations for what the [!DNL Adobe Commerce] and [!DNL Adobe Brand Visibility] integration can automate, where you remain responsible, and which constraints are still evolving.
+Use this topic to understand what the [!DNL Adobe Brand Visibility] integration can automate for Adobe Commerce and third-party catalogs, and where your team remains responsible.
 
-## Third-party catalog limitations {#third-party-catalog}
+## Third-party catalog workflow {#third-party-catalog}
 
-When the catalog **does not** live in [!DNL Adobe Commerce]:
+When a third-party commerce platform is the catalog system of record, [!DNL Adobe Commerce Optimizer] acts as an intermediary:
 
-- Adobe Brand Visibility can still identify issues and suggest improvements using mirrored or imported catalog data, depending on your setup.
-- **Direct auto-fix** into the merchant's commerce platform is not the same as writing into the merchant's source catalog. You may need a mirror catalog, export/import, or partner automation to apply changes.
+- Send the product catalog from the third-party platform to [!DNL Adobe Commerce Optimizer] so [!DNL Adobe Brand Visibility] can analyze it and surface opportunities.
+- When you deploy catalog enrichments, [!DNL Adobe Commerce Optimizer] stores the optimized values and emits update events. It does not write those updates directly to the third-party platform.
+- Configure the third-party integration to receive events from [!DNL Adobe Commerce Optimizer], retrieve the optimized catalog data, and synchronize it to the source platform. The storefront reflects catalog enrichments after that synchronization.
 
-For Commerce-hosted catalogs, approved name and description updates go to the Commerce system of record. See [Use Adobe Brand Visibility with Adobe Commerce](get-started/use-llmo-with-commerce.md).
+When [!DNL Adobe Commerce] is the catalog source, approved catalog enrichments can be applied to the Commerce catalog. For details, see [Use Adobe Brand Visibility with a commerce catalog](get-started/use-abv-with-commerce.md).
 
 ## Scale and technical limits {#scale-limits}
 
@@ -33,5 +33,5 @@ Meaningful catalog and PDP insights assume that LLM-relevant **bots can access**
 ## Related topics
 
 - [Integration overview](overview.md)
-- [Connect Adobe Commerce to Adobe Brand Visibility](get-started/connect-to-llmo.md)
-- [Use Adobe Brand Visibility with Adobe Commerce](get-started/use-llmo-with-commerce.md)
+- [Connect Adobe Commerce to Adobe Brand Visibility](get-started/connect-to-abv.md)
+- [Use [!DNL Adobe Brand Visibility] with a commerce catalog](get-started/use-abv-with-commerce.md)

@@ -1,11 +1,10 @@
 ---
-title: Integrate [!DNL Adobe Commerce] with [!DNL Adobe Brand Visibility]
-description: Connect [!DNL Adobe Commerce] to [!DNL Adobe Brand Visibility] to monitor catalog signals in LLMs and deploy approved catalog optimizations.
+title: Integrate commerce catalogs with [!DNL Adobe Brand Visibility]
+description: Learn how to connect Adobe Commerce or a third-party commerce catalog to [!DNL Adobe Brand Visibility] and deploy approved optimizations.
 role: Admin, User, Leader
 recommendations: noCatalog
-badgePaas: label="PaaS only" type="Informative" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."
 ---
-# Integrate [!DNL Adobe Commerce] with [!DNL Adobe Brand Visibility]
+# Integrate commerce catalogs with [!DNL Adobe Brand Visibility]
 
 >[!IMPORTANT]
 >
@@ -13,21 +12,21 @@ badgePaas: label="PaaS only" type="Informative" url="https://experienceleague.ad
 
 [!DNL Adobe Brand Visibility] is an enterprise solution that helps brands monitor, analyze, and optimize how their content appears in answers from large language models (LLMs) and AI assistants. As shoppers increasingly use AI tools for research and product discovery, Adobe Brand Visibility helps ensure that your brand and catalog are cited accurately and surfaced in context.
 
-This guide describes how **[!DNL Adobe Commerce]** fits into that workflow when your product catalog is stored in Commerce. You'll learn what capabilities become available, what configuration is required, and how deployed optimizations behave in the Admin and across ingestion channels.
+You can connect an [!DNL Adobe Commerce] catalog or send a third-party commerce catalog to [!DNL Adobe Commerce Optimizer]. [!DNL Adobe Commerce Optimizer] provides catalog data to [!DNL Adobe Brand Visibility] and, for third-party catalogs, stores approved catalog enrichments for your commerce platform to retrieve and sync. Your third-party platform remains the source of truth. Product detail page (PDP) optimizations are delivered to the merchant storefront through Optimize at Edge.
 
 >[!NOTE]
 >
->[!DNL Adobe Brand Visibility] is a standalone Adobe solution. Core monitoring and opportunity workflows do not require [!DNL Adobe Experience Manager] (AEM) or other Adobe applications. Commerce-specific deploy actions apply only when your catalog is connected to Adobe Brand Visibility and you choose to push approved changes into [!DNL Adobe Commerce].
+>[!DNL Adobe Brand Visibility] is a standalone Adobe solution. Core monitoring and opportunity workflows do not require [!DNL Adobe Experience Manager] (AEM) or other Adobe applications. Catalog deploy behavior depends on your source: approved updates can be applied to an [!DNL Adobe Commerce] catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve. PDP optimizations are delivered to the storefront through Optimize at Edge.
 
 ## What the integration enables {#what-integration-enables}
 
-Connecting Adobe Brand Visibility to your [!DNL Adobe Commerce] catalog lets you move from broad content insights to **catalog-aware** recommendations:
+Connecting a commerce catalog to [!DNL Adobe Brand Visibility] lets you move from broad content insights to **catalog-aware** recommendations:
 
 - **Identify** gaps and inconsistencies in catalog data–such as titles, descriptions, and structured signals–that affect how LLMs interpret your products.
 - **Review** suggested improvements with supporting context, including justifications and before-and-after comparisons.
-- **Deploy** selected optimizations—such as product name and description updates—directly to the Commerce catalog ensuring that Admin workflows, grids, and storefront-facing data stay aligned.
+- **Deploy** selected catalog optimizations to the connected catalog workflow. Updates for an [!DNL Adobe Commerce] source can be applied to its catalog; updates for a third-party source are stored in [!DNL Adobe Commerce Optimizer] for synchronization to that platform.
 
-When the catalog source is [!DNL Adobe Commerce], Adobe can support the full end-to-end workflow: automatically identifying opportunities, suggesting changes, and applying approved fixes. For catalogs that originate outside Commerce, Adobe Brand Visibility can still analyze and suggest improvements, but applying changes depends on your integration model (for example, a mirrored catalog or manual updates). See [Integration limits and boundaries](boundaries-limits.md).
+When [!DNL Adobe Commerce] is the catalog source, approved catalog updates can be applied to the Commerce catalog. For a third-party source, [!DNL Adobe Commerce Optimizer] is the intermediary: it receives the catalog feed and stores approved catalog enrichments, which your platform retrieves and synchronizes. See [Integration limits and boundaries](boundaries-limits.md).
 
 ## Who this is for {#who-this-is-for}
 
@@ -36,10 +35,10 @@ When the catalog source is [!DNL Adobe Commerce], Adobe can support the full end
 
 ## Prerequisites {#prerequisites}
 
-The following prerequisites apply when you have **access** to the Adobe Commerce integration with Adobe Brand Visibility. Contact your Technical Account Manager for details.
+The following prerequisites apply when you have **access** to the commerce catalog integration with Adobe Brand Visibility. Contact your Technical Account Manager for details.
 
 - Your storefront can be crawled by LLM-oriented and agentic bots where this crawl capability is part of your Adobe Brand Visibility measurement and optimization strategy (a general prerequisite for catalog-aware insights).
-- For Commerce-backed deploy workflows, required Commerce services and catalog connectivity are enabled and healthy. Task-level setup is described in [Connect Adobe Commerce to Adobe Brand Visibility](get-started/connect-to-llmo.md).
+- For an [!DNL Adobe Commerce] catalog, required Commerce services and catalog connectivity must be enabled and healthy. For a third-party catalog, configure a feed to [!DNL Adobe Commerce Optimizer] and an integration that can retrieve and synchronize catalog updates. See the [third-party commerce workflow](#third-party-commerce-workflow) and [connection instructions](get-started/connect-to-abv.md) for the applicable setup.
 
 You should also understand how data moves between systems:
 
@@ -49,23 +48,34 @@ Conceptually, catalog optimizations follow two patterns (your project may use on
 
 | Direction | Purpose |
 | --- | --- |
-| **Commerce catalog -> Adobe Brand Visibility** | Catalog and URL signals feed opportunities and suggestions in the Adobe Brand Visibility UI. |
-| **Adobe Brand Visibility -> Commerce** | After you approve a deploy action, updates to product name and description are written to the main Commerce catalog so that both the Admin and storefront reflect the optimized values. |
+| **Commerce catalog -> Adobe Brand Visibility** | An [!DNL Adobe Commerce] catalog or a third-party catalog feed through [!DNL Adobe Commerce Optimizer] provides product and URL data for opportunities and suggestions. |
+| **Adobe Brand Visibility -> catalog and storefront** | Approved catalog updates can be applied to an [!DNL Adobe Commerce] catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve. Optimize at Edge delivers PDP optimizations to AI agents at the storefront. |
 
 ### [!DNL Adobe Commerce] compared with third-party catalogs {#commerce-vs-third-party}
 
 | Catalog source | Typical Adobe Brand Visibility coverage |
 | --- | --- |
 | **[!DNL Adobe Commerce]** | Strong support for identification and suggestions, plus deploy of approved catalog field updates you configure. |
-| **Third-party commerce** | Identification and suggestions are supported; automated deploy into the merchant system depends on exporting, mirroring, or partner workflows rather than direct writes to the merchant's source catalog. |
+| **Third-party commerce** | [!DNL Adobe Commerce Optimizer] receives the catalog feed and stores approved catalog enrichments. The third-party platform retrieves the optimized data from [!DNL Adobe Commerce Optimizer] and synchronizes it to its source catalog. |
+
+### Third-party commerce workflow {#third-party-commerce-workflow}
+
+When a third-party commerce platform is the source of truth, [!DNL Adobe Commerce Optimizer] can receive a product catalog feed and provide a path for reviewing and synchronizing catalog optimizations:
+
+1. Send the product catalog from the third-party platform to [!DNL Adobe Commerce Optimizer]. It stores the ingested catalog data and makes catalog and PDP opportunities available in [!DNL Adobe Brand Visibility]. The third-party platform remains the catalog system of record.
+1. Review and deploy the opportunities in [!DNL Adobe Brand Visibility]. Optimize at Edge delivers PDP optimizations to AI agents at the merchant's storefront. Catalog optimizations are stored in [!DNL Adobe Commerce Optimizer], not written directly to the third-party platform.
+1. Configure the third-party platform to subscribe to update events from [!DNL Adobe Commerce Optimizer] and retrieve optimized catalog data when it emits an event for a catalog optimization.
+1. Sync the retrieved catalog updates to the third-party platform so the storefront can display the optimized catalog data.
+
+This flow requires an integration that can receive events from [!DNL Adobe Commerce Optimizer] and retrieve catalog updates. The third-party platform remains the source of truth for its storefront catalog.
 
 ## Catalog Agent, Storefront MCP, and Adobe Brand Visibility {#catalog-agent-and-mcp}
 
-Your [!DNL Adobe Commerce] **product catalog** is the system of record for product data: names, descriptions, attributes, pricing, and inventory. To power AI-assisted discovery and optimization, **Adobe Commerce Storefront MCP** (Model Context Protocol) is a structured interface between your live Commerce catalog data and Adobe AI experiences.
+For an [!DNL Adobe Commerce] integration, the Commerce catalog is the system of record for product data. For a third-party integration, the third-party platform remains the system of record and sends catalog data to [!DNL Adobe Commerce Optimizer]. The **Adobe Commerce Storefront MCP** (Model Context Protocol) provides a structured interface to Commerce catalog data for Adobe AI experiences.
 
-**Catalog Agent** sits on top of the Storefront MCP. Catalog Agent enables [!DNL Adobe Brand Visibility] to query, enrich, and act on catalog and PDP context by identifying gaps, proposing improvements, and deploying changes when you approve them. Those capabilities surface in Adobe Brand Visibility workflows described in [Use Adobe Brand Visibility with Adobe Commerce](get-started/use-llmo-with-commerce.md).
+**Catalog Agent** enables [!DNL Adobe Brand Visibility] to query catalog and PDP context, identify gaps, and propose improvements. Approved catalog enrichments follow the connected catalog workflow: they can be applied to [!DNL Adobe Commerce] or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve. These capabilities are described in [Use Adobe Brand Visibility with a commerce catalog](get-started/use-abv-with-commerce.md).
 
-## How Catalog Agent improves Commerce for LLMs {#catalog-agent-optimizations}
+## How Catalog Agent improves catalog data for LLMs {#catalog-agent-optimizations}
 
 Catalog Agent addresses discoverability through two complementary optimizations: product detail page enrichment and product catalog enrichment.
 
@@ -77,12 +87,12 @@ After you deploy, spot-check the live product page to confirm the shopping exper
 
 ### Product catalog enrichment {#catalog-enrichment-overview}
 
-**Product catalog enrichment** suggests clearer **product names** and **product descriptions** where copy is thin, vague, or inconsistent. Each suggestion includes context so your team can decide what to change. When you approve an update, it can be applied to your [!DNL Adobe Commerce] catalog so the Admin, storefront, and other experiences that use those fields reflect the same wording.
+**Product catalog enrichment** suggests clearer **product names** and **product descriptions** where copy is thin, vague, or inconsistent. Each suggestion includes context so your team can decide what to change. Approved updates are applied to an [!DNL Adobe Commerce] catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party commerce platform to retrieve and synchronize.
 
-Because those fields live in Commerce, improving a name or description once can benefit every channel that reads that product data (depending on how and when your systems refresh).
+After updates reach the source catalog, every channel that reads those product fields can use the improved content. For third-party catalogs, this depends on how and when your platform retrieves updates from [!DNL Adobe Commerce Optimizer].
 
 ## Related topics {#related-topics}
 
-- [Connect Adobe Commerce to Adobe Brand Visibility](get-started/connect-to-llmo.md)
-- [Use Adobe Brand Visibility with Adobe Commerce](get-started/use-llmo-with-commerce.md)
+- [Connect Adobe Commerce to Adobe Brand Visibility](get-started/connect-to-abv.md)
+- [Use [!DNL Adobe Brand Visibility] with a commerce catalog](get-started/use-abv-with-commerce.md)
 - [Integration limits and boundaries](boundaries-limits.md)

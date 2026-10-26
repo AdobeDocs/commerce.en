@@ -1,6 +1,6 @@
 ---
 title: Product Detail Page Enrichment
-description: Learn how Adobe Brand Visibility identifies product pages where catalog data is hidden from AI agents and how to recover that visibility using edge-based optimization and product catalog insights powered by Adobe Commerce.
+description: Learn how [!DNL Adobe Brand Visibility] uses catalog data connected through [!DNL Adobe Commerce Optimizer] to identify product page details hidden from AI agents and deliver edge-based optimizations.
 feature: Opportunities
 autotag-review: '2026-05-15T17:46:41.487Z'
 TQID: 'https://experienceleague.adobe.com/l4hTGNNg1NW40ceI00P41KZBSGcqmr-t1RWM-NXtRV4'
@@ -24,7 +24,7 @@ topic_v2:
 
 AI agents can only recommend products they can fully understand. On most commerce storefronts, product pages are designed for human shoppers. As such, these products rely on JavaScript-rendered tabs, expandable panels, shopping wizards, interactive modals and links to surface product variants, specifications and features. AI agents do not parse through the depths of the Product Detail Page, which means this rich product data is never seen by the LLM crawlers that power AI-driven discovery,even when it is fully visible to human visitors.
 
-The Enrich Product Detail Pages opportunity identifies product pages in your Adobe Commerce catalog where this visibility gap exists. Powered by the Adobe Commerce Catalog, it compares what AI agents can access on the storefront against the full product data available in your catalog and surfaces all the attributes, variants, and the depth of your product characteristics which are missing from the AI agent view.
+The Enrich Product Detail Pages opportunity identifies product pages where AI agents cannot access all the product details available in the connected catalog. Catalog data can come from [!DNL Adobe Commerce] or a third-party commerce platform through [!DNL Adobe Commerce Optimizer]. The opportunity compares the storefront content available to AI agents with the catalog data and surfaces missing attributes, variants, and product characteristics.
 
 It surfaces the following key metrics at a glance:
 
@@ -37,13 +37,13 @@ This opportunity can be optimized by using [Optimize at Edge](https://experience
 
 ## How it works
 
-The Adobe Commerce Catalog Agent reads your full product catalog data including: variants, deeper product relationships, attributes, facets, category metadata and all product characteristics. It then compares the data against what is actually accessible to AI agents on the corresponding storefront PDP. Pages where catalog data is hidden from AI crawlers are surfaced in the **URLs with suggestions** table, prioritized by agentic traffic volume.
+Catalog Agent reads the product data available through [!DNL Adobe Commerce Optimizer], including variants, product relationships, attributes, facets, category metadata, and other product characteristics. It compares this data with what AI agents can access on the corresponding storefront PDP. Pages with catalog data hidden from AI crawlers appear in the **URLs with suggestions** table, prioritized by agentic traffic volume.
 
 For each affected product page, Adobe Brand Visibility provides:
 
 - **AI Analysis preview** — A full lis of the which catalog information which is missing from the AI agent view and why they matter for LLM-driven product discovery, including a list of recoverable data points such as product variants, size options, material specifications, and compatibility details among others.
 
-The fix is applied using [Optimize at Edge](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/resources/optimize-at-edge/overview#what-is-optimize-at-edge) — Adobe's edge-based deployment capability that serves a fully pre-rendered, AI-friendly HTML snapshot to LLM user agents at the CDN layer. This recovers all previously hidden catalog data (including product variants, technical specifications, and feature details) without touching your Commerce catalog or human visible storefront UI.
+The fix uses [Optimize at Edge](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/resources/optimize-at-edge/overview#what-is-optimize-at-edge), Adobe's edge-based deployment capability. It serves a pre-rendered, AI-friendly HTML snapshot to LLM user agents at the CDN layer, without changing the source catalog or the storefront experience for human visitors.
 
 ![URLs with suggestions table](/help/dashboards/opportunities/assets/enrich-product-detail-pages-suggestions.png)
 
@@ -65,9 +65,9 @@ The optimization is delivered exclusively to AI user agents via the CDN edge lay
 
 >[!NOTE]
 >
->Deploying optimizations requires (1) connecting Adobe Brand Visibility to Adobe Commerce and (2) completing the Optimize at Edge onboarding process.
+>Deploying optimizations requires a catalog connection and completed Optimize at Edge onboarding. Connect an [!DNL Adobe Commerce] catalog through its integration setup. For a third-party catalog, send the catalog to [!DNL Adobe Commerce Optimizer] as described in the [integration overview](overview.md#third-party-commerce-workflow).
 
-If your Commerce instance is not yet connected to Adobe Brand Visibility, you will be directed to the connection setup before enrichments can be applied.
+If the catalog connection is not configured, the UI directs you to complete setup before you deploy enrichments.
 
 If you have not yet onboarded, clicking **Deploy optimizations** will direct you to the onboarding process. For full details on how Optimize at Edge works, supported CDN providers, and the onboarding process, see the [Optimize at Edge](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/resources/optimize-at-edge/overview#what-is-optimize-at-edge) page.
 
@@ -87,7 +87,7 @@ Commerce storefronts are built for human shoppers. Product characteristics, vari
 
 **What types of product data does this optimization recover?**
 
-The Catalog Agent recovers all product information available in your Adobe Commerce catalog that is not currently accessible on the storefront for AI agents. This includes product characters, relationships, variants (sizes, colors, configurations), technical specifications and attributes, compatibility details, category metadata, and facet values.
+Catalog Agent identifies product information available through [!DNL Adobe Commerce Optimizer] that AI agents cannot access on the storefront. This can include product relationships, variants (such as sizes, colors, and configurations), technical specifications, compatibility details, category metadata, and facet values.
 
 **Will this optimization affect my human visitors, SEO bots or storefront performance?**
 
@@ -95,8 +95,8 @@ No. Optimize at Edge targets only AI user agents. Human visitors and SEO bots re
 
 **Do I need to change my Commerce catalog, CMS, or involve developers?**
 
-No. The optimization is applied at the CDN edge layer and requires no changes to your Adobe Commerce catalog, no code deployments and no developer engagement. Once onboarded to Optimize at Edge, you can deploy and roll back enrichments in minutes directly from the Adobe Brand Visibility interface.
+No. PDP enrichment is applied at the CDN edge and does not change your source catalog or storefront experience for human visitors. After Optimize at Edge onboarding, you can deploy and roll back these optimizations from the Adobe Brand Visibility interface.
 
 **What happens if my product data changes after I deploy?**
 
-For the Enrich Product Detail Pages opportunity, Adobe Brand Visibility uses low cache TTL settings so that any product update in your Commerce catalog triggers a refresh within minutes. AI agents will always receive the most up-to-date product data available.
+For the Enrich Product Detail Pages opportunity, Adobe Brand Visibility uses low cache time-to-live (TTL) settings. Product updates become available to the optimization after the connected catalog data is refreshed through [!DNL Adobe Commerce Optimizer]. The refresh timing depends on your catalog synchronization workflow.

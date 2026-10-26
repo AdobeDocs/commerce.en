@@ -1,6 +1,6 @@
 ---
 title: Product Catalog Enrichment
-description: Learn how Adobe Brand Visibility identifies products with generic or technically dense descriptions and how to improve them using AI-generated narrative enrichments powered by Adobe Commerce.
+description: Learn how [!DNL Adobe Brand Visibility] enriches product names and descriptions from Adobe Commerce or third-party catalogs connected through [!DNL Adobe Commerce Optimizer].
 feature: Opportunities
 autotag-review: '2026-05-15T17:45:51.619Z'
 TQID: 'https://experienceleague.adobe.com/5ihGQ8L-37uWsZSDo4TVCUPBPqsqqQ5waGbH3VKPIig'
@@ -22,7 +22,7 @@ topic_v2:
 
 LLMs attempt to connect product attributes to real-world value, use cases, and shopper intent. When product names and descriptions fail to communicate that value clearly, your products are less likely to be cited, recommended, or surfaced in AI-driven discovery. That is because, AI agents reason through relationships, not raw data fields. A product listing with a name like "Coffee Grinder X200" and a description listing technical specs (motor wattage, grind settings etc.) gives an LLM very little to work with when a shopper asks for 'the best espresso grinder for a home barista'.
 
-The Product Catalog Enrichment opportunity identifies products in your Commerce catalog where names and descriptions are too generic, too technically dense or too ambiguous for LLMs to interpret accurately. Powered by Adobe Commerce, it generates narrative-driven, intent-rich enrichments for your product names and descriptions and applies them directly to your Commerce catalog with a single click.
+The Product Catalog Enrichment opportunity identifies products in the catalog connected to [!DNL Adobe Brand Visibility] where names and descriptions are too generic, too technical, or too ambiguous for large language models (LLMs) to interpret. Catalog Agent uses product data available through [!DNL Adobe Commerce Optimizer] to generate clearer, intent-rich suggestions. When you deploy an enrichment, it is applied to an [!DNL Adobe Commerce] catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party commerce platform to retrieve and synchronize.
 
 It surfaces two key metrics at a glance:
 
@@ -33,19 +33,19 @@ It surfaces two key metrics at a glance:
 
 >[!NOTE]
 >
->This opportunity is currently in Beta and can be activated by Adobe Commerce customers. Please reach out to your Account Manager to get access to the beta.
+>This opportunity is currently in beta. Contact your Account Manager to confirm access for your catalog integration.
 
 ## How it works
 
-The Adobe Commerce Catalog Agent reads your product catalog data and analyzes each product SKU — including all its technical attributes, category context, variants and existing name and description. It identifies products where the current name or description fails to communicate shopper-relevant value, and generates an enriched alternative that translates technical details into clear, intent-aligned language.
+Catalog Agent reads product data available through [!DNL Adobe Commerce Optimizer] and analyzes each SKU, including its technical attributes, category context, variants, and existing name and description. It identifies products where the current name or description fails to communicate shopper-relevant value, then generates an alternative that translates technical details into clear, intent-aligned language.
 
 For example, a product named *"Coffee Grinder X200"* with a description listing "18 grind settings, 450W motor" may be enriched to explain that 'The X200 delivers café-level espresso consistency because its 18-step grind system pairs with a high-torque motor for repeatable results at home'. Attributes like price and inventory are intentionally excluded from enrichment — the Catalog Agent focuses on value-driving attributes that explain what the product is, how it is used and why it matters to a shopper.
 
 Products with enrichment suggestions are surfaced in the **URLs with suggestions** table, prioritized by enrichment impact. For each identified product, Adobe Brand Visibility provides:
 
-- **Current Name** — The existing product name as it appears in your Adobe Commerce catalog.
+- **Current Name** — The existing product name in the connected catalog.
 - **Updated Name** — The AI-generated, value-driven product name that communicates shopper-relevant context and intent to LLMs.
-- **Current Description** — The existing product description as it appears in your Adobe Commerce catalog.
+- **Current Description** — The existing product description in the connected catalog.
 - **Suggested Description** -  The AI-generated description that translates your product's technical attributes into a narrative that helps LLMs understand what the product is, the narrative value, and why it matters.
 
 ![Products with suggestions table](/help/dashboards/opportunities/assets/enrich-product-catalog-suggestions.png)
@@ -56,23 +56,23 @@ The **URLs with suggestions** table lists all products with enrichment opportuni
 
 - **Expand the row** to view the AI Analysis and the proposed enrichment.
 - **Edit** the proposed product name or description before applying, to align with your brand voice and merchandising guidelines.
-- **Deploy the Optimization** for the products you want to enrich and publish it directly to your Adobe Commerce catalog.
+- **Deploy the Optimization** for the products you want to enrich. The update is applied to the connected [!DNL Adobe Commerce] catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve.
 - **Mark as Fixed** once the enrichment has been reviewed and applied.
 - **Ignore** suggestions that are not relevant to your catalog strategy.
 
-Suggestions are organized into three views: **Current Suggestions**, **Fixed Suggestions**, and **Ignored Suggestions**. Once an enrichment is applied, it moves to Fixed Suggestions with a status of **Applied** and a **View in Catalog** action to verify the update in Adobe Commerce. Applied enrichments can be rolled back at any time, restoring the original product name and description.
+Suggestions are organized into three views: **Current Suggestions**, **Fixed Suggestions**, and **Ignored Suggestions**. Once an enrichment is applied, it moves to Fixed Suggestions with a status of **Applied**. Applied enrichments can be rolled back, restoring the original product name and description in the connected catalog workflow.
 
 <!--[Fixed suggestions with Applied status](/help/dashboards/opportunities/assets/enrich-product-catalog-fixed.png)-->
 
 ## Deploying the optimization
 
-Once you have reviewed and optionally edited the suggestions for your selected products, click **Deploy Optimizations** to publish the updated product name and description to your Adobe Commerce catalog. A confirmation dialog shows the selected products and the changes being applied. After confirmation, a results screen confirms which products were successfully updated.
+After you review and optionally edit suggestions, click **Deploy Optimizations** to apply the updated product name and description. For an [!DNL Adobe Commerce] catalog, the updates are applied to Commerce. For a third-party catalog, [!DNL Adobe Commerce Optimizer] stores the updates for your platform to retrieve. A confirmation dialog shows the selected products and proposed changes, and a results screen reports which products were updated.
 
-Because enrichments are applied directly to the Adobe Commerce catalog, the updated product names and descriptions are immediately available across all channels that use your catalog — including your storefronts, advertisement feeds, and any direct LLM product integrations. This ensures that every surface where your product appears communicates consistent and high-quality information.
+When enrichments reach your source catalog, channels that use those product fields can display the updated names and descriptions. For a third-party catalog, this happens after your platform retrieves the updates from [!DNL Adobe Commerce Optimizer] and synchronizes them.
 
 >[!NOTE]
 >
->Catalog Enrichment requires Adobe Brand Visibility to be connected to Adobe Commerce. If your Commerce instance is not yet connected to Adobe Brand Visibility, you will be directed to the connection setup before enrichments can be applied.
+>Catalog Enrichment requires a catalog connection to Adobe Brand Visibility. For a third-party catalog, configure the feed to [!DNL Adobe Commerce Optimizer] and the integration that retrieves deployed updates. See the [integration overview](overview.md).
 
 ![Apply enrichments dialog](/help/dashboards/opportunities/assets/enrich-product-catalog-deploy.png)
 
@@ -90,7 +90,7 @@ LLMs do not match products to shopper queries by looking for keyword overlap. Th
 
 **Which product attributes does the Catalog Agent use to generate enrichments?**
 
-The Catalog Agent uses value-driving attributes in your Commerce Catalog that help LLMs understand what a product is, how it is used, and why it matters. Value-driving attributes such as product features, use cases, material properties, category context and compatibility details. Attributes like price and inventory levels are intentionally excluded, as they do not contribute to semantic product understanding and can make descriptions less durable as conditions change.
+Catalog Agent uses value-driving attributes in the catalog data available through [!DNL Adobe Commerce Optimizer] to help LLMs understand what a product is, how it is used, and why it matters. These attributes include product features, use cases, material properties, category context, and compatibility details. Price and inventory are excluded because they do not contribute to semantic product understanding and can change frequently.
 
 **Can I edit the AI-generated enrichment before applying it?**
 
@@ -98,12 +98,12 @@ Yes. Every suggestion includes an editable preview of the proposed product name 
 
 **Will the enrichment change what human visitors see on my storefront?**
 
-Yes, human visitors will see the updated product name and description on the storefront, along with all other channels that source from your Commerce catalog. This is intentional: the goal is to improve how your product is understood everywhere, not just by AI agents and also to avoid cloaking risks.
+Yes. Catalog enrichments update product names and descriptions for human visitors as well as AI agents. With an [!DNL Adobe Commerce] catalog, the updates are applied to Commerce. With a third-party catalog, visitors see the updates after your platform retrieves them from [!DNL Adobe Commerce Optimizer] and synchronizes them.
 
 **What happens across my other sales channels when I apply an enrichment?**
 
-Because the enrichment is written directly to your Adobe Commerce catalog, it propagates automatically to all channels that use your commerce catalog as their source of truth; including multiple storefronts, advertising pipelines and any direct LLM product feeds. This ensures brand consistency and coherent product information for LLMs crawling the internet for your products.
+Channels that read from the source catalog can use the updated product data after synchronization. For a third-party catalog, configure your platform to retrieve the optimized values from [!DNL Adobe Commerce Optimizer] before expecting them to propagate to storefronts, advertising feeds, or other channels.
 
 **Can I roll back an enrichment if I am not satisfied with the result?**
 
-Yes. Applied enrichments can be rolled back at any time from the Fixed Suggestions view, restoring the original product name and description in your Adobe Commerce catalog.
+Yes. You can roll back applied enrichments from the Fixed Suggestions view. For a third-party catalog, retrieve and synchronize the reverted values from [!DNL Adobe Commerce Optimizer] to restore the original product name and description in your platform.

@@ -11,7 +11,7 @@ badgePaas: label="PaaS only" type="Informative" url="https://experienceleague.ad
 >
 >Access to this integration is restricted. Contact your Technical Account Manager for details.
 
-This article explains how to connect your [!DNL Adobe Commerce] catalog available to Adobe Brand Visibility.
+Use these steps to connect an [!DNL Adobe Commerce] store view as the catalog source for [!DNL Adobe Brand Visibility]. For a third-party commerce catalog, send the catalog to [!DNL Adobe Commerce Optimizer] and use the [third-party workflow](../overview.md#third-party-commerce-workflow); do not treat the third-party platform as an Adobe Commerce instance.
 
 >[!NOTE]
 >
@@ -74,4 +74,4 @@ To remove a store view configuration, open that entry and click **[!UICONTROL De
 
 ## Next steps {#next-steps}
 
-[Use Adobe Brand Visibility with Adobe Commerce](use-llmo-with-commerce.md) to review opportunities, deploy catalog updates, and understand override behavior.
+[Use [!DNL Adobe Brand Visibility] with a commerce catalog](use-abv-with-commerce.md) to review opportunities and deploy catalog updates.
