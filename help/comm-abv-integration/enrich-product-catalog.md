@@ -29,7 +29,7 @@ It surfaces two key metrics at a glance:
 - **URLs** — A list of Product Detail Pages (products in your catalog) that have been evaluated for enrichment quality.
 - **Agentic Traffic** — The total visits and interactions on a site that are initiated and driven by autonomous AI agents (such as LLM-powered assistants or bots) acting on behalf of users to discover, retrieve, or engage with content.
 
-![Enrich Product Catalog dashboard](/help/dashboards/opportunities/assets/enrich-product-catalog-overview.png)
+<!--![Enrich Product Catalog dashboard](/help/dashboards/opportunities/assets/enrich-product-catalog-overview.png)-->
 
 >[!NOTE]
 >
@@ -48,7 +48,7 @@ Products with enrichment suggestions are surfaced in the **URLs with suggestions
 - **Current Description** — The existing product description in the connected catalog.
 - **Suggested Description** -  The AI-generated description that translates your product's technical attributes into a narrative that helps LLMs understand what the product is, the narrative value, and why it matters.
 
-![Products with suggestions table](/help/dashboards/opportunities/assets/enrich-product-catalog-suggestions.png)
+<!--![Products with suggestions table](/help/dashboards/opportunities/assets/enrich-product-catalog-suggestions.png)-->
 
 ## Products with suggestions
 
@@ -74,7 +74,7 @@ When enrichments reach your source catalog, channels that use those product fiel
 >
 >Catalog Enrichment requires a catalog connection to Adobe Brand Visibility. For a third-party catalog, configure the feed to [!DNL Adobe Commerce Optimizer] and the integration that retrieves deployed updates. See the [integration overview](overview.md).
 
-![Apply enrichments dialog](/help/dashboards/opportunities/assets/enrich-product-catalog-deploy.png)
+<!--![Apply enrichments dialog](/help/dashboards/opportunities/assets/enrich-product-catalog-deploy.png)-->
 
 ## Try it in the demo
 

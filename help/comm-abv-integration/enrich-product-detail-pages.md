@@ -31,7 +31,7 @@ It surfaces the following key metrics at a glance:
 - **Product Pages** — The list of all product detail pages identified with a catalog data visibility gap.
 - **Agentic Traffic** — The total visits and interactions on a site that are initiated and driven by autonomous AI agents (such as LLM-powered assistants or bots) acting on behalf of users to discover, retrieve or engage with content.
 
-![Enrich Product Detail Pages dashboard](/help/dashboards/opportunities/assets/enrich-product-detail-pages-overview.png)
+<!--![Enrich Product Detail Pages dashboard](/help/dashboards/opportunities/assets/enrich-product-detail-pages-overview.png)-->
 
 This opportunity can be optimized by using [Optimize at Edge](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/resources/optimize-at-edge/overview#what-is-optimize-at-edge). Optimizations are delivered exclusively to AI agents with no impact on human visitors (bot-only delivery), applied at the CDN layer with no CMS or catalog changes required, and can take effect in minutes with no developer engagement — making it a fast, low-risk deployment path for large product catalogs.
 
@@ -45,7 +45,7 @@ For each affected product page, Adobe Brand Visibility provides:
 
 The fix uses [Optimize at Edge](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/resources/optimize-at-edge/overview#what-is-optimize-at-edge), Adobe's edge-based deployment capability. It serves a pre-rendered, AI-friendly HTML snapshot to LLM user agents at the CDN layer, without changing the source catalog or the storefront experience for human visitors.
 
-![URLs with suggestions table](/help/dashboards/opportunities/assets/enrich-product-detail-pages-suggestions.png)
+<!--![URLs with suggestions table](/help/dashboards/opportunities/assets/enrich-product-detail-pages-suggestions.png)-->
 
 ## URLs with suggestions
 
@@ -71,7 +71,7 @@ If the catalog connection is not configured, the UI directs you to complete setu
 
 If you have not yet onboarded, clicking **Deploy optimizations** will direct you to the onboarding process. For full details on how Optimize at Edge works, supported CDN providers, and the onboarding process, see the [Optimize at Edge](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/resources/optimize-at-edge/overview#what-is-optimize-at-edge) page.
 
-![Deploy to Edge dialog](/help/dashboards/opportunities/assets/enrich-product-detail-pages-deploy.png)
+<!--![Deploy to Edge dialog](/help/dashboards/opportunities/assets/enrich-product-detail-pages-deploy.png)-->
 
 ## Try it in the demo
 
