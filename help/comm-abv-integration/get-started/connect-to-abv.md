@@ -1,6 +1,6 @@
 ---
 title: Connect your Commerce Catalog to [!DNL Adobe Brand Visibility]
-description: Connect Adobe Commerce, Adobe Commerce Optimizer, or a third-party commerce catalog to Adobe Brand Visibility before reviewing opportunities or deploying updates.
+description: Connect Adobe Commerce Cloud (PaaS), Adobe Commerce Optimizer, or a third-party commerce catalog to Adobe Brand Visibility before reviewing opportunities or deploying updates.
 role: Admin, User
 recommendations: noCatalog
 ---
@@ -18,9 +18,9 @@ Choose the tab that matches your catalog source. For third-party commerce, the t
 
 >[!BEGINTABS]
 
->[!TAB Adobe Commerce]
+>[!TAB Adobe Commerce Cloud (PaaS)]
 
-Use this tab when [!DNL Adobe Commerce] PaaS is the catalog source.
+Use this tab when [!DNL Adobe Commerce Cloud (PaaS)] PaaS is the catalog source.
 
 ## Enable required Commerce services
 
@@ -42,13 +42,13 @@ Work with your Commerce administrator or implementation partner to ensure the fo
 
     Use the storefront URL for that store view, including any locale or path prefix (for example, `https://brand.example.com/` or `https://brand.example.com/fr/`).
 
-1. Enter the **[!UICONTROL Environment ID]** (required)—the identifier for the Adobe Commerce environment that [!DNL Adobe Brand Visibility] should connect to.
+1. Enter the **[!UICONTROL Environment ID]** (required)—the identifier for the Adobe Commerce Cloud (PaaS) environment that [!DNL Adobe Brand Visibility] should connect to.
 1. Enter **[!UICONTROL Website Code]**, **[!UICONTROL Store Code]**, and **[!UICONTROL Store View Code]** (required).
 
     These values must match the codes in your Commerce Admin for the website, store, and store view you connect.
 
 1. Optional: Enter **[!UICONTROL Host Name]** with the hostname of your Commerce instance (for example, `www.example.com`) if that value is different from the URL.
-1. Enter the **[!UICONTROL Adobe Commerce Endpoint]**—the base URL of your Adobe Commerce instance used for API access.
+1. Enter the **[!UICONTROL Adobe Commerce Cloud (PaaS) Endpoint]**—the base URL of your Adobe Commerce Cloud (PaaS) instance used for API access.
 1. Enter or paste the **[!UICONTROL API Key]** used to authenticate requests to Commerce APIs.
 
     Click **[!UICONTROL Copy]** next to the field if you need to copy the key elsewhere securely.
@@ -69,7 +69,7 @@ To remove a store view configuration, open that entry and click **[!UICONTROL De
 | Store code | Commerce **[!UICONTROL Store Code]** for the store under that website. |
 | Store view code | Commerce **[!UICONTROL Store View Code]** for the store view (for example, `default`). |
 | Host name | Hostname of the Commerce storefront or instance when the form asks for it in addition to other URLs. |
-| Adobe Commerce Endpoint | Instance URL Adobe Brand Visibility uses to reach Commerce APIs. |
+| Adobe Commerce Cloud (PaaS) Endpoint | Instance URL Adobe Brand Visibility uses to reach Commerce APIs. |
 | API key | Secret key for API authentication; treat it like any production credential. |
 
 ## Confirm tenant and environment readiness
@@ -98,7 +98,7 @@ Use this tab when a third-party commerce platform is the catalog system of recor
 1. Work with your Technical Account Manager to connect the ingested catalog in [!DNL Adobe Commerce Optimizer] to the store view in your [!DNL Adobe Brand Visibility] tenant, then verify that catalog and storefront data are available.
 1. Configure the third-party platform to receive update events from [!DNL Adobe Commerce Optimizer], retrieve optimized catalog data, and synchronize it to the source catalog.
 
-Catalog enrichments are stored in [!DNL Adobe Commerce Optimizer], not written directly to the third-party platform. Optimize at Edge delivers PDP optimizations to AI agents at the storefront. Do not configure the third-party platform as an [!DNL Adobe Commerce] instance or enter its API endpoint as an Adobe Commerce endpoint. For more information, see the [third-party commerce workflow](../overview.md#third-party-commerce-workflow).
+Catalog enrichments are stored in [!DNL Adobe Commerce Optimizer], not written directly to the third-party platform. Optimize at Edge delivers PDP optimizations to AI agents at the storefront. Do not configure the third-party platform as an [!DNL Adobe Commerce Cloud (PaaS)] instance or enter its API endpoint as an Adobe Commerce Cloud (PaaS) endpoint. For more information, see the [third-party commerce workflow](../overview.md#third-party-commerce-workflow).
 
 >[!ENDTABS]
 

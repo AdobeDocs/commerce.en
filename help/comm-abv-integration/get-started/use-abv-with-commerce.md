@@ -1,6 +1,6 @@
 ---
 title: Use [!DNL Adobe Brand Visibility] with a commerce catalog
-description: Learn how to review [!DNL Adobe Brand Visibility] opportunities, deploy catalog enrichments through Adobe Commerce or Adobe Commerce Optimizer, and verify updates in your commerce system.
+description: Learn how to review [!DNL Adobe Brand Visibility] opportunities, deploy catalog enrichments through Adobe Commerce Cloud (PaaS) or Adobe Commerce Optimizer, and verify updates in your commerce system.
 role: Admin, User
 recommendations: noCatalog
 ---
@@ -10,7 +10,7 @@ recommendations: noCatalog
 >
 >Access to this integration is restricted. Contact your Technical Account Manager for details.
 
-After you connect your catalog, use the **[!DNL Adobe Brand Visibility]** UI to review and deploy opportunities. You can use [!DNL Adobe Commerce] as the catalog source or send a third-party catalog to [!DNL Adobe Commerce Optimizer]. For third-party catalogs, [!DNL Adobe Commerce Optimizer] stores approved catalog enrichments for your platform to retrieve and synchronize. Optimize at Edge delivers PDP enrichments to AI agents at the storefront. For setup details, see the [integration overview](../overview.md).
+After you connect your catalog, use the **[!DNL Adobe Brand Visibility]** UI to review and deploy opportunities. You can use [!DNL Adobe Commerce Cloud (PaaS)] as the catalog source or send a third-party catalog to [!DNL Adobe Commerce Optimizer]. For third-party catalogs, [!DNL Adobe Commerce Optimizer] stores approved catalog enrichments for your platform to retrieve and synchronize. Optimize at Edge delivers PDP enrichments to AI agents at the storefront. For setup details, see the [integration overview](../overview.md).
 
 ## Understand Commerce optimizations in Adobe Brand Visibility {#understand-optimizations}
 
@@ -69,7 +69,7 @@ After deployment, suggestions move to **[!UICONTROL Fixed Suggestions]** with an
 
 ### Review and deploy product catalog enrichment {#review-deploy-catalog}
 
-Catalog enrichment helps you improve product names and descriptions using suggestions you can review before deployment. The destination depends on your catalog source: updates can be applied to [!DNL Adobe Commerce] or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve.
+Catalog enrichment helps you improve product names and descriptions using suggestions you can review before deployment. The destination depends on your catalog source: updates can be applied to [!DNL Adobe Commerce Cloud (PaaS)] or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve.
 
 **To review and deploy product catalog enrichment:**
 
@@ -80,7 +80,7 @@ Catalog enrichment helps you improve product names and descriptions using sugges
 1. Optional: If a suggestion does not match your strategy, move it to **[!UICONTROL Ignored Suggestions]**.
 1. Once reviewed and approved, select the row for the URL or SKU to update, then click **[!UICONTROL Deploy optimizations]**, and confirm.
 
-Approved name and description changes are applied to the connected catalog workflow. For an [!DNL Adobe Commerce] source, changes are saved to the Commerce catalog. For a third-party source, changes are stored in [!DNL Adobe Commerce Optimizer] until your integration retrieves and synchronizes them.
+Approved name and description changes are applied to the connected catalog workflow. For an [!DNL Adobe Commerce Cloud (PaaS)] source, changes are saved to the Commerce catalog. For a third-party source, changes are stored in [!DNL Adobe Commerce Optimizer] until your integration retrieves and synchronizes them.
 
 >[!IMPORTANT]
 >
@@ -92,11 +92,11 @@ After deployment, suggestions move to **[!UICONTROL Fixed Suggestions]** with an
 
 The verification steps depend on your catalog source. For a third-party catalog, confirm that your integration retrieved the optimized data from [!DNL Adobe Commerce Optimizer] and synchronized it to your commerce platform, then verify the updated product in that platform.
 
-### Verify an Adobe Commerce catalog
+### Verify an Adobe Commerce Cloud (PaaS) catalog
 
 **To verify deployed catalog enrichment:**
 
-1. Log in to the [!DNL Adobe Commerce] **Admin**.
+1. Log in to the [!DNL Adobe Commerce Cloud (PaaS)] **Admin**.
 1. Go to **[!UICONTROL Catalog]** > **[!UICONTROL Products]**.
 1. Use filters and the **store view** selector as needed (for example, **[!UICONTROL Default Store View]**), then search for the **SKU**.
 1. Open the product in edit mode.
@@ -127,9 +127,9 @@ Search for the SKU on your storefront and open the PDP. Confirm that the **name*
 If your project includes PDP enrichment opportunities, **rollback** behavior may support **bulk** or **per-URL** actions, depending on your Adobe Brand Visibility release. Follow the in-product options for rollback. For **[!UICONTROL Product Catalog Enrichment]**, undoing a name or description in Commerce is effectively a new catalog edit or a follow-up opportunity, not a separate undo control in the Admin unless your team implements one.
 -->
 
-## Adobe Commerce overrides and ingestion {#overrides-ingestion}
+## Adobe Commerce Cloud (PaaS) overrides and ingestion {#overrides-ingestion}
 
-The following behavior applies when [!DNL Adobe Commerce] is the catalog source. For a third-party source, the platform remains the system of record; coordinate catalog feeds to [!DNL Adobe Commerce Optimizer] and update-event handling with your integration owner.
+The following behavior applies when [!DNL Adobe Commerce Cloud (PaaS)] is the catalog source. For a third-party source, the platform remains the system of record; coordinate catalog feeds to [!DNL Adobe Commerce Optimizer] and update-event handling with your integration owner.
 
 After Adobe Brand Visibility updates a product's name or description, other ingestion systems, such as REST API calls,  CSV imports, PIM feeds, or similar processes may change the same fields. The following sections describe what happens in this case.
 
@@ -143,7 +143,7 @@ If the external process sends a new value that is not merely a repeat of the pre
 
 ### Manual override in the Admin {#manual-override-in-the-admin}
 
-If you manually edit the product name or description in the [!DNL Adobe Commerce] *Admin*:
+If you manually edit the product name or description in the [!DNL Adobe Commerce Cloud (PaaS)] *Admin*:
 
 - The *Admin* value wins as the system of record for that manual change.
 - The Adobe Brand Visibility opportunity is marked *Stale*.
@@ -161,11 +161,11 @@ These rules help you know whether Adobe Brand Visibility, ingestion feeds, or *A
 
 Use the Frescopa demo environment to see both Commerce opportunity types in action:
 
-- [View Product Catalog Enrichment demo](https://play.llmo.now/org/demo-org/opportunities/commerce-product-catalog-enrichment/e5f2a854-7477-421c-820f-74d5dd595647?siteId=9ae8877a-bbf3-407d-9adb-d6a72ce3c5e3)
-- [View Product Detail Page Enrichment demo](https://play.llmo.now/org/demo-org/opportunities/commerce-product-page-enrichment/4e8b0428-0893-4864-a00e-fc1d77fb3372?siteId=9ae8877a-bbf3-407d-9adb-d6a72ce3c5e3)
+- [View Product Catalog Enrichment demo](https://play.bv.now/org/demo-org/opportunities/commerce-product-catalog-enrichment/e5f2a854-7477-421c-820f-74d5dd595647?siteId=9ae8877a-bbf3-407d-9adb-d6a72ce3c5e3)
+- [View Product Detail Page Enrichment demo](https://play.bv.now/org/demo-org/opportunities/commerce-product-page-enrichment/4e8b0428-0893-4864-a00e-fc1d77fb3372?siteId=9ae8877a-bbf3-407d-9adb-d6a72ce3c5e3)
 
 ## Related topics
 
-- [Connect Adobe Commerce to [!DNL Adobe Brand Visibility]](connect-to-abv.md)
+- [Connect Adobe Commerce Cloud (PaaS) to [!DNL Adobe Brand Visibility]](connect-to-abv.md)
 - [Integration overview](../overview.md)
 - [Integration limits and boundaries](../boundaries-limits.md)
