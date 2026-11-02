@@ -38,7 +38,7 @@ Adobe Commerce Storefront MCP (SMCP) lets compatible AI assistants use tools for
 
 ## Prerequisites
 
-The following services and subscriptions enable Storefront MCP capabilities:
+If you use [!DNL Adobe Commerce Optimizer] (ACO), the services required for Storefront MCP are already installed and configured for you. The following services and subscription apply only to PaaS and [!DNL Adobe Commerce as a Cloud Service] (ACCS) deployments:
 
 | Service or setting | What it enables |
 |---|---|
