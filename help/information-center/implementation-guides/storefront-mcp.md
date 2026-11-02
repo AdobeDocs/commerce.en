@@ -1,0 +1,264 @@
+---
+title: Connect to Adobe Commerce Storefront MCP
+description: Learn how to request access to and connect an AI assistant to Adobe Commerce Storefront MCP for product discovery, cart management, and supported checkout workflows.
+role: Admin, Developer
+feature: Storefront, Integration
+recommendations: noCatalog
+product_v2:
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+feature_v2:
+  - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
+    internal-label: Integration
+  - id: d1e21356-0064-4f48-9089-16e3f0dbd2a6
+    internal-label: Storefront
+role_v2:
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+topic_v2:
+  - id: b5ce8718-c3af-4fdb-a1e9-fca32f83a87c
+    internal-label: Implementation
+---
+
+# Connect to Adobe Commerce Storefront MCP
+
+Adobe Commerce Storefront MCP (SMCP) lets compatible AI assistants use tools for Commerce catalog discovery and, where supported, cart and checkout workflows. This guide describes the onboarding path for Adobe Commerce on cloud infrastructure or on-premises (PaaS), Adobe Commerce as a Cloud Service (ACCS), and Adobe Commerce Optimizer (ACO).
+
+>[!IMPORTANT]
+>
+>Storefront MCP is available only to approved early-access environments. The endpoint and available tools depend on your deployment and enabled Commerce features. Contact your Adobe Commerce representative to confirm eligibility, access, and capabilities before implementation. Do not assume an endpoint or feature is available until it has been confirmed for your environment.
+
+## Prerequisites
+
+The following services and subscriptions enable Storefront MCP capabilities:
+
+| Service or setting | What it enables |
+|---|---|
+| [[!DNL Catalog Service]](../../catalog-service/overview.md) | Required for Storefront MCP functionality. |
+| [[!DNL Live Search]](../../live-search/overview.md) | Required for search capabilities, including product search, search facets, and category search. |
+| [[!DNL Product Recommendations]](../../product-recommendations/overview.md) | Required only for recommendations. The recommendations tool is feature-gated and might not appear in the tool list unless enabled. |
+| Adobe Commerce Catalog subscription | An active subscription is required. |
+
+If a required service is not enabled, ask your Commerce administrator about enabling it. An alternative onboarding path uses the MCP enablement module to make catalog data available to Adobe Commerce SaaS services. Confirm that your organization has approved this data-sharing option before proceeding.
+
+## Request access
+
+1. Contact your Adobe Commerce representative to request early-access enrollment and an endpoint for your environment.
+1. Provide your deployment type, target environment, intended use case, and whether the environment is production or non-production.
+1. Confirm the prerequisites and feature set for your use case.
+1. If approved, use the endpoint and connection details provided for your environment.
+1. Test in a non-production environment before using production.
+
+## Identify your deployment and environment
+
+Use the identifier for the Commerce instance and environment you intend to connect. Data spaces and tenants are isolated; do not reuse an identifier across environments.
+
+| Deployment | Identifier | Where to find it |
+|---|---|---|
+| PaaS | Environment ID or SaaS Data Space ID (a UUID) | In Commerce Admin, go to **System** > **Services** > **Commerce Services Connector** and select the production or non-production data space. |
+| ACCS | Tenant ID or Instance ID (a short, non-UUID value) | In Commerce Cloud Manager, or in the tenant segment of the storefront GraphQL endpoint or `config.json`. |
+| ACO | Assigned tenant or instance identifier and ACO view identifier | Confirm the assigned tenant identifier and `X-View-Id` with your Adobe Commerce representative. |
+
+## Connect to Storefront MCP
+
+### Get the endpoint
+
+Use the endpoint assigned to your tenant and environment. The following public endpoint patterns are provided for reference; your assigned endpoint is authoritative.
+
+| Deployment | Endpoint pattern |
+|---|---|
+| PaaS production | `https://commerce-storefront.adobe.io/mcp` |
+| PaaS sandbox | `https://commerce-storefront-sandbox.adobe.io/mcp` |
+| Cell deployment | `https://<cell-id>[-sandbox].api.commerce.adobe.com/<tenant-id>/storefront/mcp` |
+
+Do not infer or substitute a production or sandbox endpoint.
+
+### Gather the configuration values
+
+Find website, store, and store-view codes in Commerce Admin under **Stores** > **All Stores**. Copy each value exactly as configured.
+
+| Header or value | Description | Applicability |
+|---|---|---|
+| `X-Catalog-Endpoint` | Adobe Catalog Service GraphQL endpoint, for example `https://catalog-service.adobe.io/graphql`. | Required |
+| `X-Environment-Id` | PaaS data space ID or assigned ACCS/ACO tenant or instance identifier. | Required |
+| `X-Website-Code` | Website to target. A common default is `base`; confirm the value in Commerce Admin. | Required |
+| `X-Store-Code` | Store group to target. Confirm the value in Commerce Admin. | Required |
+| `X-Store-View-Code` | Store view that determines the returned locale and related store-view data. | Required |
+| `X-View-Id` | ACO view identifier used for ACO tenant routing. | ACO only |
+| `X-Customer-Group` | Customer group ID. Defaults to `0` if omitted. | Optional |
+| `X-Api-Key` | Public Commerce Services Connector API key. Use the key that matches the production or sandbox environment. | PaaS only |
+| `X-Magento-Admin-Endpoint` | Commerce GraphQL URL, typically the store base URL plus `/graphql`. Routes supported cart and checkout mutations to the Commerce backend. | PaaS only |
+
+The public API key is not the private half of the Commerce Services Connector key pair. Do not put private keys or other secrets in MCP request headers.
+
+### Initialize and test the connection
+
+Use an MCP client that supports HTTP POST and JSON-RPC 2.0. Include the required headers with requests. This example initializes the connection; replace the placeholders with the values for your environment.
+
+```http
+POST /mcp HTTP/1.1
+Content-Type: application/json
+Accept: application/json, text/event-stream
+X-Catalog-Endpoint: https://catalog-service.adobe.io/graphql
+X-Environment-Id: <environment-or-tenant-id>
+X-Website-Code: <website-code>
+X-Store-Code: <store-code>
+X-Store-View-Code: <store-view-code>
+
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2024-11-05",
+    "capabilities": {},
+    "clientInfo": {
+      "name": "your-agent-name",
+      "version": "1.0.0"
+    }
+  }
+}
+```
+
+If required for your deployment, also include `X-Api-Key`, `X-Magento-Admin-Endpoint`, or `X-View-Id`.
+
+After initialization:
+
+1. Store the returned `Mcp-Session-Id` and include it on subsequent requests as required by your MCP client.
+1. Call `tools/list` to discover the tools enabled for your tenant.
+1. Test a basic `product_search` request.
+1. Confirm that the response contains products from the expected catalog and store view.
+
+The available tool set varies by feature enablement and deployment. Treat the live `tools/list` response as authoritative for your connection.
+
+## Available tools
+
+Tool availability depends on deployment type, feature enablement, and tenant configuration. Use `tools/list` to confirm which tools are available to your environment.
+
+### Product discovery
+
+| Tool | Purpose | Dependency or note |
+|---|---|---|
+| `product_search` | Search products using a phrase, filters, sorting, and pagination. | [!DNL Live Search] is required. |
+| `searchable_attributes` | List attribute codes available for filtering and sorting. | [!DNL Live Search] is required. Use supported attribute codes in search filters. |
+| `product_facets` | Return available filter values and counts for a search context. | [!DNL Live Search] is required. |
+| `search_categories` | Find candidate categories for a phrase. | [!DNL Live Search] is required. |
+| `product_data` | Retrieve product details by exact SKU. | Catalog data must be available. Search first if you need to find the SKU. |
+| `product_variants` | Retrieve variants and option combinations for a configurable product. | Catalog data must be available. |
+| `categories_data` | Retrieve a category and up to three levels of descendants by category ID. | Uses Commerce category data. |
+| `product_recommendations` | Retrieve recommendation units for a product and page context. | [!DNL Product Recommendations] is required. This feature-gated tool might be absent from `tools/list`. |
+
+### Cart management
+
+| Tool | Purpose | Dependency or note |
+|---|---|---|
+| `add_to_cart` | Create a guest cart when needed and add products. | Save the returned cart ID for later operations. |
+| `get_cart` | Retrieve cart contents, item details, and totals. | Requires the cart ID. |
+| `remove_from_cart` | Remove a cart item by its item UID. | Requires the cart ID and item UID. |
+| `update_cart_items` | Change quantities of existing cart items; a quantity of `0` removes an item. | Documented for PaaS only. |
+
+### Checkout
+
+Checkout tools are documented for PaaS and ACCS, not ACO.
+
+| Tool | Purpose | Dependency or note |
+|---|---|---|
+| `set_guest_email` | Set the email address on a guest cart. | Used in the guest checkout workflow. |
+| `set_shipping_address` | Set the cart's shipping address. | Required before retrieving shipping methods. |
+| `get_available_shipping_methods` | Retrieve shipping methods for the cart. | Set the shipping address first. |
+| `set_shipping_method` | Select a shipping method. | Use a method returned by `get_available_shipping_methods`. |
+| `set_billing_address` | Set the billing address or indicate that it matches shipping. | Required before retrieving payment methods and placing an order. |
+| `get_available_payment_methods` | Retrieve payment methods available for the cart. | Set the billing address first. |
+| `set_payment_method` | Set the selected payment method. | Use a method supported by the Commerce store. |
+| `place_order` | Submit the cart as an order. | Irreversible. Requires cart items, a billing address, a payment method, and—unless the cart is virtual—a shipping address and shipping method. |
+| `guest_order` | Retrieve guest order details using the order number, email, and billing last name. | Documented for PaaS and ACCS; supplied details must match the order. |
+
+### Guest checkout workflow
+
+For deployments with checkout tools enabled:
+
+1. Set the guest email, if applicable.
+1. Set the shipping address.
+1. Retrieve and select a shipping method.
+1. Set the billing address.
+1. Retrieve and select a payment method.
+1. Review the cart and obtain shopper confirmation before calling `place_order`.
+
+`place_order` submits the order and is irreversible. Checkout tools are not documented for ACO.
+
+The payment tools select a payment method configured for the Commerce store. The onboarding material does not specify separate payment-processor integrations or broader payment handling; confirm those requirements with your Adobe Commerce representative.
+
+## Custom MCP tools
+
+Custom MCP or custom API tools are not described as an enabled capability in the onboarding tool inventory. Confirm availability, supported configuration, and any early-access enrollment requirements with your Adobe Commerce representative before planning a custom tool integration.
+
+## Optional: install the MCP enablement module
+
+An alternative onboarding path uses the MCP enablement module to make catalog data available to Adobe Commerce SaaS services. Confirm that this data-sharing option is approved for your organization and that it is appropriate for your environment before proceeding.
+
+Before starting, confirm that cron jobs and indexers are running. Add and install the module:
+
+```bash
+composer require magento/module-storefront-mcp-enablement --no-update
+composer update magento/module-storefront-mcp-enablement --with-dependencies
+bin/magento setup:upgrade
+```
+
+Configure the Commerce Services Connector API keys, then start the initial catalog sync:
+
+```bash
+bin/magento saas:resync --feed productattributes
+bin/magento saas:resync --feed products
+bin/magento saas:resync --feed scopesCustomerGroup
+bin/magento saas:resync --feed scopesWebsite
+bin/magento saas:resync --feed prices
+bin/magento saas:resync --feed productoverrides
+bin/magento saas:resync --feed variants
+bin/magento saas:resync --feed categories
+bin/magento saas:resync --feed categoryPermissions
+```
+
+Initial synchronization can take from approximately 30 minutes to several hours, depending on catalog size and complexity. For details about how the module handles custom product types, see [Support for custom product types in SaaS catalog data export](../../data-export/custom-product-types.md).
+
+## Optional: route through a custom domain
+
+A CDN reverse proxy can expose the MCP endpoint on a merchant-controlled domain, such as `https://yourdomain.com/mcp`. Configure the proxy to route the `/mcp` path to the endpoint assigned by Adobe and pass through or set the required headers.
+
+CDN routing is optional. Coordinate the implementation with your CDN provider and Adobe Commerce representative, and verify the endpoint, headers, and TLS configuration.
+
+## Validate the setup
+
+- Confirm that you are using the endpoint assigned to your environment.
+- Check that the environment or tenant ID, website code, store code, and store-view code match the intended store.
+- Verify that the required features are enabled and catalog synchronization is complete.
+- Call `tools/list` and confirm that the expected tools appear.
+- Test a basic product search and check that product data matches the selected store view.
+- Test recommendations only if [!DNL Product Recommendations] is enabled.
+- Test cart and checkout operations only in an appropriate test environment.
+
+## Troubleshooting
+
+| Symptom | Checks |
+|---|---|
+| Authentication or tenant-validation error | Verify the endpoint, environment or tenant ID, and deployment-specific headers. For PaaS, confirm that the API key matches the selected environment. |
+| Search tools missing or failing | Confirm that [!DNL Live Search] is enabled and catalog data is available. |
+| Recommendations tool missing | Confirm that [!DNL Product Recommendations] is enabled for the tenant. |
+| Wrong products or store data | Check the environment, website, store, and store-view values. |
+| Cart or checkout call fails | Confirm that the deployment supports the tool, required cart or address values are present, and the PaaS Commerce endpoint is configured where applicable. |
+| Connection test fails | Check network access, firewall rules, TLS support, endpoint path, request format, and required headers. |
+
+If the issue persists, contact your Adobe Commerce representative with the environment identifier, endpoint, error response, and a sanitized request example. Redact secrets and customer data.
+
+## Related documentation
+
+- [Set up Commerce services](set-up-commerce-services.md)
+- [Storefronts](../storefronts/overview.md)
+- [Support for custom product types in SaaS catalog data export](../../data-export/custom-product-types.md)

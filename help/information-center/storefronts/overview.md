@@ -65,3 +65,4 @@ Where cart and checkout transactions are handled depends on the Commerce backend
 
 - [Architecture overview](../architecture-options/overview.md)
 - [APIs](../apis/commerce-apis.md)
+- [Connect to Adobe Commerce Storefront MCP](../implementation-guides/storefront-mcp.md)
