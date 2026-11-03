@@ -6,15 +6,11 @@ recommendations: noCatalog
 ---
 # Use [!DNL Adobe Brand Visibility] with a commerce catalog
 
->[!IMPORTANT]
->
->Access to this integration is restricted. Contact your Technical Account Manager for details.
-
 After you connect your catalog, use the **[!DNL Adobe Brand Visibility]** UI to review and deploy opportunities. You can use [!DNL Adobe Commerce Cloud (PaaS)] as the catalog source or send a third-party catalog to [!DNL Adobe Commerce Optimizer]. For third-party catalogs, [!DNL Adobe Commerce Optimizer] stores approved catalog enrichments for your platform to retrieve and synchronize. Optimize at Edge delivers PDP enrichments to AI agents at the storefront. For setup details, see the [integration overview](../overview.md).
 
-## Understand Commerce optimizations in Adobe Brand Visibility {#understand-optimizations}
+## Understand Commerce optimizations in [!DNL Adobe Brand Visibility] {#understand-optimizations}
 
-For Commerce-backed catalogs, Adobe Brand Visibility offers **[!UICONTROL Product Detail Page Enrichment]** and **[!UICONTROL Product Catalog Enrichment]**.
+For Commerce-backed catalogs, [!DNL Adobe Brand Visibility] offers **[!UICONTROL Product Detail Page Enrichment]** and **[!UICONTROL Product Catalog Enrichment]**.
 
 | Focus | What it is for |
 | --- | --- |
@@ -61,11 +57,11 @@ PDP enrichment is for teams that want clearer product page messaging in AI-drive
 1. Optional: If a suggestion does not match your strategy, move it to **[!UICONTROL Ignored Suggestions]**.
 1. Once reviewed and approved, select the row for the URL or SKU to update, then click **[!UICONTROL Deploy optimizations]**, and confirm.
 
-After deployment, suggestions move to **[!UICONTROL Fixed Suggestions]** with an optimization status in Adobe Brand Visibility. 
+After deployment, suggestions move to **[!UICONTROL Fixed Suggestions]** with an optimization status in [!DNL Adobe Brand Visibility].
 
 >[!NOTE]
 >
->PDP enrichment deployment requires completed **Optimize at Edge** onboarding in Adobe Brand Visibility. If onboarding is incomplete, the UI prompts you to finish setup before deployment.
+>PDP enrichment deployment requires completed **Optimize at Edge** onboarding in [!DNL Adobe Brand Visibility]. If onboarding is incomplete, the UI prompts you to finish setup before deployment.
 
 ### Review and deploy product catalog enrichment {#review-deploy-catalog}
 
@@ -103,9 +99,9 @@ The verification steps depend on your catalog source. For a third-party catalog,
 
    The product form shows the enriched **product name**.
 
-   ![Product name field after Adobe Brand Visibility enrichment](../assets/llmo-admin-name.png)
+   ![Product name field after [!DNL Adobe Brand Visibility] enrichment](../assets/llmo-admin-name.png)
 
-1. Optional: Select **[!UICONTROL Override Adobe Brand Visibility provided Product Name]** if you want to keep a manually entered name instead.
+1. Optional: Select **[!UICONTROL Override [!DNL Adobe Brand Visibility] provided Product Name]** if you want to keep a manually entered name instead.
 
   Manual overrides affect how opportunities stay in sync with the catalog; see [Manual override in the Admin](#manual-override-in-the-admin).
 
@@ -113,9 +109,9 @@ The verification steps depend on your catalog source. For a third-party catalog,
 
    The enriched description appears when you deployed description changes.
 
-   ![Description field after Adobe Brand Visibility enrichment](../assets/llmo-admin-description.png)
+   ![Description field after [!DNL Adobe Brand Visibility] enrichment](../assets/llmo-admin-description.png)
 
-1. Optional: Select **[!UICONTROL Override Adobe Brand Visibility provided Description]** if you want to keep a manually entered description instead.
+1. Optional: Select **[!UICONTROL Override [!DNL Adobe Brand Visibility] provided Description]** if you want to keep a manually entered description instead.
 
 ## Verify updates on the storefront {#verify-storefront}
 
@@ -124,36 +120,36 @@ Search for the SKU on your storefront and open the PDP. Confirm that the **name*
 <!--
 ## PDP enrichment rollback {#pdp-rollback}
 
-If your project includes PDP enrichment opportunities, **rollback** behavior may support **bulk** or **per-URL** actions, depending on your Adobe Brand Visibility release. Follow the in-product options for rollback. For **[!UICONTROL Product Catalog Enrichment]**, undoing a name or description in Commerce is effectively a new catalog edit or a follow-up opportunity, not a separate undo control in the Admin unless your team implements one.
+If your project includes PDP enrichment opportunities, **rollback** behavior may support **bulk** or **per-URL** actions, depending on your [!DNL Adobe Brand Visibility] release. Follow the in-product options for rollback. For **[!UICONTROL Product Catalog Enrichment]**, undoing a name or description in Commerce is effectively a new catalog edit or a follow-up opportunity, not a separate undo control in the Admin unless your team implements one.
 -->
 
 ## Adobe Commerce Cloud (PaaS) overrides and ingestion {#overrides-ingestion}
 
 The following behavior applies when [!DNL Adobe Commerce Cloud (PaaS)] is the catalog source. For a third-party source, the platform remains the system of record; coordinate catalog feeds to [!DNL Adobe Commerce Optimizer] and update-event handling with your integration owner.
 
-After Adobe Brand Visibility updates a product's name or description, other ingestion systems, such as REST API calls,  CSV imports, PIM feeds, or similar processes may change the same fields. The following sections describe what happens in this case.
+After [!DNL Adobe Brand Visibility] updates a product's name or description, other ingestion systems, such as REST API calls,  CSV imports, PIM feeds, or similar processes may change the same fields. The following sections describe what happens in this case.
 
 ### Ingestion sends the original catalog value again
 
-If an external process writes the original name or description (the value that existed before Adobe Brand Visibility's deploy), Commerce continues to honor the Adobe Brand Visibility-deployed value for that field according to the integration rules. The opportunity may not revert automatically based on that ingestion alone.
+If an external process writes the original name or description (the value that existed before deployment by [!DNL Adobe Brand Visibility]), Commerce continues to honor the value deployed through [!DNL Adobe Brand Visibility] for that field according to the integration rules. The opportunity may not revert automatically based on that ingestion alone.
 
 ### Ingestion sends a new value
 
-If the external process sends a new value that is not merely a repeat of the pre-Adobe Brand Visibility text—for example, renaming "Red Shoes" to "Iconic Red Shoes"—that new catalog value is honored, and the related Adobe Brand Visibility opportunity is typically marked as *Stale* in Adobe Brand Visibility because the live catalog no longer matches the suggestion context.
+If the external process sends a new value that is not merely a repeat of the text that existed before deployment by [!DNL Adobe Brand Visibility]—for example, renaming "Red Shoes" to "Iconic Red Shoes"—that new catalog value is honored, and the related [!DNL Adobe Brand Visibility] opportunity is typically marked as *Stale* in [!DNL Adobe Brand Visibility] because the live catalog no longer matches the suggestion context.
 
 ### Manual override in the Admin {#manual-override-in-the-admin}
 
 If you manually edit the product name or description in the [!DNL Adobe Commerce Cloud (PaaS)] *Admin*:
 
 - The *Admin* value wins as the system of record for that manual change.
-- The Adobe Brand Visibility opportunity is marked *Stale*.
-- In Adobe Brand Visibility, the UI moves back toward the original state for that opportunity so you can re-baseline or accept a new suggestion if analysis runs again.
+- The [!DNL Adobe Brand Visibility] opportunity is marked *Stale*.
+- In [!DNL Adobe Brand Visibility], the UI moves back toward the original state for that opportunity so you can re-baseline or accept a new suggestion if analysis runs again.
 
-These rules help you know whether Adobe Brand Visibility, ingestion feeds, or *Admin* edits are authoritative when multiple channels touch the same SKU.
+These rules help you know whether [!DNL Adobe Brand Visibility], ingestion feeds, or *Admin* edits are authoritative when multiple channels touch the same SKU.
 
 ## Best practices
 
-- **Document system ownership** for product name and description so that PIM or feed jobs do not unintentionally conflict with Adobe Brand Visibility expectations.
+- **Document system ownership** for product name and description so that PIM or feed jobs do not unintentionally conflict with [!DNL Adobe Brand Visibility] expectations.
 - **Coordinate with SEO and brand teams** before bulk deploying titles or descriptions.
 - **Re-sync** or **re-analyze** after major catalog imports so that opportunities reflect the current catalog state.
 

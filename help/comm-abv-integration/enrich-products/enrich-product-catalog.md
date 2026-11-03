@@ -41,7 +41,7 @@ Catalog Agent reads product data available through [!DNL Adobe Commerce Optimize
 
 For example, a product named *"Coffee Grinder X200"* with a description listing "18 grind settings, 450W motor" may be enriched to explain that 'The X200 delivers café-level espresso consistency because its 18-step grind system pairs with a high-torque motor for repeatable results at home'. Attributes like price and inventory are intentionally excluded from enrichment — the Catalog Agent focuses on value-driving attributes that explain what the product is, how it is used and why it matters to a shopper.
 
-Products with enrichment suggestions are surfaced in the **URLs with suggestions** table, prioritized by enrichment impact. For each identified product, Adobe Brand Visibility provides:
+Products with enrichment suggestions are surfaced in the **URLs with suggestions** table, prioritized by enrichment impact. For each identified product, [!DNL Adobe Brand Visibility] provides:
 
 - **Current Name** — The existing product name in the connected catalog.
 - **Updated Name** — The AI-generated, value-driven product name that communicates shopper-relevant context and intent to LLMs.
@@ -72,7 +72,7 @@ When enrichments reach your source catalog, channels that use those product fiel
 
 >[!NOTE]
 >
->Catalog Enrichment requires a catalog connection to Adobe Brand Visibility. For a third-party catalog, configure the feed to [!DNL Adobe Commerce Optimizer] and the integration that retrieves deployed updates. See the [integration overview](overview.md).
+>Catalog Enrichment requires a catalog connection to [!DNL Adobe Brand Visibility]. For a third-party catalog, configure the feed to [!DNL Adobe Commerce Optimizer] and the integration that retrieves deployed updates. See the [integration overview](overview.md).
 
 <!--![Apply enrichments dialog](/help/dashboards/opportunities/assets/enrich-product-catalog-deploy.png)-->
 

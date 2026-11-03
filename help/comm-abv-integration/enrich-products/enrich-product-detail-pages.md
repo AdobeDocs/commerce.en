@@ -39,7 +39,7 @@ This opportunity can be optimized by using [Optimize at Edge](https://experience
 
 Catalog Agent reads the product data available through [!DNL Adobe Commerce Optimizer], including variants, product relationships, attributes, facets, category metadata, and other product characteristics. It compares this data with what AI agents can access on the corresponding storefront PDP. Pages with catalog data hidden from AI crawlers appear in the **URLs with suggestions** table, prioritized by agentic traffic volume.
 
-For each affected product page, Adobe Brand Visibility provides:
+For each affected product page, [!DNL Adobe Brand Visibility] provides:
 
 - **AI Analysis preview** — A full lis of the which catalog information which is missing from the AI agent view and why they matter for LLM-driven product discovery, including a list of recoverable data points such as product variants, size options, material specifications, and compatibility details among others.
 
@@ -95,8 +95,8 @@ No. Optimize at Edge targets only AI user agents. Human visitors and SEO bots re
 
 **Do I need to change my Commerce catalog, CMS, or involve developers?**
 
-No. PDP enrichment is applied at the CDN edge and does not change your source catalog or storefront experience for human visitors. After Optimize at Edge onboarding, you can deploy and roll back these optimizations from the Adobe Brand Visibility interface.
+No. PDP enrichment is applied at the CDN edge and does not change your source catalog or storefront experience for human visitors. After Optimize at Edge onboarding, you can deploy and roll back these optimizations from the [!DNL Adobe Brand Visibility] interface.
 
 **What happens if my product data changes after I deploy?**
 
-For the Enrich Product Detail Pages opportunity, Adobe Brand Visibility uses low cache time-to-live (TTL) settings. Product updates become available to the optimization after the connected catalog data is refreshed through [!DNL Adobe Commerce Optimizer]. The refresh timing depends on your catalog synchronization workflow.
+For the Enrich Product Detail Pages opportunity, [!DNL Adobe Brand Visibility] uses low cache time-to-live (TTL) settings. Product updates become available to the optimization after the connected catalog data is refreshed through [!DNL Adobe Commerce Optimizer]. The refresh timing depends on your catalog synchronization workflow.

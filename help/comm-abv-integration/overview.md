@@ -6,10 +6,6 @@ recommendations: noCatalog
 ---
 # Integrate commerce catalogs with [!DNL Adobe Brand Visibility]
 
->[!IMPORTANT]
->
->Access to this integration is restricted. Contact your Technical Account Manager for details.
-
 [!DNL Adobe Brand Visibility] is an enterprise solution that helps brands monitor, analyze, and optimize how their content appears in answers from large language models (LLMs) and AI assistants. As shoppers increasingly use AI tools for research and product discovery, [!DNL Adobe Brand Visibility] helps ensure that your brand and catalog are cited accurately and surfaced in context.
 
 ## Supported products {#supported-products}
@@ -91,6 +87,6 @@ After updates reach the source catalog, every channel that reads those product f
 
 ## Related topics {#related-topics}
 
-- [Connect Adobe Commerce Cloud (PaaS) to Adobe Brand Visibility](get-started/connect-to-abv.md)
+- [Connect Adobe Commerce Cloud (PaaS) to [!DNL Adobe Brand Visibility]](get-started/connect-to-abv.md)
 - [Use [!DNL Adobe Brand Visibility] with a commerce catalog](get-started/use-abv-with-commerce.md)
 - [Integration limits and boundaries](boundaries-limits.md)

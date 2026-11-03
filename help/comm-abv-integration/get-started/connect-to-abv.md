@@ -1,14 +1,10 @@
 ---
 title: Connect your Commerce Catalog to [!DNL Adobe Brand Visibility]
-description: Connect Adobe Commerce Cloud (PaaS), Adobe Commerce Optimizer, or a third-party commerce catalog to Adobe Brand Visibility before reviewing opportunities or deploying updates.
+description: Connect Adobe Commerce Cloud (PaaS), Adobe Commerce Optimizer, or a third-party commerce catalog to [!DNL Adobe Brand Visibility] before reviewing opportunities or deploying updates.
 role: Admin, User
 recommendations: noCatalog
 ---
 # Connect your commerce catalog to [!DNL Adobe Brand Visibility]
-
->[!IMPORTANT]
->
->Access to this integration is restricted. Contact your Technical Account Manager for details.
 
 Choose the tab that matches your catalog source. For third-party commerce, the third-party platform remains the source of truth, and [!DNL Adobe Commerce Optimizer] provides the intermediary catalog used by [!DNL Adobe Brand Visibility].
 
@@ -63,13 +59,13 @@ To remove a store view configuration, open that entry and click **[!UICONTROL De
 
 | Field | Description |
 | --- | --- |
-| Store View URL | Public URL of the store view Adobe Brand Visibility should treat as in scope for catalog and audit workflows. |
+| Store View URL | Public URL of the store view [!DNL Adobe Brand Visibility] should treat as in scope for catalog and audit workflows. |
 | Environment ID | Commerce environment identifier (from your cloud or deployment documentation, or Admin where applicable). |
 | Website code | Commerce **[!UICONTROL Website Code]** for the website that owns the catalog. |
 | Store code | Commerce **[!UICONTROL Store Code]** for the store under that website. |
 | Store view code | Commerce **[!UICONTROL Store View Code]** for the store view (for example, `default`). |
 | Host name | Hostname of the Commerce storefront or instance when the form asks for it in addition to other URLs. |
-| Adobe Commerce Cloud (PaaS) Endpoint | Instance URL Adobe Brand Visibility uses to reach Commerce APIs. |
+| Adobe Commerce Cloud (PaaS) Endpoint | Instance URL [!DNL Adobe Brand Visibility] uses to reach Commerce APIs. |
 | API key | Secret key for API authentication; treat it like any production credential. |
 
 ## Confirm tenant and environment readiness
