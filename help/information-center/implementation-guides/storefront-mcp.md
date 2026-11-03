@@ -30,7 +30,7 @@ topic_v2:
 
 # Connect to Adobe Commerce Storefront MCP
 
-Adobe Commerce Storefront MCP lets compatible AI assistants use tools for Commerce catalog discovery and, where supported, cart and checkout workflows. This guide describes the onboarding path for Adobe Commerce on cloud infrastructure or on-premises (PaaS), Adobe Commerce as a Cloud Service, and Adobe Commerce Optimizer.
+[!DNL Adobe Commerce] Storefront MCP lets compatible AI assistants use tools for Commerce catalog discovery and, where supported, cart and checkout workflows. This guide describes the onboarding path for Adobe Commerce on cloud infrastructure or on-premises (PaaS), [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer].
 
 Storefront MCP exposes existing Commerce capabilities through MCP tools for any compatible agent or client, including [!DNL Brand Concierge]. The client does not need to call the underlying REST or GraphQL APIs directly.
 
@@ -64,8 +64,8 @@ Use the identifier for the Commerce instance and environment you intend to conne
 | Deployment | Identifier | Where to find it |
 |---|---|---|
 | PaaS | Environment ID or SaaS Data Space ID (a UUID) | In Commerce Admin, go to **System** > **Services** > **Commerce Services Connector** and select the production or non-production data space. |
-| Adobe Commerce as a Cloud Service | Tenant ID or Instance ID (a short, non-UUID value) | In Commerce Cloud Manager, or in the tenant segment of the storefront GraphQL endpoint or `config.json`. |
-| Adobe Commerce Optimizer | Assigned tenant or instance identifier and Adobe Commerce Optimizer view identifier | Confirm the assigned tenant identifier and `X-View-Id` with your Adobe Commerce representative. |
+| [!DNL Adobe Commerce as a Cloud Service] | Tenant ID or Instance ID (a short, non-UUID value) | In Commerce Cloud Manager, or in the tenant segment of the storefront GraphQL endpoint or `config.json`. |
+| [!DNL Adobe Commerce Optimizer] | Assigned tenant or instance identifier and [!DNL Adobe Commerce Optimizer] view identifier | Confirm the assigned tenant identifier and `X-View-Id` with your Adobe Commerce representative. |
 
 ## Connect to Storefront MCP
 
@@ -90,11 +90,11 @@ Find website, store, and store-view codes in Commerce Admin under **Stores** > *
 | Header or value | Description | Applicability |
 |---|---|---|
 | `X-Catalog-Endpoint` | Adobe Catalog Service GraphQL endpoint, for example `https://catalog-service.adobe.io/graphql`. | Required |
-| `X-Environment-Id` | PaaS data space ID or assigned Adobe Commerce as a Cloud Service/Adobe Commerce Optimizer tenant or instance identifier. | Required |
+| `X-Environment-Id` | PaaS data space ID or assigned [!DNL Adobe Commerce as a Cloud Service]/[!DNL Adobe Commerce Optimizer] tenant or instance identifier. | Required |
 | `X-Website-Code` | Website to target. A common default is `base`; confirm the value in Commerce Admin. | Required |
 | `X-Store-Code` | Store group to target. Confirm the value in Commerce Admin. | Required |
 | `X-Store-View-Code` | Store view that determines the returned locale and related store-view data. | Required |
-| `X-View-Id` | Adobe Commerce Optimizer view identifier used for Adobe Commerce Optimizer tenant routing. | Adobe Commerce Optimizer only |
+| `X-View-Id` | [!DNL Adobe Commerce Optimizer] view identifier used for [!DNL Adobe Commerce Optimizer] tenant routing. | [!DNL Adobe Commerce Optimizer] only |
 | `X-Customer-Group` | Customer group ID. Defaults to `0` if omitted. | Optional |
 | `X-Api-Key` | Public Commerce Services Connector API key. Use the key that matches the production or sandbox environment. | PaaS only |
 | `X-Magento-Admin-Endpoint` | Commerce GraphQL URL, typically the store base URL plus `/graphql`. Routes supported cart and checkout mutations to the Commerce backend. | PaaS only |
@@ -143,7 +143,7 @@ The available tool set varies by feature enablement and deployment. Treat the li
 
 ## Available tools
 
-Storefront MCP is generally available for PaaS, Adobe Commerce as a Cloud Service, and Adobe Commerce Optimizer. General availability includes product discovery and cart management. Checkout tools and custom API support remain in early access. Tool availability also depends on feature enablement and tenant configuration. Use `tools/list` to confirm which tools are available to your environment.
+Storefront MCP is generally available for PaaS, [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer]. General availability includes product discovery and cart management. Checkout tools and custom API support remain in early access. Tool availability also depends on feature enablement and tenant configuration. Use `tools/list` to confirm which tools are available to your environment.
 
 ### Product discovery
 
@@ -169,7 +169,7 @@ Storefront MCP is generally available for PaaS, Adobe Commerce as a Cloud Servic
 
 ### Checkout
 
-Checkout tools remain in early access. They are documented for PaaS and Adobe Commerce as a Cloud Service, not Adobe Commerce Optimizer.
+Checkout tools remain in early access. They are documented for PaaS and [!DNL Adobe Commerce as a Cloud Service], not [!DNL Adobe Commerce Optimizer].
 
 | Tool | Purpose | Dependency or note |
 |---|---|---|
@@ -181,7 +181,27 @@ Checkout tools remain in early access. They are documented for PaaS and Adobe Co
 | `get_available_payment_methods` | Retrieve payment methods available for the cart. | Set the billing address first. |
 | `set_payment_method` | Set the selected payment method. | Use a method supported by the Commerce store. |
 | `place_order` | Submit the cart as an order. | Irreversible. Requires cart items, a billing address, a payment method, and—unless the cart is virtual—a shipping address and shipping method. |
-| `guest_order` | Retrieve guest order details using the order number, email, and billing last name. | Documented for PaaS and Adobe Commerce as a Cloud Service; supplied details must match the order. |
+| `guest_order` | Retrieve guest order details using the order number, email, and billing last name. | Documented for PaaS and [!DNL Adobe Commerce as a Cloud Service]; supplied details must match the order. |
+
+## Use cases
+
+Compatible agents can use the available tools to support these storefront scenarios. The tools available to your agent depend on deployment, feature enablement, and tenant configuration.
+
+### Help shoppers find products
+
+An agent can interpret a shopper's request, search the catalog, and refine results with filters or category context. This use case requires [!DNL Live Search].
+
+### Help shoppers evaluate products
+
+An agent can retrieve product details by SKU, inspect configurable variants, and use category data to answer questions about products. If [!DNL Product Recommendations] is enabled, the agent can also retrieve recommendations for a product and page context. Agents can use retrieved details to summarize differences between products.
+
+### Help shoppers manage a cart
+
+An agent can add products to a guest cart, show cart contents and totals, or remove items. Where `update_cart_items` is available, the agent can also change quantities. The agent must retain the cart ID for later operations.
+
+### Help shoppers check out
+
+In PaaS and [!DNL Adobe Commerce as a Cloud Service] deployments with checkout tools enabled, an agent can collect guest checkout details, retrieve shipping and payment options, and submit an order. Checkout tools remain in early access and are not documented for [!DNL Adobe Commerce Optimizer]. The agent must review the cart with the shopper before calling `place_order`, which is irreversible.
 
 ### Guest checkout workflow
 
@@ -194,7 +214,7 @@ For deployments with checkout tools enabled:
 1. Retrieve and select a payment method.
 1. Review the cart and obtain shopper confirmation before calling `place_order`.
 
-`place_order` submits the order and is irreversible. Checkout tools are not documented for Adobe Commerce Optimizer.
+`place_order` submits the order and is irreversible. Checkout tools are not documented for [!DNL Adobe Commerce Optimizer].
 
 The payment tools select a payment method configured for the Commerce store. The onboarding material does not specify separate payment-processor integrations or broader payment handling; confirm those requirements with your Adobe Commerce representative.
 
