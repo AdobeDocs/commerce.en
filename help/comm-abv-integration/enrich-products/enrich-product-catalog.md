@@ -72,7 +72,7 @@ When enrichments reach your source catalog, channels that use those product fiel
 
 >[!NOTE]
 >
->Catalog Enrichment requires a catalog connection to [!DNL Adobe Brand Visibility]. For a third-party catalog, configure the feed to [!DNL Adobe Commerce Optimizer] and the integration that retrieves deployed updates. See the [integration overview](overview.md).
+>Catalog Enrichment requires a catalog connection to [!DNL Adobe Brand Visibility]. For a third-party catalog, configure the feed to [!DNL Adobe Commerce Optimizer] and the integration that retrieves deployed updates. See the [integration overview](../overview.md).
 
 <!--![Apply enrichments dialog](/help/dashboards/opportunities/assets/enrich-product-catalog-deploy.png)-->
 

@@ -65,7 +65,7 @@ The optimization is delivered exclusively to AI user agents via the CDN edge lay
 
 >[!NOTE]
 >
->Deploying optimizations requires a catalog connection and completed Optimize at Edge onboarding. Connect an [!DNL Adobe Commerce Cloud (PaaS)] catalog through its integration setup. For a third-party catalog, send the catalog to [!DNL Adobe Commerce Optimizer] as described in the [integration overview](overview.md#third-party-commerce-workflow).
+>Deploying optimizations requires a catalog connection and completed Optimize at Edge onboarding. Connect an [!DNL Adobe Commerce Cloud (PaaS)] catalog through its integration setup. For a third-party catalog, send the catalog to [!DNL Adobe Commerce Optimizer] as described in the [integration overview](../overview.md#third-party-commerce-workflow).
 
 If the catalog connection is not configured, the UI directs you to complete setup before you deploy enrichments.
 
