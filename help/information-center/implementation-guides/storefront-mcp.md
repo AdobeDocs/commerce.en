@@ -1,6 +1,6 @@
 ---
 title: Connect to Adobe Commerce Storefront MCP
-description: Learn how to request access to and connect an AI assistant to Adobe Commerce Storefront MCP for product discovery, cart management, and supported checkout workflows.
+description: Learn how to connect an AI assistant to Adobe Commerce Storefront MCP for product discovery and cart management, and request early access to checkout tools.
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
@@ -32,9 +32,7 @@ topic_v2:
 
 Adobe Commerce Storefront MCP lets compatible AI assistants use tools for Commerce catalog discovery and, where supported, cart and checkout workflows. This guide describes the onboarding path for Adobe Commerce on cloud infrastructure or on-premises (PaaS), Adobe Commerce as a Cloud Service, and Adobe Commerce Optimizer.
 
->[!IMPORTANT]
->
->Storefront MCP is available only to approved early-access environments. The endpoint and available tools depend on your deployment and enabled Commerce features. Contact your Adobe Commerce representative to confirm eligibility, access, and capabilities before implementation. Do not assume an endpoint or feature is available until it has been confirmed for your environment.
+Storefront MCP exposes existing Commerce capabilities through MCP tools for any compatible agent or client, including [!DNL Brand Concierge]. The client does not need to call the underlying REST or GraphQL APIs directly.
 
 Watch the following video for a high-level overview of the Storefront MCP:
 
@@ -53,13 +51,11 @@ If you use [!DNL Adobe Commerce Optimizer], the services required for Storefront
 
 If a required service is not enabled, ask your Commerce administrator about enabling it. An alternative onboarding path uses the MCP enablement module to make catalog data available to Adobe Commerce SaaS services. Confirm that your organization has approved this data-sharing option before proceeding.
 
-## Request access
+## Get access
 
-1. Contact your Adobe Commerce representative to request early-access enrollment and an endpoint for your environment.
-1. Provide your deployment type, target environment, intended use case, and whether the environment is production or non-production.
-1. Confirm the prerequisites and feature set for your use case.
-1. If approved, use the endpoint and connection details provided for your environment.
-1. Test in a non-production environment before using production.
+Product discovery and cart management do not require early-access enrollment. To request early access to checkout tools or custom API support, contact your Adobe Commerce representative and provide your deployment type, target environment, intended use case, and whether the environment is production or non-production.
+
+Use the endpoint and connection details assigned to your tenant and environment. Confirm the prerequisites and feature set for your use case, then test in a non-production environment before using production.
 
 ## Identify your deployment and environment
 
@@ -147,7 +143,7 @@ The available tool set varies by feature enablement and deployment. Treat the li
 
 ## Available tools
 
-Tool availability depends on deployment type, feature enablement, and tenant configuration. Use `tools/list` to confirm which tools are available to your environment.
+Storefront MCP is generally available for PaaS, Adobe Commerce as a Cloud Service, and Adobe Commerce Optimizer. General availability includes product discovery and cart management. Checkout tools and custom API support remain in early access. Tool availability also depends on feature enablement and tenant configuration. Use `tools/list` to confirm which tools are available to your environment.
 
 ### Product discovery
 
@@ -173,7 +169,7 @@ Tool availability depends on deployment type, feature enablement, and tenant con
 
 ### Checkout
 
-Checkout tools are documented for PaaS and Adobe Commerce as a Cloud Service, not Adobe Commerce Optimizer.
+Checkout tools remain in early access. They are documented for PaaS and Adobe Commerce as a Cloud Service, not Adobe Commerce Optimizer.
 
 | Tool | Purpose | Dependency or note |
 |---|---|---|
@@ -202,9 +198,9 @@ For deployments with checkout tools enabled:
 
 The payment tools select a payment method configured for the Commerce store. The onboarding material does not specify separate payment-processor integrations or broader payment handling; confirm those requirements with your Adobe Commerce representative.
 
-## Custom MCP tools
+## Custom API support
 
-Custom MCP or custom API tools are not described as an enabled capability in the onboarding tool inventory. Confirm availability, supported configuration, and any early-access enrollment requirements with your Adobe Commerce representative before planning a custom tool integration.
+Custom API support is available only through early access. Contact your Adobe Commerce representative to confirm access and supported configuration before planning a custom tool integration.
 
 ## Optional: install the MCP enablement module
 
