@@ -30,15 +30,19 @@ topic_v2:
 
 # Connect to Adobe Commerce Storefront MCP
 
-Adobe Commerce Storefront MCP (SMCP) lets compatible AI assistants use tools for Commerce catalog discovery and, where supported, cart and checkout workflows. This guide describes the onboarding path for Adobe Commerce on cloud infrastructure or on-premises (PaaS), Adobe Commerce as a Cloud Service (ACCS), and Adobe Commerce Optimizer (ACO).
+Adobe Commerce Storefront MCP lets compatible AI assistants use tools for Commerce catalog discovery and, where supported, cart and checkout workflows. This guide describes the onboarding path for Adobe Commerce on cloud infrastructure or on-premises (PaaS), Adobe Commerce as a Cloud Service, and Adobe Commerce Optimizer.
 
 >[!IMPORTANT]
 >
 >Storefront MCP is available only to approved early-access environments. The endpoint and available tools depend on your deployment and enabled Commerce features. Contact your Adobe Commerce representative to confirm eligibility, access, and capabilities before implementation. Do not assume an endpoint or feature is available until it has been confirmed for your environment.
 
+Watch the following video for a high-level overview of the Storefront MCP:
+
+>[!VIDEO](https://video.tv.adobe.com/v/3492285)
+
 ## Prerequisites
 
-If you use [!DNL Adobe Commerce Optimizer] (ACO), the services required for Storefront MCP are already installed and configured for you. The following services and subscription apply only to PaaS and [!DNL Adobe Commerce as a Cloud Service] (ACCS) deployments:
+If you use [!DNL Adobe Commerce Optimizer], the services required for Storefront MCP are already installed and configured for you. The following services and subscription apply only to Adobe Commerce on cloud infrastructure or on-premises (PaaS) and [!DNL Adobe Commerce as a Cloud Service] deployments:
 
 | Service or setting | What it enables |
 |---|---|
@@ -64,10 +68,12 @@ Use the identifier for the Commerce instance and environment you intend to conne
 | Deployment | Identifier | Where to find it |
 |---|---|---|
 | PaaS | Environment ID or SaaS Data Space ID (a UUID) | In Commerce Admin, go to **System** > **Services** > **Commerce Services Connector** and select the production or non-production data space. |
-| ACCS | Tenant ID or Instance ID (a short, non-UUID value) | In Commerce Cloud Manager, or in the tenant segment of the storefront GraphQL endpoint or `config.json`. |
-| ACO | Assigned tenant or instance identifier and ACO view identifier | Confirm the assigned tenant identifier and `X-View-Id` with your Adobe Commerce representative. |
+| Adobe Commerce as a Cloud Service | Tenant ID or Instance ID (a short, non-UUID value) | In Commerce Cloud Manager, or in the tenant segment of the storefront GraphQL endpoint or `config.json`. |
+| Adobe Commerce Optimizer | Assigned tenant or instance identifier and Adobe Commerce Optimizer view identifier | Confirm the assigned tenant identifier and `X-View-Id` with your Adobe Commerce representative. |
 
 ## Connect to Storefront MCP
+
+Use the endpoint assigned to your environment, provide the required deployment-specific headers, and initialize your MCP client before testing the available tools.
 
 ### Get the endpoint
 
@@ -88,11 +94,11 @@ Find website, store, and store-view codes in Commerce Admin under **Stores** > *
 | Header or value | Description | Applicability |
 |---|---|---|
 | `X-Catalog-Endpoint` | Adobe Catalog Service GraphQL endpoint, for example `https://catalog-service.adobe.io/graphql`. | Required |
-| `X-Environment-Id` | PaaS data space ID or assigned ACCS/ACO tenant or instance identifier. | Required |
+| `X-Environment-Id` | PaaS data space ID or assigned Adobe Commerce as a Cloud Service/Adobe Commerce Optimizer tenant or instance identifier. | Required |
 | `X-Website-Code` | Website to target. A common default is `base`; confirm the value in Commerce Admin. | Required |
 | `X-Store-Code` | Store group to target. Confirm the value in Commerce Admin. | Required |
 | `X-Store-View-Code` | Store view that determines the returned locale and related store-view data. | Required |
-| `X-View-Id` | ACO view identifier used for ACO tenant routing. | ACO only |
+| `X-View-Id` | Adobe Commerce Optimizer view identifier used for Adobe Commerce Optimizer tenant routing. | Adobe Commerce Optimizer only |
 | `X-Customer-Group` | Customer group ID. Defaults to `0` if omitted. | Optional |
 | `X-Api-Key` | Public Commerce Services Connector API key. Use the key that matches the production or sandbox environment. | PaaS only |
 | `X-Magento-Admin-Endpoint` | Commerce GraphQL URL, typically the store base URL plus `/graphql`. Routes supported cart and checkout mutations to the Commerce backend. | PaaS only |
@@ -167,7 +173,7 @@ Tool availability depends on deployment type, feature enablement, and tenant con
 
 ### Checkout
 
-Checkout tools are documented for PaaS and ACCS, not ACO.
+Checkout tools are documented for PaaS and Adobe Commerce as a Cloud Service, not Adobe Commerce Optimizer.
 
 | Tool | Purpose | Dependency or note |
 |---|---|---|
@@ -179,7 +185,7 @@ Checkout tools are documented for PaaS and ACCS, not ACO.
 | `get_available_payment_methods` | Retrieve payment methods available for the cart. | Set the billing address first. |
 | `set_payment_method` | Set the selected payment method. | Use a method supported by the Commerce store. |
 | `place_order` | Submit the cart as an order. | Irreversible. Requires cart items, a billing address, a payment method, and—unless the cart is virtual—a shipping address and shipping method. |
-| `guest_order` | Retrieve guest order details using the order number, email, and billing last name. | Documented for PaaS and ACCS; supplied details must match the order. |
+| `guest_order` | Retrieve guest order details using the order number, email, and billing last name. | Documented for PaaS and Adobe Commerce as a Cloud Service; supplied details must match the order. |
 
 ### Guest checkout workflow
 
@@ -192,7 +198,7 @@ For deployments with checkout tools enabled:
 1. Retrieve and select a payment method.
 1. Review the cart and obtain shopper confirmation before calling `place_order`.
 
-`place_order` submits the order and is irreversible. Checkout tools are not documented for ACO.
+`place_order` submits the order and is irreversible. Checkout tools are not documented for Adobe Commerce Optimizer.
 
 The payment tools select a payment method configured for the Commerce store. The onboarding material does not specify separate payment-processor integrations or broader payment handling; confirm those requirements with your Adobe Commerce representative.
 
