@@ -88,7 +88,7 @@ Approved catalog enrichments are stored in [!DNL Adobe Commerce Optimizer]. Opti
 
 Use this tab when a third-party commerce platform is the catalog system of record. [!DNL Adobe Commerce Optimizer] provides the intermediary catalog used by [!DNL Adobe Brand Visibility].
 
-1. Configure a feed that sends the third-party catalog to [!DNL Adobe Commerce Optimizer].
+1. Configure a feed that sends the third-party catalog to [!DNL Adobe Commerce Optimizer]. See the [Salesforce Commerce connector](../../optimizer/developer/salesforce-connector.md) to learn more.
 1. In the [!DNL Adobe Brand Visibility] UI, open **Customer Configuration**, select the **[!UICONTROL Commerce]** tab, and add a store view for the third-party storefront.
 1. Enter the public storefront URL and save the configuration.
 1. Work with your Technical Account Manager to connect the ingested catalog in [!DNL Adobe Commerce Optimizer] to the store view in your [!DNL Adobe Brand Visibility] tenant, then verify that catalog and storefront data are available.

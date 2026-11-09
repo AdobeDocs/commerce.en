@@ -32,6 +32,8 @@ Connecting a commerce catalog to [!DNL Adobe Brand Visibility] lets you move fro
 
 When [!DNL Adobe Commerce Cloud (PaaS)] is the catalog source, approved catalog updates can be applied to the Commerce catalog. For a third-party source, [!DNL Adobe Commerce Optimizer] is the intermediary: it receives the catalog feed and stores approved catalog enrichments, which your platform retrieves and synchronizes. See [Integration limits and boundaries](boundaries-limits.md).
 
+![Integration Overview](./assets/integration-overview.png)
+
 ## Who this is for {#who-this-is-for}
 
 - **Digital marketers and merchandisers** who want product data to be accurate and consistent in LLM-driven answers and who need a controlled way to improve catalog copy at scale.
