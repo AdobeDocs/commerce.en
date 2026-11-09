@@ -40,16 +40,24 @@ Watch the following video for a high-level overview of the Storefront MCP:
 
 ## Prerequisites
 
-If you use [!DNL Adobe Commerce Optimizer], the services required for Storefront MCP are already installed and configured for you. The following services and subscription apply only to Adobe Commerce on cloud infrastructure or on-premises (PaaS) and [!DNL Adobe Commerce as a Cloud Service] deployments:
+If you use [!DNL Adobe Commerce Optimizer], the services used by Storefront MCP are already installed and configured for you. For [!DNL Adobe Commerce] on cloud infrastructure or on-premises (PaaS) and [!DNL Adobe Commerce as a Cloud Service], choose an onboarding path based on your existing services and data-sharing requirements.
+
+### Use existing Commerce services
+
+For this path, [!DNL Catalog Service] provides catalog data. If your use case needs search, add [!DNL Live Search]. If it needs recommendations, add [!DNL Product Recommendations].
 
 | Service or setting | What it enables |
 |---|---|
-| [[!DNL Catalog Service]](../../catalog-service/overview.md) | Required for Storefront MCP functionality. |
-| [[!DNL Live Search]](../../live-search/overview.md) | Required for search capabilities, including product search, search facets, and category search. |
-| [[!DNL Product Recommendations]](../../product-recommendations/overview.md) | Required only for recommendations. The recommendations tool is feature-gated and might not appear in the tool list unless enabled. |
-| Adobe Commerce Catalog subscription | An active subscription is required. |
+| [[!DNL Catalog Service]](../../catalog-service/overview.md) | Provides catalog data for Storefront MCP. |
+| [[!DNL Live Search]](../../live-search/overview.md) | Enables search capabilities, including product search, search facets, and category search. Enable it if your use case needs search. |
+| [[!DNL Product Recommendations]](../../product-recommendations/overview.md) | Enables product recommendations. Enable it only if your use case needs recommendations. |
+| [!DNL Adobe Commerce] Catalog subscription | An active subscription is needed for this onboarding path. |
 
-If a required service is not enabled, ask your Commerce administrator about enabling it. An alternative onboarding path uses the MCP enablement module to make catalog data available to Adobe Commerce SaaS services. Confirm that your organization has approved this data-sharing option before proceeding.
+If you use existing Commerce services, confirm that the required services for your use cases are enabled. Ask your Commerce administrator to enable any services that are not configured.
+
+### Use the MCP enablement module
+
+As an alternative, install the MCP enablement module to export catalog data from your Commerce instance to [!DNL Adobe Commerce] SaaS services. These services process your catalog information, such as products, attributes, prices, and categories, to provide Storefront MCP functionality. Before you install the module, confirm that your organization approves sharing this catalog data with Adobe. For installation steps, see [Install the MCP enablement module](#optional-install-the-mcp-enablement-module).
 
 ## Get access
 
@@ -89,7 +97,7 @@ Find website, store, and store-view codes in Commerce Admin under **Stores** > *
 
 | Header or value | Description | Applicability |
 |---|---|---|
-| `X-Catalog-Endpoint` | Adobe Catalog Service GraphQL endpoint, for example `https://catalog-service.adobe.io/graphql`. | Required |
+| `X-Catalog-Endpoint` | Adobe Catalog Service GraphQL endpoint, for example `https://catalog-service.adobe.io/graphql`. | Optional |
 | `X-Environment-Id` | PaaS data space ID or assigned [!DNL Adobe Commerce as a Cloud Service]/[!DNL Adobe Commerce Optimizer] tenant or instance identifier. | Required |
 | `X-Website-Code` | Website to target. A common default is `base`; confirm the value in Commerce Admin. | Required |
 | `X-Store-Code` | Store group to target. Confirm the value in Commerce Admin. | Required |
@@ -109,7 +117,6 @@ Use an MCP client that supports HTTP POST and JSON-RPC 2.0. Include the required
 POST /mcp HTTP/1.1
 Content-Type: application/json
 Accept: application/json, text/event-stream
-X-Catalog-Endpoint: https://catalog-service.adobe.io/graphql
 X-Environment-Id: <environment-or-tenant-id>
 X-Website-Code: <website-code>
 X-Store-Code: <store-code>
