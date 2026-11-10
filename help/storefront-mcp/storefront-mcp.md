@@ -1,6 +1,6 @@
 ---
-title: Connect to Adobe Commerce Storefront MCP
-description: Learn how to connect an AI assistant to [!DNL Adobe Commerce] Storefront MCP for product discovery and cart management, and request early access to checkout tools and custom tools.
+title: "Connect to [!DNL Adobe Commerce] Storefront MCP"
+description: "Learn how to connect your [!DNL Adobe Commerce] instance to the [!DNL Adobe Commerce] Storefront MCP for product discovery and cart management, and request early access to checkout tools and custom tools."
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
@@ -30,9 +30,9 @@ topic_v2:
 
 # Connect to Adobe Commerce Storefront MCP
 
-[!DNL Adobe Commerce] Storefront MCP lets compatible AI assistants use tools for Commerce catalog discovery and, where supported, cart and checkout workflows. This guide describes the onboarding path for Adobe Commerce on cloud infrastructure or on-premises (PaaS), [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer].
+[!DNL Adobe Commerce] Storefront MCP lets compatible AI assistants use tools for Commerce catalog discovery. This guide describes the onboarding path for Adobe Commerce on cloud infrastructure or on-premises (PaaS), [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer].
 
-Storefront MCP exposes existing Commerce capabilities through MCP tools for any compatible agent or client, including [!DNL Brand Concierge]. The client does not need to call the underlying REST or GraphQL APIs directly.
+Storefront MCP exposes existing Commerce capabilities through MCP tools for any compatible agent or client, including [[!DNL Brand Concierge]](../comm-bc-integration/comm-bc-integration.md). The client does not need to call the underlying REST or GraphQL APIs directly.
 
 ## Prerequisites
 
@@ -158,20 +158,20 @@ Custom tools let you add business-specific functionality when your implementatio
 ### Product discovery
 
 | Tool | Purpose | Dependency or note |
-|---|---|---|
-| `product_search` | Search products using a phrase, filters, sorting, and pagination. | [!DNL Live Search] is required. |
-| `searchable_attributes` | List attribute codes available for filtering and sorting. | [!DNL Live Search] is required. Use supported attribute codes in search filters. |
-| `product_facets` | Return available filter values and counts for a search context. | [!DNL Live Search] is required. |
-| `search_categories` | Find candidate categories for a phrase. | [!DNL Live Search] is required. |
+| --- | --- | --- |
+| `product_search` | Search products using a phrase, filters, sorting, and pagination. | [!DNL Live Search] is required for PaaS deployments. |
+| `searchable_attributes` | List attribute codes available for filtering and sorting. | [!DNL Live Search] is required for PaaS deployments. Use supported attribute codes in search filters. |
+| `product_facets` | Return available filter values and counts for a search context. | [!DNL Live Search] is required for PaaS deployments. |
+| `search_categories` | Find candidate categories for a phrase. | [!DNL Live Search] is required for PaaS deployments. |
 | `product_data` | Retrieve product details by exact SKU. | Catalog data must be available. Search first if you need to find the SKU. |
 | `product_variants` | Retrieve variants and option combinations for a configurable product. | Catalog data must be available. |
 | `categories_data` | Retrieve a category and up to three levels of descendants by category ID. | Uses Commerce category data. |
-| `product_recommendations` | Retrieve recommendation units for a product and page context. | [!DNL Product Recommendations] is required. This feature-gated tool might be absent from `tools/list`. |
+| `product_recommendations` | Retrieve recommendation units for a product and page context. | [!DNL Product Recommendations] is required for PaaS deployments.|
 
 ### Cart management
 
 | Tool | Purpose | Dependency or note |
-|---|---|---|
+| --- | --- | --- |
 | `add_to_cart` | Create a guest cart when needed and add products. | Save the returned cart ID for later operations. |
 | `get_cart` | Retrieve cart contents, item details, and totals. | Requires the cart ID. |
 | `remove_from_cart` | Remove a cart item by its item UID. | Requires the cart ID and item UID. |
@@ -182,7 +182,7 @@ Custom tools let you add business-specific functionality when your implementatio
 Checkout tools remain in early access. They are documented for PaaS and [!DNL Adobe Commerce as a Cloud Service], not [!DNL Adobe Commerce Optimizer].
 
 | Tool | Purpose | Dependency or note |
-|---|---|---|
+| --- | --- | --- |
 | `set_guest_email` | Set the email address on a guest cart. | Used in the guest checkout workflow. |
 | `set_shipping_address` | Set the cart's shipping address. | Required before retrieving shipping methods. |
 | `get_available_shipping_methods` | Retrieve shipping methods for the cart. | Set the shipping address first. |
@@ -199,7 +199,7 @@ Compatible agents can use the available tools to support these storefront scenar
 
 ### Help shoppers find products
 
-An agent can interpret a shopper's request, search the catalog, and refine results with filters or category context. This use case requires [!DNL Live Search].
+An agent can interpret a shopper's request, search the catalog, and refine results with filters or category context. This use case requires [!DNL Live Search] for PaaS deployments.
 
 ### Help shoppers evaluate products
 
@@ -275,7 +275,7 @@ CDN routing is optional. Coordinate the implementation with your CDN provider an
 ## Troubleshooting
 
 | Symptom | Checks |
-|---|---|
+| --- | --- |
 | Authentication or tenant-validation error | Verify the endpoint, environment or tenant ID, and deployment-specific headers. For PaaS, confirm that the API key matches the selected environment. |
 | Search tools missing or failing | Confirm that [!DNL Live Search] is enabled and catalog data is available. |
 | Recommendations tool missing | Confirm that [!DNL Product Recommendations] is enabled for the tenant. |
@@ -287,6 +287,7 @@ If the issue persists, contact your Adobe Commerce representative with the envir
 
 ## Related documentation
 
+- [Integrate Brand Concierge with Commerce](../comm-bc-integration/comm-bc-integration.md)
 - [Set up Commerce services](/help/information-center/implementation-guides/set-up-commerce-services.md)
 - [Storefronts](/help/information-center/storefronts/overview.md)
 - [Support for custom product types in SaaS catalog data export](../data-export/custom-product-types.md)
