@@ -45,6 +45,7 @@ nudge: true
    - [Overview](implementation-guides/overview.md)
    - [Storefront MCP overview](implementation-guides/storefront-mcp-overview.md)
    - [[!DNL Brand Concierge] integration overview](implementation-guides/brand-concierge-integration-overview.md)
+   - [[!DNL Adobe Brand Visibility] integration overview](implementation-guides/comm-abv-integration-overview.md)
    - [Build a new storefront](implementation-guides/build-new-storefront.md)
    - [Modernize an existing storefront](implementation-guides/modernize-storefront.md)
    - [Configure payments](implementation-guides/configure-payments.md)

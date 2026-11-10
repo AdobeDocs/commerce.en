@@ -14,6 +14,7 @@ The [!DNL Adobe Commerce] integration makes product catalog data available to [!
 ## Getting started
 
 
+
 ## Related guidance
 
 For details about catalog data, ingestion, updates, and the Storefront MCP connection, see [[!DNL Adobe Commerce] integration with [!DNL Brand Concierge]](/help/comm-bc-integration/comm-bc-integration.md).

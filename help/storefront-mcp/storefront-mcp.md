@@ -43,7 +43,7 @@ Prerequisites depend on your deployment. [!DNL Adobe Commerce as a Cloud Service
 You can use existing Commerce services or install the MCP enablement module to make catalog data available to Storefront MCP.
 
 | Service or setting | What it enables |
-|---|---|
+| --- | --- |
 | [[!DNL Catalog Service]](../catalog-service/overview.md) | Provides catalog data for Storefront MCP. |
 | [[!DNL Live Search]](../live-search/overview.md) | Enables search capabilities, including product search, search facets, and category search. Enable it if your use case needs search. |
 | [[!DNL Product Recommendations]](../product-recommendations/overview.md) | Enables product recommendations. Enable it if your use case needs recommendations. |
@@ -70,7 +70,7 @@ Use the endpoint and connection details assigned to your tenant and environment.
 Use the identifier for the Commerce instance and environment you intend to connect. Data spaces and tenants are isolated; do not reuse an identifier across environments.
 
 | Deployment | Identifier | Where to find it |
-|---|---|---|
+| --- | --- | --- |
 | PaaS | Environment ID or SaaS Data Space ID (a UUID) | In Commerce Admin, go to **System** > **Services** > **Commerce Services Connector** and select the production or non-production data space. |
 | [!DNL Adobe Commerce as a Cloud Service] | Tenant ID or Instance ID (a short, non-UUID value) | In Commerce Cloud Manager, or in the tenant segment of the storefront GraphQL endpoint or `config.json`. |
 | [!DNL Adobe Commerce Optimizer] | Assigned tenant or instance identifier and [!DNL Adobe Commerce Optimizer] view identifier | Confirm the assigned tenant identifier and `X-View-Id` with your Adobe Commerce representative. |
@@ -84,7 +84,7 @@ Use the endpoint assigned to your environment, provide the required deployment-s
 Use the endpoint assigned to your tenant and environment. The following public endpoint patterns are provided for reference; your assigned endpoint is authoritative.
 
 | Deployment | Endpoint pattern |
-|---|---|
+| --- | --- |
 | PaaS production | `https://commerce-storefront.adobe.io/mcp` |
 | PaaS sandbox | `https://commerce-storefront-sandbox.adobe.io/mcp` |
 | Cell deployment | `https://<cell-id>[-sandbox].api.commerce.adobe.com/<tenant-id>/storefront/mcp` |
@@ -96,7 +96,7 @@ Do not infer or substitute a production or sandbox endpoint.
 Find website, store, and store-view codes in Commerce Admin under **Stores** > **All Stores**. Copy each value exactly as configured.
 
 | Header or value | Description | Applicability |
-|---|---|---|
+| --- | --- | --- |
 | `X-Environment-Id` | PaaS data space ID or assigned [!DNL Adobe Commerce as a Cloud Service]/[!DNL Adobe Commerce Optimizer] tenant or instance identifier. | Required |
 | `X-Website-Code` | Website to target. A common default is `base`; confirm the value in Commerce Admin. | Required |
 | `X-Store-Code` | Store group to target. Confirm the value in Commerce Admin. | Required |
@@ -166,7 +166,7 @@ Custom tools let you add business-specific functionality when your implementatio
 | `product_data` | Retrieve product details by exact SKU. | Catalog data must be available. Search first if you need to find the SKU. |
 | `product_variants` | Retrieve variants and option combinations for a configurable product. | Catalog data must be available. |
 | `categories_data` | Retrieve a category and up to three levels of descendants by category ID. | Uses Commerce category data. |
-| `product_recommendations` | Retrieve recommendation units for a product and page context. | [!DNL Product Recommendations] is required for PaaS deployments.|
+| `product_recommendations` | Retrieve recommendation units for a product and page context. | [!DNL Product Recommendations] is required for PaaS deployments. |
 
 ### Cart management
 
