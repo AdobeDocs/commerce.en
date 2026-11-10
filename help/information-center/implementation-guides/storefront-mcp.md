@@ -1,6 +1,6 @@
 ---
 title: Connect to Adobe Commerce Storefront MCP
-description: Learn how to connect an AI assistant to Adobe Commerce Storefront MCP for product discovery and cart management, and request early access to checkout tools.
+description: Learn how to connect an AI assistant to [!DNL Adobe Commerce] Storefront MCP for product discovery and cart management, and request early access to checkout tools and custom tools.
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
@@ -61,7 +61,7 @@ As an alternative, install the MCP enablement module to export catalog data from
 
 ## Get access
 
-Product discovery and cart management do not require early-access enrollment. To request early access to checkout tools or custom API support, contact your Adobe Commerce representative and provide your deployment type, target environment, intended use case, and whether the environment is production or non-production.
+Product discovery and cart management do not require early-access enrollment. To request early access to checkout tools or custom tool support, contact your [!DNL Adobe Commerce] representative and provide your deployment type, target environment, intended use case, and whether the environment is production or non-production.
 
 Use the endpoint and connection details assigned to your tenant and environment. Confirm the prerequisites and feature set for your use case, then test in a non-production environment before using production.
 
@@ -150,7 +150,7 @@ The available tool set varies by feature enablement and deployment. Treat the li
 
 ## Available tools
 
-Storefront MCP is generally available for PaaS, [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer]. General availability includes product discovery and cart management. Checkout tools and custom API support remain in early access. Tool availability also depends on feature enablement and tenant configuration. Use `tools/list` to confirm which tools are available to your environment.
+Storefront MCP is generally available for PaaS, [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer]. General availability includes product discovery and cart management. Checkout tools and custom tool support remain in early access. Tool availability also depends on feature enablement and tenant configuration. Use `tools/list` to confirm which tools are available to your environment.
 
 ### Product discovery
 
@@ -225,9 +225,84 @@ For deployments with checkout tools enabled:
 
 The payment tools select a payment method configured for the Commerce store. The onboarding material does not specify separate payment-processor integrations or broader payment handling; confirm those requirements with your Adobe Commerce representative.
 
-## Custom API support
+## Add custom tools
 
-Custom API support is available only through early access. Contact your Adobe Commerce representative to confirm access and supported configuration before planning a custom tool integration.
+Custom tools extend an existing Storefront MCP deployment. They do not provide Storefront MCP access by themselves. Build a separate MCP server with the [!DNL Adobe App Builder] template, deploy it to [!DNL Adobe I/O Runtime], and register its endpoint so Storefront MCP can list and invoke your tools.
+
+Custom tool support is available only through early access. Contact your [!DNL Adobe Commerce] representative to confirm availability for your deployment.
+
+### Prerequisites
+
+- Your organization is allowlisted for Storefront MCP and actively uses it.
+- Your deployment uses [!DNL Adobe Commerce] on cloud infrastructure or on-premises (PaaS), or [!DNL Adobe Commerce as a Cloud Service].
+- Node.js 22 or later is installed.
+- You have the [!DNL Adobe I/O CLI], an [!DNL Adobe Developer Console] project with [!DNL Adobe App Builder] access, and a Runtime workspace.
+- [!DNL Catalog Service] or the MCP enablement module is configured.
+- An MCP client or tool for testing, such as MCP Inspector. This prerequisite is optional.
+
+### Build and deploy the server
+
+1. Sign in to the [!DNL Adobe I/O CLI], create a project directory, and initialize it with the custom tools template.
+
+   ```bash
+   aio login
+   mkdir my-commerce-tools
+   cd my-commerce-tools
+   aio app init --template @adobe/generator-app-commerce-merchandising-mcp-custom-tools
+   ```
+
+1. Install dependencies, create the local environment file, and link the project to your Runtime workspace.
+
+   ```bash
+   npm install
+   cp .env.example .env
+   aio app use
+   ```
+
+   Set `IMS_ENV=prod` in `.env`.
+
+1. In `actions/mcp-tool/tools.js`, define each tool with `defineTool()`. Specify its name, description, input schema, and handler, then add it to the `TOOLS` array.
+
+1. Set `authenticated: true` only when a tool needs the caller's identity. The handler then receives the caller's token, client ID, and scopes. All MCP POST requests require an [!DNL Adobe Identity Management Services] (IMS) access token. Never log or return the token. Configure backend secrets as action inputs in `app.config.yaml`.
+
+1. Run the tests and lint checks, then build and deploy the app.
+
+   ```bash
+   npm test
+   npm run lint
+   aio app build
+   aio app deploy
+   ```
+
+   The deploy output includes an HTTPS endpoint in this format: `https://<namespace>.adobeioruntime.net/api/v1/web/<runtime-package>/mcp-tool`.
+
+### Register the server
+
+Register the deployed endpoint from the [!DNL Adobe Commerce] application root with the Adobe-provided `bin/onboard-custom-tools` script. Registration requests use [!DNL Adobe Commerce] JWT authentication. IMS technical-account credentials might not be accepted.
+
+1. Preview the registration request without sending it.
+
+   ```bash
+   php bin/onboard-custom-tools onboard --dry-run \
+     --runtime-url=https://<namespace>.adobeioruntime.net/api/v1/web/<runtime-package>/mcp-tool
+   ```
+
+1. Register the endpoint using the URL from your deployment.
+
+   ```bash
+   php bin/onboard-custom-tools onboard \
+     --runtime-url=https://<namespace>.adobeioruntime.net/api/v1/web/<runtime-package>/mcp-tool
+   ```
+
+   Register the exact endpoint URL. The script does not append `/mcp`.
+
+1. Confirm the registration and discovered tools.
+
+   ```bash
+   php bin/onboard-custom-tools get
+   ```
+
+After you deploy tool changes, run `php bin/onboard-custom-tools refresh` to update the registered tool definitions. To remove the registration, run `php bin/onboard-custom-tools delete`.
 
 ## Optional: install the MCP enablement module
 
