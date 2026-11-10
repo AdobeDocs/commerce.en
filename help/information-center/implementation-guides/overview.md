@@ -41,7 +41,7 @@ topic_v2:
 These guides walk through common implementation journeys that span multiple Adobe Commerce products and services. Each guide frames the problem and points to the authoritative documentation for the detailed steps.
 
 - [Build a new storefront](build-new-storefront.md)
-- [Connect to Adobe Commerce Storefront MCP](storefront-mcp.md)
+- [Connect to Adobe Commerce Storefront MCP](/help/storefront-mcp/storefront-mcp.md)
 - [Modernize an existing storefront](modernize-storefront.md)
 - [Configure payments](configure-payments.md)
 - [Set up Commerce services](set-up-commerce-services.md)

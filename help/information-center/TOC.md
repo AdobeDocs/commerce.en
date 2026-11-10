@@ -43,7 +43,8 @@ nudge: true
    - [Overview](migration-adoption/overview.md)
 - Implementation guides {#implementation-guides}
    - [Overview](implementation-guides/overview.md)
-   - [Connect to Adobe Commerce Storefront MCP](implementation-guides/storefront-mcp.md)
+   - [Connect to Adobe Commerce Storefront MCP](/help/storefront-mcp/storefront-mcp.md)
+   - [Catalog data for [!DNL Brand Concierge]](/help/comm-bc-integration/comm-bc-integration.md)
    - [Build a new storefront](implementation-guides/build-new-storefront.md)
    - [Modernize an existing storefront](implementation-guides/modernize-storefront.md)
    - [Configure payments](implementation-guides/configure-payments.md)

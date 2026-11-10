@@ -34,34 +34,34 @@ topic_v2:
 
 Storefront MCP exposes existing Commerce capabilities through MCP tools for any compatible agent or client, including [!DNL Brand Concierge]. The client does not need to call the underlying REST or GraphQL APIs directly.
 
-Watch the following video for a high-level overview of the Storefront MCP:
-
->[!VIDEO](https://video.tv.adobe.com/v/3492285)
-
 ## Prerequisites
 
-If you use [!DNL Adobe Commerce Optimizer], the services used by Storefront MCP are already installed and configured for you. For [!DNL Adobe Commerce] on cloud infrastructure or on-premises (PaaS) and [!DNL Adobe Commerce as a Cloud Service], choose an onboarding path based on your existing services and data-sharing requirements.
+Prerequisites depend on your deployment. [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] include the Commerce services that Storefront MCP uses. For PaaS deployments, choose how to make catalog data available and enable other services based on your use cases.
 
-### Use existing Commerce services
+### For PaaS deployments
 
-For this path, [!DNL Catalog Service] provides catalog data. If your use case needs search, add [!DNL Live Search]. If it needs recommendations, add [!DNL Product Recommendations].
+You can use existing Commerce services or install the MCP enablement module to make catalog data available to Storefront MCP.
 
 | Service or setting | What it enables |
 |---|---|
-| [[!DNL Catalog Service]](../../catalog-service/overview.md) | Provides catalog data for Storefront MCP. |
-| [[!DNL Live Search]](../../live-search/overview.md) | Enables search capabilities, including product search, search facets, and category search. Enable it if your use case needs search. |
-| [[!DNL Product Recommendations]](../../product-recommendations/overview.md) | Enables product recommendations. Enable it only if your use case needs recommendations. |
-| [!DNL Adobe Commerce] Catalog subscription | An active subscription is needed for this onboarding path. |
+| [[!DNL Catalog Service]](../catalog-service/overview.md) | Provides catalog data for Storefront MCP. |
+| [[!DNL Live Search]](../live-search/overview.md) | Enables search capabilities, including product search, search facets, and category search. Enable it if your use case needs search. |
+| [[!DNL Product Recommendations]](../product-recommendations/overview.md) | Enables product recommendations. Enable it if your use case needs recommendations. |
+| [!DNL Adobe Commerce] Catalog subscription | Required when you use existing Commerce services for this path. |
 
-If you use existing Commerce services, confirm that the required services for your use cases are enabled. Ask your Commerce administrator to enable any services that are not configured.
+Confirm that the services for your use cases are enabled. Ask your Commerce administrator to enable any services that are not configured.
 
-### Use the MCP enablement module
+Alternatively, install the MCP enablement module to export catalog data from your Commerce instance to [!DNL Adobe Commerce] SaaS services. The module provides catalog data. It does not enable [!DNL Live Search] or [!DNL Product Recommendations], which you must configure separately if your use cases need them.
 
-As an alternative, install the MCP enablement module to export catalog data from your Commerce instance to [!DNL Adobe Commerce] SaaS services. These services process your catalog information, such as products, attributes, prices, and categories, to provide Storefront MCP functionality. Before you install the module, confirm that your organization approves sharing this catalog data with Adobe. For installation steps, see [Install the MCP enablement module](#optional-install-the-mcp-enablement-module).
+Installing the module shares catalog information, including products, attributes, prices, and categories, with Adobe SaaS services. Before you install the module, confirm that your organization approves this data sharing. For installation steps, see [Install the MCP enablement module](#optional-install-the-mcp-enablement-module).
+
+### For cloud services
+
+[!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] include the Commerce services used by Storefront MCP. You do not need to install the MCP enablement module or separately configure these services.
 
 ## Get access
 
-Product discovery and cart management do not require early-access enrollment. To request early access to checkout tools or custom tool support, contact your [!DNL Adobe Commerce] representative and provide your deployment type, target environment, intended use case, and whether the environment is production or non-production.
+Product discovery and cart management do not require early-access enrollment. Checkout tools and custom tools remain in early access. To learn about building and registering custom tools, see [Add custom tools](customize-mcp.md). Contact your [!DNL Adobe Commerce] representative to confirm access and provide your deployment type, target environment, intended use case, and whether the environment is production or non-production.
 
 Use the endpoint and connection details assigned to your tenant and environment. Confirm the prerequisites and feature set for your use case, then test in a non-production environment before using production.
 
@@ -97,7 +97,6 @@ Find website, store, and store-view codes in Commerce Admin under **Stores** > *
 
 | Header or value | Description | Applicability |
 |---|---|---|
-| `X-Catalog-Endpoint` | Adobe Catalog Service GraphQL endpoint, for example `https://catalog-service.adobe.io/graphql`. | Optional |
 | `X-Environment-Id` | PaaS data space ID or assigned [!DNL Adobe Commerce as a Cloud Service]/[!DNL Adobe Commerce Optimizer] tenant or instance identifier. | Required |
 | `X-Website-Code` | Website to target. A common default is `base`; confirm the value in Commerce Admin. | Required |
 | `X-Store-Code` | Store group to target. Confirm the value in Commerce Admin. | Required |
@@ -150,7 +149,11 @@ The available tool set varies by feature enablement and deployment. Treat the li
 
 ## Available tools
 
-Storefront MCP is generally available for PaaS, [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer]. General availability includes product discovery and cart management. Checkout tools and custom tool support remain in early access. Tool availability also depends on feature enablement and tenant configuration. Use `tools/list` to confirm which tools are available to your environment.
+Storefront MCP is generally available for PaaS, [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer]. General availability includes product discovery and cart management. Checkout tools remain in early access. Custom tools are in early access for PaaS and [!DNL Adobe Commerce as a Cloud Service]; see the section below for details. Tool availability also depends on feature enablement and tenant configuration. Use `tools/list` to confirm which tools are available to your environment.
+
+### Custom tools
+
+Custom tools let you add business-specific functionality when your implementation needs differ from the available Storefront MCP tools. Custom tool support is in early access for PaaS and [!DNL Adobe Commerce as a Cloud Service]. [!DNL Adobe Commerce Optimizer] support is planned for the first half of 2027. See [Add custom tools](customize-mcp.md) for requirements and setup.
 
 ### Product discovery
 
@@ -225,88 +228,9 @@ For deployments with checkout tools enabled:
 
 The payment tools select a payment method configured for the Commerce store. The onboarding material does not specify separate payment-processor integrations or broader payment handling; confirm those requirements with your Adobe Commerce representative.
 
-## Add custom tools
-
-Custom tools extend an existing Storefront MCP deployment. They do not provide Storefront MCP access by themselves. Build a separate MCP server with the [!DNL Adobe App Builder] template, deploy it to [!DNL Adobe I/O Runtime], and register its endpoint so Storefront MCP can list and invoke your tools.
-
-Custom tool support is available only through early access. Contact your [!DNL Adobe Commerce] representative to confirm availability for your deployment.
-
-### Prerequisites
-
-- Your organization is allowlisted for Storefront MCP and actively uses it.
-- Your deployment uses [!DNL Adobe Commerce] on cloud infrastructure or on-premises (PaaS), or [!DNL Adobe Commerce as a Cloud Service].
-- Node.js 22 or later is installed.
-- You have the [!DNL Adobe I/O CLI], an [!DNL Adobe Developer Console] project with [!DNL Adobe App Builder] access, and a Runtime workspace.
-- [!DNL Catalog Service] or the MCP enablement module is configured.
-- An MCP client or tool for testing, such as MCP Inspector. This prerequisite is optional.
-
-### Build and deploy the server
-
-1. Sign in to the [!DNL Adobe I/O CLI], create a project directory, and initialize it with the custom tools template.
-
-   ```bash
-   aio login
-   mkdir my-commerce-tools
-   cd my-commerce-tools
-   aio app init --template @adobe/generator-app-commerce-merchandising-mcp-custom-tools
-   ```
-
-1. Install dependencies, create the local environment file, and link the project to your Runtime workspace.
-
-   ```bash
-   npm install
-   cp .env.example .env
-   aio app use
-   ```
-
-   Set `IMS_ENV=prod` in `.env`.
-
-1. In `actions/mcp-tool/tools.js`, define each tool with `defineTool()`. Specify its name, description, input schema, and handler, then add it to the `TOOLS` array.
-
-1. Set `authenticated: true` only when a tool needs the caller's identity. The handler then receives the caller's token, client ID, and scopes. All MCP POST requests require an [!DNL Adobe Identity Management Services] (IMS) access token. Never log or return the token. Configure backend secrets as action inputs in `app.config.yaml`.
-
-1. Run the tests and lint checks, then build and deploy the app.
-
-   ```bash
-   npm test
-   npm run lint
-   aio app build
-   aio app deploy
-   ```
-
-   The deploy output includes an HTTPS endpoint in this format: `https://<namespace>.adobeioruntime.net/api/v1/web/<runtime-package>/mcp-tool`.
-
-### Register the server
-
-Register the deployed endpoint from the [!DNL Adobe Commerce] application root with the Adobe-provided `bin/onboard-custom-tools` script. Registration requests use [!DNL Adobe Commerce] JWT authentication. IMS technical-account credentials might not be accepted.
-
-1. Preview the registration request without sending it.
-
-   ```bash
-   php bin/onboard-custom-tools onboard --dry-run \
-     --runtime-url=https://<namespace>.adobeioruntime.net/api/v1/web/<runtime-package>/mcp-tool
-   ```
-
-1. Register the endpoint using the URL from your deployment.
-
-   ```bash
-   php bin/onboard-custom-tools onboard \
-     --runtime-url=https://<namespace>.adobeioruntime.net/api/v1/web/<runtime-package>/mcp-tool
-   ```
-
-   Register the exact endpoint URL. The script does not append `/mcp`.
-
-1. Confirm the registration and discovered tools.
-
-   ```bash
-   php bin/onboard-custom-tools get
-   ```
-
-After you deploy tool changes, run `php bin/onboard-custom-tools refresh` to update the registered tool definitions. To remove the registration, run `php bin/onboard-custom-tools delete`.
-
 ## Optional: install the MCP enablement module
 
-An alternative onboarding path uses the MCP enablement module to make catalog data available to Adobe Commerce SaaS services. Confirm that this data-sharing option is approved for your organization and that it is appropriate for your environment before proceeding.
+The MCP enablement module is an optional, PaaS-only path for making catalog data available to Adobe Commerce SaaS services. Installing the module shares catalog information, including products, attributes, prices, and categories, with Adobe SaaS services. Before you proceed, confirm that your organization approves this data sharing.
 
 Before starting, confirm that cron jobs and indexers are running. Add and install the module:
 
@@ -330,7 +254,7 @@ bin/magento saas:resync --feed categories
 bin/magento saas:resync --feed categoryPermissions
 ```
 
-Initial synchronization can take from approximately 30 minutes to several hours, depending on catalog size and complexity. For details about how the module handles custom product types, see [Support for custom product types in SaaS catalog data export](../../data-export/custom-product-types.md).
+Initial synchronization can take from approximately 30 minutes to several hours, depending on catalog size and complexity. For details about how the module handles custom product types, see [Support for custom product types in SaaS catalog data export](../data-export/custom-product-types.md).
 
 ## Optional: route through a custom domain
 
@@ -363,6 +287,6 @@ If the issue persists, contact your Adobe Commerce representative with the envir
 
 ## Related documentation
 
-- [Set up Commerce services](set-up-commerce-services.md)
-- [Storefronts](../storefronts/overview.md)
-- [Support for custom product types in SaaS catalog data export](../../data-export/custom-product-types.md)
+- [Set up Commerce services](/help/information-center/implementation-guides/set-up-commerce-services.md)
+- [Storefronts](/help/information-center/storefronts/overview.md)
+- [Support for custom product types in SaaS catalog data export](../data-export/custom-product-types.md)
