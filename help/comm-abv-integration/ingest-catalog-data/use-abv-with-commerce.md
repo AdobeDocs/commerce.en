@@ -27,7 +27,7 @@ Use **[!UICONTROL Opportunities]** to open the list of products or URLs and work
 1. Click **[!UICONTROL Commerce Opportunity]** to show optimization types for the catalog connected to [!DNL Adobe Brand Visibility].
 1. Select **[!UICONTROL Product Catalog Enrichment]** or **[!UICONTROL Product Detail Page Enrichment]**, depending on what you want to work on.
 
-![Commerce opportunities filter and optimization types](../assets/llmo-opportunities.png)
+![Commerce opportunities filter and optimization types](../assets/abv-opportunities.png)
 
 ### Understand opportunity metrics {#opportunity-metrics}
 
@@ -99,7 +99,7 @@ The verification steps depend on your catalog source. For a third-party catalog,
 
    The product form shows the enriched **product name**.
 
-   ![Product name field after [!DNL Adobe Brand Visibility] enrichment](../assets/llmo-admin-name.png)
+   ![Product name field after [!DNL Adobe Brand Visibility] enrichment](../assets/abv-admin-name.png)
 
 1. Optional: Select **[!UICONTROL Override [!DNL Adobe Brand Visibility] provided Product Name]** if you want to keep a manually entered name instead.
 
@@ -109,7 +109,7 @@ The verification steps depend on your catalog source. For a third-party catalog,
 
    The enriched description appears when you deployed description changes.
 
-   ![Description field after [!DNL Adobe Brand Visibility] enrichment](../assets/llmo-admin-description.png)
+   ![Description field after [!DNL Adobe Brand Visibility] enrichment](../assets/abv-admin-description.png)
 
 1. Optional: Select **[!UICONTROL Override [!DNL Adobe Brand Visibility] provided Description]** if you want to keep a manually entered description instead.
 

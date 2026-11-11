@@ -13,7 +13,7 @@ recommendations: noCatalog
 The [!DNL Adobe Brand Visibility] integration supports these product configurations:
 
 - [!DNL Adobe Commerce Cloud] (PaaS)
-- [!DNL Adobe Commerce Optimizer]
+- [!DNL Adobe Commerce as a Cloud Service]
 - Headless [!DNL Adobe Commerce Optimizer]
 
 You can connect an [!DNL Adobe Commerce Cloud] (PaaS) catalog, an [!DNL Adobe Commerce Optimizer] catalog, or ingest a third-party commerce catalog into [!DNL Adobe Commerce Optimizer]. This catalog data is then sent to [!DNL Adobe Brand Visibility] for analysis. Your catalog, however, remains the source of truth.
@@ -32,7 +32,7 @@ Connecting a commerce catalog to [!DNL Adobe Brand Visibility] lets you move fro
 
 When [!DNL Adobe Commerce Cloud (PaaS)] is the catalog source, approved catalog updates can be applied to the Commerce catalog. For a third-party source, [!DNL Adobe Commerce Optimizer] is the intermediary: it receives the catalog feed and stores approved catalog enrichments, which your platform retrieves and synchronizes. See [Integration limits and boundaries](boundaries-limits.md).
 
-![Integration Overview](./assets/integration-overview.png)
+![Integration Overview](./assets/abv-integration-overview.png)
 
 ## Who this is for {#who-this-is-for}
 
