@@ -14,9 +14,9 @@ First open the Commerce configuration and add a store view. Then follow the tab 
 
 ## Open the Commerce configuration {#open-commerce-configuration}
 
-Use these steps for PaaS, [!DNL Adobe Commerce Optimizer], and third-party catalog sources.
+Use these steps for [!DNL Adobe Commerce Optimizer].
 
-1. In the left rail, go to **[!UICONTROL Configuration]** > **[!UICONTROL Brands management]**.
+1. In [!DNL Adobe Brand Visibility], on the left rail, go to **[!UICONTROL Configuration]** > **[!UICONTROL Brands management]**.
 1. Find the brand that you want to configure, then click its pencil icon.
 
    ![Brand card in Brands management with the pencil edit icon highlighted](../assets/brand-management-edit-icon.png)
@@ -24,22 +24,7 @@ Use these steps for PaaS, [!DNL Adobe Commerce Optimizer], and third-party catal
 1. Click **[!UICONTROL Manage connections]**.
 1. Select the **[!UICONTROL Commerce]** tab, then click **[!UICONTROL Add Store View]**.
 
-   ![Commerce configuration in Manage connections with Store View URL, Environment ID, and catalog field limits](../assets/abv-commerce-config.png)
-
->[!BEGINTABS]
-
->[!TAB Adobe Commerce Cloud (PaaS)]
-
-Use this tab when [!DNL Adobe Commerce Cloud (PaaS)] PaaS is the catalog source.
-
-## Enable required Commerce services
-
-Work with your Commerce administrator or implementation partner to ensure the following:
-
-- Catalog data that [!DNL Adobe Brand Visibility] must read is **exported or synchronized** according to your architecture (including any SaaS data exporter or connector in your deployment).
-- API access, credentials, and environment URLs (sandbox vs production) match the **tenant** you intend to use in [!DNL Adobe Brand Visibility].
-
-## Configure the PaaS store view
+   ![Commerce Configuration](../assets/abv-commerce-config.png)
 
 1. Enter the **[!UICONTROL Store View URL]** (required).
 
@@ -68,29 +53,12 @@ To remove a store view configuration, open that entry and click **[!UICONTROL De
 - Verify that connected **sandbox** projects are not mixed with **production** Commerce data, unless  this is intentional.
 - Align **user roles** in Experience Cloud and Commerce so the people who approve deploy actions have the right permissions on both sides.
 
->[!TAB Adobe Commerce Optimizer]
-
-Use this tab when [!DNL Adobe Commerce Optimizer] is the catalog source.
-
 1. Confirm that the catalog is available and synchronized in [!DNL Adobe Commerce Optimizer].
 1. Enter the **[!UICONTROL Store View URL]** for the storefront and click **[!UICONTROL Save]**.
 1. Work with your Technical Account Manager to connect the [!DNL Adobe Commerce Optimizer] catalog to your [!DNL Adobe Brand Visibility] tenant, then verify that catalog and storefront data are available.
 
-Approved catalog enrichments are stored in [!DNL Adobe Commerce Optimizer]. Optimize at Edge delivers PDP optimizations to AI agents at the storefront.
-
->[!TAB Third-party commerce catalog]
-
-Use this tab when a third-party commerce platform is the catalog system of record. [!DNL Adobe Commerce Optimizer] provides the intermediary catalog used by [!DNL Adobe Brand Visibility].
-
-1. Configure a feed that sends the third-party catalog to [!DNL Adobe Commerce Optimizer]. See the [Salesforce Commerce connector](../../optimizer/developer/salesforce-connector.md) to learn more.
-1. Enter the **[!UICONTROL Store View URL]** for the third-party storefront and click **[!UICONTROL Save]**.
-1. Work with your Technical Account Manager to connect the ingested catalog in [!DNL Adobe Commerce Optimizer] to the store view in your [!DNL Adobe Brand Visibility] tenant, then verify that catalog and storefront data are available.
-1. Configure the third-party platform to receive update events from [!DNL Adobe Commerce Optimizer], retrieve optimized catalog data, and synchronize it to the source catalog.
-
-Catalog enrichments are stored in [!DNL Adobe Commerce Optimizer], not written directly to the third-party platform. Optimize at Edge delivers PDP optimizations to AI agents at the storefront. Do not configure the third-party platform as an [!DNL Adobe Commerce Cloud (PaaS)] instance or enter its API endpoint as an Adobe Commerce Cloud (PaaS) endpoint. For more information, see the [third-party commerce workflow](../overview.md#third-party-commerce-workflow).
-
->[!ENDTABS]
+Approved catalog enrichments are stored in [!DNL Adobe Commerce Optimizer] as a layer. Optimize at Edge delivers PDP optimizations to AI agents at the storefront.
 
 ## Next steps {#next-steps}
 
-[Use [!DNL Adobe Brand Visibility] with a commerce catalog](use-abv-with-commerce.md) to review opportunities and deploy catalog updates.
+[Commerce enrichment overview](/help/comm-abv-integration/enrich-products/overview.md) explains how to review opportunities and deploy catalog updates.

@@ -18,7 +18,7 @@ Use the icons to identify new features, fixes, and known issues.
 
 ### New features
 
-![New](../assets/new.svg) - Connect an [!DNL Adobe Commerce Cloud] (PaaS) catalog, an [!DNL Adobe Commerce Optimizer] catalog, or a third-party catalog ingested into [!DNL Adobe Commerce Optimizer] to review catalog opportunities in [!DNL Adobe Brand Visibility]. See [Connect your commerce catalog](get-started/connect-to-abv.md).
+![New](../assets/new.svg) - Connect an [!DNL Adobe Commerce Cloud] (PaaS) catalog, an [!DNL Adobe Commerce Optimizer] catalog, or a third-party catalog ingested into [!DNL Adobe Commerce Optimizer] to review catalog opportunities in [!DNL Adobe Brand Visibility]. See [Connect your commerce catalog](/help/comm-abv-integration/connect-to-abv/overview.md).
 
 ![New](../assets/new.svg) - Review and deploy product catalog enrichment suggestions for product names and descriptions. Approved updates are applied to the [!DNL Adobe Commerce Cloud] (PaaS) catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve and synchronize. See [Product catalog enrichment](enrich-products/enrich-product-catalog.md).
 

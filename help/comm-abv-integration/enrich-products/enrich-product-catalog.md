@@ -24,12 +24,11 @@ LLMs attempt to connect product attributes to real-world value, use cases, and s
 
 The Product Catalog Enrichment opportunity identifies products in the catalog connected to [!DNL Adobe Brand Visibility] where names and descriptions are too generic, too technical, or too ambiguous for large language models (LLMs) to interpret. Catalog Agent uses product data available through [!DNL Adobe Commerce Optimizer] to generate clearer, intent-rich suggestions. When you deploy an enrichment, it is applied to an [!DNL Adobe Commerce Cloud (PaaS)] catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party commerce platform to retrieve and synchronize.
 
-It surfaces two key metrics at a glance:
+The opportunity displays this type-specific metric:
 
 - **URLs** — A list of Product Detail Pages (products in your catalog) that have been evaluated for enrichment quality.
-- **Agentic Traffic** — The total visits and interactions on a site that are initiated and driven by autonomous AI agents (such as LLM-powered assistants or bots) acting on behalf of users to discover, retrieve, or engage with content.
 
-<!--![Enrich Product Catalog dashboard](/help/dashboards/opportunities/assets/enrich-product-catalog-overview.png)-->
+Both enrichment types also show Agentic Traffic. For its definition, see [opportunity metrics](./overview.md#understand-opportunity-metrics). For the shared suggestion views, see [suggestion states](./overview.md#understand-suggestion-states).
 
 >[!NOTE]
 >
@@ -48,8 +47,6 @@ Products with enrichment suggestions are surfaced in the **URLs with suggestions
 - **Current Description** — The existing product description in the connected catalog.
 - **Suggested Description** -  The AI-generated description that translates your product's technical attributes into a narrative that helps LLMs understand what the product is, the narrative value, and why it matters.
 
-<!--![Products with suggestions table](/help/dashboards/opportunities/assets/enrich-product-catalog-suggestions.png)-->
-
 ## Products with suggestions
 
 The **URLs with suggestions** table lists all products with enrichment opportunities. For each product you can:
@@ -60,9 +57,7 @@ The **URLs with suggestions** table lists all products with enrichment opportuni
 - **Mark as Fixed** once the enrichment has been reviewed and applied.
 - **Ignore** suggestions that are not relevant to your catalog strategy.
 
-Suggestions are organized into three views: **Current Suggestions**, **Fixed Suggestions**, and **Ignored Suggestions**. Once an enrichment is applied, it moves to Fixed Suggestions with a status of **Applied**. Applied enrichments can be rolled back, restoring the original product name and description in the connected catalog workflow.
-
-<!--[Fixed suggestions with Applied status](/help/dashboards/opportunities/assets/enrich-product-catalog-fixed.png)-->
+Suggestions use the shared **[!UICONTROL Current Suggestions]**, **[!UICONTROL Fixed Suggestions]**, and **[!UICONTROL Ignored Suggestions]** views described in the [Commerce enrichment overview](./overview.md#understand-suggestion-states). After deployment, a catalog enrichment moves to **[!UICONTROL Fixed Suggestions]** with an **[!UICONTROL Applied]** status. You can roll back an applied enrichment to restore the original product name and description in the connected catalog workflow.
 
 ## Deploying the optimization
 
@@ -74,7 +69,55 @@ When enrichments reach your source catalog, channels that use those product fiel
 >
 >Catalog Enrichment requires a catalog connection to [!DNL Adobe Brand Visibility]. For a third-party catalog, configure the feed to [!DNL Adobe Commerce Optimizer] and the integration that retrieves deployed updates. See the [integration overview](../overview.md).
 
-<!--![Apply enrichments dialog](/help/dashboards/opportunities/assets/enrich-product-catalog-deploy.png)-->
+## Verify catalog updates {#verify-catalog-updates}
+
+After you deploy an enrichment, verify the product in the connected catalog. For a third-party catalog, confirm that your integration retrieved the optimized data from [!DNL Adobe Commerce Optimizer] and synchronized it to your commerce platform.
+
+### Verify an Adobe Commerce Cloud catalog
+
+1. Sign in to the [!DNL Adobe Commerce Cloud (PaaS)] Admin.
+1. Go to **[!UICONTROL Catalog]** > **[!UICONTROL Products]**.
+1. Search for the SKU, using filters and the store view selector as needed.
+1. Open the product in edit mode.
+
+   The product form shows the enriched product name.
+
+   ![Product name field after [!DNL Adobe Brand Visibility] enrichment](../assets/abv-admin-name.png)
+
+1. If you want to keep a manually entered name, select **[!UICONTROL Override [!DNL Adobe Brand Visibility] provided Product Name]**.
+1. Expand **[!UICONTROL Content]** and locate the description field.
+
+   The enriched description appears if you deployed description changes.
+
+   ![Description field after [!DNL Adobe Brand Visibility] enrichment](../assets/abv-admin-description.png)
+
+1. If you want to keep a manually entered description, select **[!UICONTROL Override [!DNL Adobe Brand Visibility] provided Description]**.
+
+### Verify storefront updates
+
+Search for the SKU on your storefront and open its product detail page. Confirm that the name and description match the approved enrichment. Also verify downstream channels that use the same catalog attributes.
+
+## Catalog overrides and ingestion {#overrides-ingestion}
+
+When [!DNL Adobe Commerce Cloud (PaaS)] is the catalog source, other ingestion systems, such as REST API calls, CSV imports, and PIM feeds, can update the same product fields as [!DNL Adobe Brand Visibility].
+
+### Ingestion sends the original value
+
+If an external process sends the name or description that existed before deployment, the value deployed through [!DNL Adobe Brand Visibility] remains in effect for that field according to the integration rules. The opportunity might not revert automatically.
+
+### Ingestion sends a new value
+
+If an external process sends a new name or description, [!DNL Adobe Commerce] accepts that value. [!DNL Adobe Brand Visibility] typically marks the related opportunity as *Stale* because the live catalog no longer matches the suggestion context.
+
+### Manual overrides in Admin {#manual-override-in-the-admin}
+
+If you manually edit the product name or description in Admin, the Admin value takes precedence for that change. [!DNL Adobe Brand Visibility] marks the opportunity as *Stale*. If analysis runs again, you can re-baseline the opportunity or accept a new suggestion.
+
+## Catalog enrichment best practices
+
+- Document system ownership for product names and descriptions to prevent conflicts with PIM or feed jobs.
+- Coordinate bulk deployments with SEO and brand teams.
+- Re-sync or re-analyze after major catalog imports so that opportunities reflect the current catalog state.
 
 ## Try it in the demo
 

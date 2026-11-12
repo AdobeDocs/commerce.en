@@ -26,12 +26,11 @@ AI agents can only recommend products they can fully understand. On most commerc
 
 The Enrich Product Detail Pages opportunity identifies product pages where AI agents cannot access all the product details available in the connected catalog. Catalog data can come from [!DNL Adobe Commerce Cloud (PaaS)] or a third-party commerce platform through [!DNL Adobe Commerce Optimizer]. The opportunity compares the storefront content available to AI agents with the catalog data and surfaces missing attributes, variants, and product characteristics.
 
-It surfaces the following key metrics at a glance:
+The opportunity displays this type-specific metric:
 
 - **Product Pages** — The list of all product detail pages identified with a catalog data visibility gap.
-- **Agentic Traffic** — The total visits and interactions on a site that are initiated and driven by autonomous AI agents (such as LLM-powered assistants or bots) acting on behalf of users to discover, retrieve or engage with content.
 
-<!--![Enrich Product Detail Pages dashboard](/help/dashboards/opportunities/assets/enrich-product-detail-pages-overview.png)-->
+Both enrichment types also show Agentic Traffic. For its definition, see [opportunity metrics](./overview.md#understand-opportunity-metrics). For the shared suggestion views, see [suggestion states](./overview.md#understand-suggestion-states).
 
 This opportunity can be optimized by using [Optimize at Edge](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/resources/optimize-at-edge/overview#what-is-optimize-at-edge). Optimizations are delivered exclusively to AI agents with no impact on human visitors (bot-only delivery), applied at the CDN layer with no CMS or catalog changes required, and can take effect in minutes with no developer engagement — making it a fast, low-risk deployment path for large product catalogs.
 
@@ -45,8 +44,6 @@ For each affected product page, [!DNL Adobe Brand Visibility] provides:
 
 The fix uses [Optimize at Edge](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/resources/optimize-at-edge/overview#what-is-optimize-at-edge), Adobe's edge-based deployment capability. It serves a pre-rendered, AI-friendly HTML snapshot to LLM user agents at the CDN layer, without changing the source catalog or the storefront experience for human visitors.
 
-<!--![URLs with suggestions table](/help/dashboards/opportunities/assets/enrich-product-detail-pages-suggestions.png)-->
-
 ## URLs with suggestions
 
 The **URLs with suggestions** table lists all identified product pages which benefit from an optimization. For each product URL you can:
@@ -55,7 +52,7 @@ The **URLs with suggestions** table lists all identified product pages which ben
 - **Mark as Fixed** once the optimization has been deployed and validated
 - **Ignore** suggestions that are not relevant to your merchandising strategy
 
-Suggestions are organized into three views: **Current Suggestions**, **Fixed Suggestions**, and **Ignored Suggestions**. Once a suggestion is deployed, it moves to Fixed Suggestions with a status of **Optimized** and a **View Live** action to verify that the enrichment is live for agentic traffic. Fixed suggestions can be rolled back at any time.
+Suggestions use the shared **[!UICONTROL Current Suggestions]**, **[!UICONTROL Fixed Suggestions]**, and **[!UICONTROL Ignored Suggestions]** views described in the [Commerce enrichment overview](./overview.md#understand-suggestion-states). After deployment, a page enrichment moves to **[!UICONTROL Fixed Suggestions]** with an **[!UICONTROL Optimized]** status and a **[!UICONTROL View Live]** action. You can roll back fixed suggestions at any time.
 
 ## Deploying the optimization
 
@@ -70,8 +67,6 @@ The optimization is delivered exclusively to AI user agents via the CDN edge lay
 If the catalog connection is not configured, the UI directs you to complete setup before you deploy enrichments.
 
 If you have not yet onboarded, clicking **Deploy optimizations** will direct you to the onboarding process. For full details on how Optimize at Edge works, supported CDN providers, and the onboarding process, see the [Optimize at Edge](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/resources/optimize-at-edge/overview#what-is-optimize-at-edge) page.
-
-<!--![Deploy to Edge dialog](/help/dashboards/opportunities/assets/enrich-product-detail-pages-deploy.png)-->
 
 ## Try it in the demo
 

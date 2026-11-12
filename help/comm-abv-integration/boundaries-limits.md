@@ -16,7 +16,7 @@ When a third-party commerce platform is the catalog system of record, [!DNL Adob
 - When you deploy catalog enrichments, [!DNL Adobe Commerce Optimizer] stores the optimized values and emits update events. It does not write those updates directly to the third-party platform.
 - Configure the third-party integration to receive events from [!DNL Adobe Commerce Optimizer], retrieve the optimized catalog data, and synchronize it to the source platform. The storefront reflects catalog enrichments after that synchronization.
 
-When [!DNL Adobe Commerce Cloud (PaaS)] is the catalog source, approved catalog enrichments can be applied to the Commerce catalog. For details, see [Use [!DNL Adobe Brand Visibility] with a commerce catalog](get-started/use-abv-with-commerce.md).
+When [!DNL Adobe Commerce Cloud (PaaS)] is the catalog source, approved catalog enrichments can be applied to the Commerce catalog. For details, see the [Commerce enrichment overview](/help/comm-abv-integration/enrich-products/overview.md).
 
 ## Scale and technical limits {#scale-limits}
 
@@ -29,5 +29,5 @@ Meaningful catalog and PDP insights assume that LLM-relevant **bots can access**
 ## Related topics
 
 - [Integration overview](overview.md)
-- [Connect Adobe Commerce Cloud (PaaS) to [!DNL Adobe Brand Visibility]](get-started/connect-to-abv.md)
-- [Use [!DNL Adobe Brand Visibility] with a commerce catalog](get-started/use-abv-with-commerce.md)
+- [Connect a commerce catalog to [!DNL Adobe Brand Visibility]](/help/comm-abv-integration/connect-to-abv/overview.md)
+- [Commerce enrichment overview](/help/comm-abv-integration/enrich-products/overview.md)

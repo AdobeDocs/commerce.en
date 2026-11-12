@@ -44,7 +44,7 @@ When [!DNL Adobe Commerce Cloud (PaaS)] is the catalog source, approved catalog 
 The following prerequisites apply when you have **access** to the commerce catalog integration with [!DNL Adobe Brand Visibility]. Contact your Technical Account Manager for details.
 
 - Your storefront can be crawled by LLM-oriented and agentic bots where this crawl capability is part of your [!DNL Adobe Brand Visibility] measurement and optimization strategy (a general prerequisite for catalog-aware insights).
-- For an [!DNL Adobe Commerce Cloud (PaaS)] catalog, required Commerce services and catalog connectivity must be enabled and healthy. For a third-party catalog, configure a feed to [!DNL Adobe Commerce Optimizer] and an integration that can retrieve and synchronize catalog updates. See the [third-party commerce workflow](#third-party-commerce-workflow) and [connection instructions](get-started/connect-to-abv.md) for the applicable setup.
+- For an [!DNL Adobe Commerce Cloud (PaaS)] catalog, required Commerce services and catalog connectivity must be enabled and healthy. For a third-party catalog, configure a feed to [!DNL Adobe Commerce Optimizer] and an integration that can retrieve and synchronize catalog updates. See the [third-party commerce workflow](#third-party-commerce-workflow) and [connection instructions](/help/comm-abv-integration/connect-to-abv/overview.md) for the applicable setup.
 
 You should also understand how data moves between systems:
 
@@ -89,6 +89,6 @@ After updates reach the source catalog, every channel that reads those product f
 
 ## Related topics {#related-topics}
 
-- [Connect Adobe Commerce Cloud (PaaS) to [!DNL Adobe Brand Visibility]](get-started/connect-to-abv.md)
-- [Use [!DNL Adobe Brand Visibility] with a commerce catalog](get-started/use-abv-with-commerce.md)
+- [Connect a commerce catalog to [!DNL Adobe Brand Visibility]](/help/comm-abv-integration/connect-to-abv/overview.md)
+- [Commerce enrichment overview](/help/comm-abv-integration/enrich-products/overview.md)
 - [Integration limits and boundaries](boundaries-limits.md)
