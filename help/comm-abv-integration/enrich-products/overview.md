@@ -13,7 +13,7 @@ After you [connect a commerce catalog to [!DNL Adobe Brand Visibility]](/help/co
 
 | Opportunity | Purpose | Result |
 | --- | --- | --- |
-| [Product Catalog Enrichment](./enrich-product-catalog.md) | Suggests clearer product names and descriptions. | Approved updates are applied to an [!DNL Adobe Commerce Cloud (PaaS)] catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve and synchronize. |
+| [Product Catalog Enrichment](./enrich-product-catalog.md) | Suggests clearer product names and descriptions. | Approved updates are applied to an [!DNL Adobe Commerce Cloud] or on-premises catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve and synchronize. |
 | [Product Detail Page Enrichment](./enrich-product-detail-pages.md) | Identifies product details that AI agents cannot access on the storefront. | [Optimize at Edge](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/resources/optimize-at-edge/overview) delivers optimized page content to AI agents without changing the human-facing storefront. |
 
 ## Open Commerce opportunities

@@ -1,7 +1,7 @@
 ---
 user-guide-title: "[!DNL Adobe Brand Visibility] integration for commerce catalogs"
 breadcrumb-title: "[!DNL Adobe Brand Visibility] Integration"
-user-guide-description: Connect an Adobe Commerce Cloud (PaaS) or third-party catalog to [!DNL Adobe Brand Visibility] through [!DNL Adobe Commerce Optimizer], review opportunities, and deploy optimizations.
+user-guide-description: Connect an Adobe Commerce Cloud or on-premises or third-party catalog to [!DNL Adobe Brand Visibility] through [!DNL Adobe Commerce Optimizer], review opportunities, and deploy optimizations.
 role: Admin, User, Leader
 feature: Integration, Personalization
 recommendations: noDisplay

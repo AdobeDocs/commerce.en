@@ -1,12 +1,12 @@
 ---
 title: Integration Limits and Boundaries
-description: Learn limits for connecting Adobe Commerce Cloud (PaaS) or third-party catalogs to [!DNL Adobe Brand Visibility] through [!DNL Adobe Commerce Optimizer].
+description: Learn limits for connecting Adobe Commerce Cloud or on-premises or third-party catalogs to [!DNL Adobe Brand Visibility] through [!DNL Adobe Commerce Optimizer].
 role: Admin, User, Leader
 recommendations: noCatalog
 ---
 # Integration limits and boundaries
 
-Use this topic to understand what the [!DNL Adobe Brand Visibility] integration can automate for Adobe Commerce Cloud (PaaS) and third-party catalogs, and where your team remains responsible.
+Use this topic to understand what the [!DNL Adobe Brand Visibility] integration can automate for Adobe Commerce Cloud or on-premises and third-party catalogs, and where your team remains responsible.
 
 ## Third-party catalog workflow {#third-party-catalog}
 
@@ -16,7 +16,7 @@ When a third-party commerce platform is the catalog system of record, [!DNL Adob
 - When you deploy catalog enrichments, [!DNL Adobe Commerce Optimizer] stores the optimized values and emits update events. It does not write those updates directly to the third-party platform.
 - Configure the third-party integration to receive events from [!DNL Adobe Commerce Optimizer], retrieve the optimized catalog data, and synchronize it to the source platform. The storefront reflects catalog enrichments after that synchronization.
 
-When [!DNL Adobe Commerce Cloud (PaaS)] is the catalog source, approved catalog enrichments can be applied to the Commerce catalog. For details, see the [Commerce enrichment overview](/help/comm-abv-integration/enrich-products/overview.md).
+When [!DNL Adobe Commerce Cloud] or on-premises is the catalog source, approved catalog enrichments can be applied to the Commerce catalog. For details, see the [Commerce enrichment overview](/help/comm-abv-integration/enrich-products/overview.md).
 
 ## Scale and technical limits {#scale-limits}
 

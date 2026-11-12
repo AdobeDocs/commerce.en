@@ -24,7 +24,7 @@ topic_v2:
 
 AI agents can only recommend products they can fully understand. On most commerce storefronts, product pages are designed for human shoppers. As such, these products rely on JavaScript-rendered tabs, expandable panels, shopping wizards, interactive modals and links to surface product variants, specifications and features. AI agents do not parse through the depths of the Product Detail Page, which means this rich product data is never seen by the LLM crawlers that power AI-driven discovery,even when it is fully visible to human visitors.
 
-The Enrich Product Detail Pages opportunity identifies product pages where AI agents cannot access all the product details available in the connected catalog. Catalog data can come from [!DNL Adobe Commerce Cloud (PaaS)] or a third-party commerce platform through [!DNL Adobe Commerce Optimizer]. The opportunity compares the storefront content available to AI agents with the catalog data and surfaces missing attributes, variants, and product characteristics.
+The Enrich Product Detail Pages opportunity identifies product pages where AI agents cannot access all the product details available in the connected catalog. Catalog data can come from [!DNL Adobe Commerce Cloud] or on-premises or a third-party commerce platform through [!DNL Adobe Commerce Optimizer]. The opportunity compares the storefront content available to AI agents with the catalog data and surfaces missing attributes, variants, and product characteristics.
 
 The opportunity displays this type-specific metric:
 
@@ -62,7 +62,7 @@ The optimization is delivered exclusively to AI user agents via the CDN edge lay
 
 >[!NOTE]
 >
->Deploying optimizations requires a catalog connection and completed Optimize at Edge onboarding. Connect an [!DNL Adobe Commerce Cloud (PaaS)] catalog through its integration setup. For a third-party catalog, send the catalog to [!DNL Adobe Commerce Optimizer] as described in the [integration overview](../overview.md#third-party-commerce-workflow).
+>Deploying optimizations requires a catalog connection and completed Optimize at Edge onboarding. Connect an [!DNL Adobe Commerce Cloud] or on-premises catalog through its integration setup. For a third-party catalog, send the catalog to [!DNL Adobe Commerce Optimizer] as described in the [integration overview](../overview.md#third-party-commerce-workflow).
 
 If the catalog connection is not configured, the UI directs you to complete setup before you deploy enrichments.
 

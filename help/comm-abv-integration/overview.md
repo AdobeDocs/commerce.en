@@ -1,6 +1,6 @@
 ---
 title: Integrate commerce catalogs with [!DNL Adobe Brand Visibility]
-description: Learn how to connect Adobe Commerce Cloud (PaaS) or a third-party commerce catalog to [!DNL Adobe Brand Visibility] and deploy approved optimizations.
+description: Learn how to connect Adobe Commerce Cloud or on-premises or a third-party commerce catalog to [!DNL Adobe Brand Visibility] and deploy approved optimizations.
 role: Admin, User, Leader
 recommendations: noCatalog
 ---
@@ -12,15 +12,15 @@ recommendations: noCatalog
 
 The [!DNL Adobe Brand Visibility] integration supports these product configurations:
 
-- [!DNL Adobe Commerce Cloud] (PaaS)
+- [!DNL Adobe Commerce Cloud] or on-premises
 - [!DNL Adobe Commerce as a Cloud Service]
 - Headless [!DNL Adobe Commerce Optimizer]
 
-You can connect an [!DNL Adobe Commerce Cloud] (PaaS) catalog, an [!DNL Adobe Commerce Optimizer] catalog, or ingest a third-party commerce catalog into [!DNL Adobe Commerce Optimizer]. This catalog data is then sent to [!DNL Adobe Brand Visibility] for analysis. Your catalog, however, remains the source of truth.
+You can connect an [!DNL Adobe Commerce Cloud] or on-premises catalog, an [!DNL Adobe Commerce Optimizer] catalog, or ingest a third-party commerce catalog into [!DNL Adobe Commerce Optimizer]. This catalog data is then sent to [!DNL Adobe Brand Visibility] for analysis. Your catalog, however, remains the source of truth.
 
 >[!NOTE]
 >
->[!DNL Adobe Brand Visibility] is a standalone Adobe solution. Catalog deploy behavior depends on your source: approved updates can be applied to an [!DNL Adobe Commerce Cloud] (PaaS) catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve. PDP optimizations are delivered to the storefront using the [Optimize at Edge](https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/optimize-at-edge/overview) feature in [!DNL Adobe Brand Visibility].
+>[!DNL Adobe Brand Visibility] is a standalone Adobe solution. Catalog deploy behavior depends on your source: approved updates can be applied to an [!DNL Adobe Commerce Cloud] or on-premises catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve. PDP optimizations are delivered to the storefront using the [Optimize at Edge](https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/optimize-at-edge/overview) feature in [!DNL Adobe Brand Visibility].
 
 ## What the integration enables {#what-integration-enables}
 
@@ -28,9 +28,9 @@ Connecting a commerce catalog to [!DNL Adobe Brand Visibility] lets you move fro
 
 - **Identify** gaps and inconsistencies in catalog data–such as titles, descriptions, and structured signals–that affect how LLMs interpret your products.
 - **Review** suggested improvements with supporting context, including justifications and before-and-after comparisons.
-- **Deploy** selected catalog optimizations to the connected catalog workflow. Updates for an [!DNL Adobe Commerce Cloud (PaaS)] source can be applied to its catalog; updates for a third-party source are stored in [!DNL Adobe Commerce Optimizer] for synchronization to that platform.
+- **Deploy** selected catalog optimizations to the connected catalog workflow. Updates for an [!DNL Adobe Commerce Cloud] or on-premises source can be applied to its catalog; updates for a third-party source are stored in [!DNL Adobe Commerce Optimizer] for synchronization to that platform.
 
-When [!DNL Adobe Commerce Cloud (PaaS)] is the catalog source, approved catalog updates can be applied to the Commerce catalog. For a third-party source, [!DNL Adobe Commerce Optimizer] is the intermediary: it receives the catalog feed and stores approved catalog enrichments, which your platform retrieves and synchronizes. See [Integration limits and boundaries](boundaries-limits.md).
+When [!DNL Adobe Commerce Cloud] or on-premises is the catalog source, approved catalog updates can be applied to the Commerce catalog. For a third-party source, [!DNL Adobe Commerce Optimizer] is the intermediary: it receives the catalog feed and stores approved catalog enrichments, which your platform retrieves and synchronizes. See [Integration limits and boundaries](boundaries-limits.md).
 
 ![Integration Overview](./assets/abv-integration-overview.png)
 
@@ -44,7 +44,7 @@ When [!DNL Adobe Commerce Cloud (PaaS)] is the catalog source, approved catalog 
 The following prerequisites apply when you have **access** to the commerce catalog integration with [!DNL Adobe Brand Visibility]. Contact your Technical Account Manager for details.
 
 - Your storefront can be crawled by LLM-oriented and agentic bots where this crawl capability is part of your [!DNL Adobe Brand Visibility] measurement and optimization strategy (a general prerequisite for catalog-aware insights).
-- For an [!DNL Adobe Commerce Cloud (PaaS)] catalog, required Commerce services and catalog connectivity must be enabled and healthy. For a third-party catalog, configure a feed to [!DNL Adobe Commerce Optimizer] and an integration that can retrieve and synchronize catalog updates. See the [third-party commerce workflow](#third-party-commerce-workflow) and [connection instructions](/help/comm-abv-integration/connect-to-abv/overview.md) for the applicable setup.
+- For an [!DNL Adobe Commerce Cloud] or on-premises catalog, required Commerce services and catalog connectivity must be enabled and healthy. For a third-party catalog, configure a feed to [!DNL Adobe Commerce Optimizer] and an integration that can retrieve and synchronize catalog updates. See the [third-party commerce workflow](#third-party-commerce-workflow) and [connection instructions](/help/comm-abv-integration/connect-to-abv/overview.md) for the applicable setup.
 
 You should also understand how data moves between systems:
 
@@ -54,14 +54,14 @@ Conceptually, catalog optimizations follow two patterns (your project may use on
 
 | Direction | Purpose |
 | --- | --- |
-| **Commerce catalog -> [!DNL Adobe Brand Visibility]** | An [!DNL Adobe Commerce Cloud (PaaS)] catalog or a third-party catalog feed through [!DNL Adobe Commerce Optimizer] provides product and URL data for opportunities and suggestions. |
-| **[!DNL Adobe Brand Visibility] -> catalog and storefront** | Approved catalog updates can be applied to an [!DNL Adobe Commerce Cloud (PaaS)] catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve. Optimize at Edge delivers PDP optimizations to AI agents at the storefront. |
+| **Commerce catalog -> [!DNL Adobe Brand Visibility]** | An [!DNL Adobe Commerce Cloud] or on-premises catalog or a third-party catalog feed through [!DNL Adobe Commerce Optimizer] provides product and URL data for opportunities and suggestions. |
+| **[!DNL Adobe Brand Visibility] -> catalog and storefront** | Approved catalog updates can be applied to an [!DNL Adobe Commerce Cloud] or on-premises catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve. Optimize at Edge delivers PDP optimizations to AI agents at the storefront. |
 
-### [!DNL Adobe Commerce Cloud (PaaS)] compared with third-party catalogs {#commerce-vs-third-party}
+### [!DNL Adobe Commerce Cloud] or on-premises compared with third-party catalogs {#commerce-vs-third-party}
 
 | Catalog source | Typical [!DNL Adobe Brand Visibility] coverage |
 | --- | --- |
-| **[!DNL Adobe Commerce Cloud (PaaS)]** | Strong support for identification and suggestions, plus deploy of approved catalog field updates you configure. |
+| **[!DNL Adobe Commerce Cloud] or on-premises** | Strong support for identification and suggestions, plus deploy of approved catalog field updates you configure. |
 | **Third-party commerce** | [!DNL Adobe Commerce Optimizer] receives the catalog feed and stores approved catalog enrichments. The third-party platform retrieves the optimized data from [!DNL Adobe Commerce Optimizer] and synchronizes it to its source catalog. |
 
 ### Third-party commerce workflow {#third-party-commerce-workflow}
@@ -83,7 +83,7 @@ After you deploy, spot-check the live product page to confirm the shopping exper
 
 ### Product catalog enrichment {#catalog-enrichment-overview}
 
-**Product catalog enrichment** suggests clearer **product names** and **product descriptions** where copy is thin, vague, or inconsistent. Each suggestion includes context so your team can decide what to change. Approved updates are applied to an [!DNL Adobe Commerce Cloud (PaaS)] catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party commerce platform to retrieve and synchronize.
+**Product catalog enrichment** suggests clearer **product names** and **product descriptions** where copy is thin, vague, or inconsistent. Each suggestion includes context so your team can decide what to change. Approved updates are applied to an [!DNL Adobe Commerce Cloud] or on-premises catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party commerce platform to retrieve and synchronize.
 
 After updates reach the source catalog, every channel that reads those product fields can use the improved content. For third-party catalogs, this depends on how and when your platform retrieves updates from [!DNL Adobe Commerce Optimizer].
 
