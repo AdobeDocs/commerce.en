@@ -66,14 +66,7 @@ Conceptually, catalog optimizations follow two patterns (your project may use on
 
 ### Third-party commerce workflow {#third-party-commerce-workflow}
 
-When a third-party commerce platform is the source of truth, [!DNL Adobe Commerce Optimizer] can receive a product catalog feed and provide a path for reviewing and synchronizing catalog optimizations:
-
-1. Send the product catalog from the third-party platform to [!DNL Adobe Commerce Optimizer]. It stores the ingested catalog data and makes catalog and PDP opportunities available in [!DNL Adobe Brand Visibility]. The third-party platform remains the catalog system of record.
-1. Review and deploy the opportunities in [!DNL Adobe Brand Visibility]. Optimize at Edge delivers PDP optimizations to AI agents at the merchant's storefront. Catalog optimizations are stored in [!DNL Adobe Commerce Optimizer], not written directly to the third-party platform.
-1. Configure the third-party platform to subscribe to update events from [!DNL Adobe Commerce Optimizer] and retrieve optimized catalog data when it emits an event for a catalog optimization.
-1. Sync the retrieved catalog updates to the third-party platform so the storefront can display the optimized catalog data.
-
-This flow requires an integration that can receive events from [!DNL Adobe Commerce Optimizer] and retrieve catalog updates. The third-party platform remains the source of truth for its storefront catalog.
+When a third-party commerce platform is the source of truth, [!DNL Adobe Commerce Optimizer] is the intermediary between your platform and [!DNL Adobe Brand Visibility].Learn more about how a [third-party commerce platform](third-party-commerce.md) can use [!DNL Adobe Brand Visibility].
 
 ### Product detail page enrichment {#pdp-enrichment-overview}
 
