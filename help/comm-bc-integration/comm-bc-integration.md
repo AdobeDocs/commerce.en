@@ -1,55 +1,76 @@
 ---
-title: "[!DNL Brand Concierge] Integration Overview"
-description: "Learn how [!DNL Adobe Commerce] catalog data supports [!DNL Brand Concierge] product discovery and comparison through Storefront MCP."
+title: "[!DNL Adobe Brand Concierge] Integration Overview"
+description: "Learn how [!DNL Adobe Commerce] catalog data supports [!DNL Adobe Brand Concierge] product discovery and comparison through Storefront MCP."
 role: Admin, Developer
 badgePaas: label="PaaS only" type="Informative" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."
 ---
 
-# [!DNL Adobe Commerce] integration with [!DNL Brand Concierge]
+# [!DNL Adobe Commerce] integration with [!DNL Adobe Brand Concierge]
 
-[!DNL Adobe Commerce] integrates with [!DNL Brand Concierge] to make product catalog data available for conversational product discovery. Shoppers can ask about products and receive details such as SKUs, descriptions, variants, and category assets.
+[!DNL Adobe Commerce] integrates with [!DNL Adobe Brand Concierge] to make product catalog data available for conversational product discovery. Shoppers can ask about products and receive details such as SKUs, descriptions, variants, and category assets.
 
-Watch the following video for a high-level overview of the Adobe Commerce and Brand Concierge integration:
+Watch the following video for a high-level overview of the [!DNL Adobe Commerce] and [!DNL Adobe Brand Concierge] integration:
 
 >[!VIDEO](https://video.tv.adobe.com/v/3492285)
+
+## How [!DNL Adobe Brand Concierge] connects to your [!DNL Adobe Commerce] instance
+
+[!DNL Adobe Brand Concierge] connects to [!DNL Adobe Commerce] through the [Storefront MCP](/help/storefront-mcp/storefront-mcp.md). The Storefront MCP exposes Commerce capabilities as skills that compatible agents, such as [!DNL Adobe Brand Concierge], can use without connecting directly to the underlying REST or GraphQL APIs.
+
+![Adobe Commerce to [!DNL Adobe Brand Concierge] path](assets/comm-smcp-bc.png){width="500" zoomable="yes"}
+
+## Commerce capabilities available in [!DNL Adobe Brand Concierge]
+
+The Commerce integration in [!DNL Adobe Brand Concierge] focuses on the following product discovery tools, which are part of the Storefront MCP:
+
+- *Catalog discovery* uses catalog and search tools to find products and retrieve product details, variants, facets, and searchable attributes.
+- *Product comparison* helps shoppers compare products using catalog information.
+
+By bringing [!DNL Adobe Commerce] catalog data into the [!DNL Adobe Brand Concierge] conversational interface through these capabilities, shoppers are able to narrow down the products they are interested in and compare multiple products side-by-side. When shoppers are ready to purchase, the current [!DNL Adobe Brand Concierge] experience sends them to the product detail page on the storefront. They add products to a cart and check out on the storefront, not in the [!DNL Adobe Brand Concierge] conversation.
+
+## Prerequisites
+
+To integrate your [!DNL Adobe Commerce] instance with [!DNL Adobe Brand Concierge], complete the following prerequisites.
+
+1. Ensure your account is provisioned to use [!DNL Adobe Brand Concierge].
+
+1. Install the [Storefront MCP](../storefront-mcp/storefront-mcp.md).
+
+With these prerequisites completed, you can configure the connection to [!DNL Adobe Commerce] through the [!DNL Adobe Brand Concierge] administration experience.
 
 ## Configure the connection
 
 >[!IMPORTANT]
 >
->The [!DNL Brand Concierge] administration experience does not yet support [!DNL Adobe Commerce as a Cloud Service] or [!DNL Adobe Commerce Optimizer]. For those deployments, contact your [!DNL Adobe Commerce] implementation team to configure the connection manually.
+>The [!DNL Adobe Brand Concierge] administration experience lets merchants configure the connection to Adobe Commerce on Cloud or on-premises only. The administration experience does not yet support connecting to [!DNL Adobe Commerce as a Cloud Service] or [!DNL Adobe Commerce Optimizer]. For those deployments, contact your [!DNL Adobe Commerce] implementation team to configure the connection manually.
 
-For [!DNL Adobe Commerce] on Cloud or on-premises (PaaS) deployments, the connection requires [!DNL Adobe Commerce] environment information, including an environment identifier, website code, and store code. You configure your [!DNL Adobe Commerce] PaaS deployments in the [!DNL Brand Concierge] administration experience.
+Complete the following steps in the [!DNL Adobe Brand Concierge] administration experience to connect it to [!DNL Adobe Commerce].
 
-INCLUDE SCREENSHOT AND SPECIFIC STEPS ON WHAT THEY NEED TO CONFIGURE....
+1. Open [!DNL Adobe Brand Concierge].
+1. Open the configuration page. How to navigate to here?
 
-![Brand Concierge Commerce Configuration](assets/cfg-comm-bc.png)
+    ![[!DNL Adobe Brand Concierge] Commerce Configuration](assets/cfg-comm-bc.png){width="500" zoomable="yes"}
 
-## Catalog data integration
+1. Click the **Commerce MCP** tile.
 
-The integration sends product catalog data from [!DNL Adobe Commerce] to an [!DNL Adobe Experience Platform] knowledge base for use in [!DNL Brand Concierge]. The catalog data can include product titles, descriptions, SKUs, variants, and category assets.
+    The **Commerce MCP** configuration panel appears on the right.
 
-Map your catalog fields to the standard product schema. Extend the schema to include additional product fields that [!DNL Brand Concierge] needs to answer product questions.
+1. Enter the **Instance name**. What is this? Commerce instance?
+1. Enter the your Commerce instance **Environment ID**. How to get?
+1. Enter your Commerce instance **Website code**, **Store code**, and **Store view code**.
+1. Enter the Commerce instance **API key**. How to get?
+1. Click **[!UICONTROL Done]**.
 
-Catalog ingestion and Storefront MCP serve different roles. Catalog ingestion makes product information available in the knowledge base. Storefront MCP exposes Commerce catalog and search capabilities as tools that the [!DNL Brand Concierge] skills can use.
+    The connection between [!DNL Adobe Brand Concierge] and [!DNL Adobe Commerce] is established. The integration sends product catalog data from [!DNL Adobe Commerce] to an [!DNL Adobe Experience Platform] knowledge base for use in [!DNL Adobe Brand Concierge]. The catalog data can include product titles, descriptions, SKUs, variants, and category assets.
 
-## Catalog ingestion and updates
-
-When you first configure the integration, ingest the product catalog in bulk. The integration can then send incremental updates when SKUs are added or removed, or when product titles, descriptions, or variants change.
-
-By default, the integration updates the catalog every 24 hours. You can also trigger an update manually. Confirm the configured schedule and available controls for your integration.
-
-## How [!DNL Brand Concierge] uses Storefront MCP
-
-[!DNL Brand Concierge] connects to [!DNL Adobe Commerce] through [Storefront MCP](/help/storefront-mcp/storefront-mcp.md). Storefront MCP exposes Commerce capabilities as tools that compatible agents can use without connecting directly to the underlying REST or GraphQL APIs.
-
-The Commerce integration in [!DNL Brand Concierge] focuses on product discovery and uses a subset of Storefront MCP product-discovery tools. It provides two Commerce skills:
-
-- *Catalog discovery* uses catalog and search tools to find products and retrieve product details, variants, facets, and searchable attributes.
-- *Product comparison* helps shoppers compare products using catalog information.
-
-SHOW SCREENSHOTS OF EACH SKILL IN THE UI AND HOW TO SELECT/CONFIGURE/WHATEVER IT...
+After the connection is established, you then have access to the product discovery and product comparison skills, which you then need to configure.
 
 ![Available Commerce Skills](assets/commerce-skills.png)
 
-When shoppers are ready to purchase, the current [!DNL Brand Concierge] experience sends them to the product detail page on the storefront. They add products to a cart and check out on the storefront, not in the [!DNL Brand Concierge] conversation. Storefront MCP cart management is available separately. Its checkout tools remain in early access. See [Connect to Storefront MCP](/help/storefront-mcp/storefront-mcp.md) for tool availability and deployment details.
+## Configure the skills
+
+Select each skill and configure them.
+
+### Configure product discovery skill
+
+### Configure product comparison skill
