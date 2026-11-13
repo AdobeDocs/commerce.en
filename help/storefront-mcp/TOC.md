@@ -8,4 +8,4 @@ role: Admin, Developer
 # Storefront MCP {#storefront-mcp}
 
 - [Connect to Storefront MCP](storefront-mcp.md)
-- [Add custom tools](customize-mcp.md)
+- [Extend the Storefront MCP with custom tools](customize-mcp.md)

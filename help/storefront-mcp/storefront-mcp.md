@@ -30,15 +30,15 @@ topic_v2:
 
 # Connect to Adobe Commerce Storefront MCP
 
-[!DNL Adobe Commerce] Storefront MCP lets compatible AI assistants use tools for Commerce catalog discovery. This guide describes the onboarding path for Adobe Commerce on cloud infrastructure or on-premises (PaaS), [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer].
+[!DNL Adobe Commerce] Storefront MCP lets compatible AI assistants use tools for Commerce catalog discovery, cart management, and so on. This guide describes the onboarding path for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer].
 
 Storefront MCP exposes existing Commerce capabilities through MCP tools for any compatible agent or client, including [[!DNL Brand Concierge]](../comm-bc-integration/comm-bc-integration.md). The client does not need to call the underlying REST or GraphQL APIs directly.
 
 ## Prerequisites
 
-Prerequisites depend on your deployment. [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] include the Commerce services that Storefront MCP uses. For PaaS deployments, choose how to make catalog data available and enable other services based on your use cases.
+Prerequisites depend on your deployment. [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] include the Commerce services that Storefront MCP uses. For [!DNL Adobe Commerce] on Cloud infrastructure or on-premises deployments, choose how to make catalog data available and enable other services based on your use cases.
 
-### For PaaS deployments
+### For [!DNL Adobe Commerce] on Cloud infrastructure or on-premises deployments
 
 You can use existing Commerce services or install the MCP enablement module to make catalog data available to Storefront MCP.
 
@@ -63,7 +63,7 @@ Installing the module shares catalog information, including products, attributes
 
 Product discovery and cart management do not require early-access enrollment. Checkout tools and custom tools remain in early access. To learn about building and registering custom tools, see [Add custom tools](customize-mcp.md). Contact your [!DNL Adobe Commerce] representative to confirm access and provide your deployment type, target environment, intended use case, and whether the environment is production or non-production.
 
-Use the endpoint and connection details assigned to your tenant and environment. Confirm the prerequisites and feature set for your use case, then test in a non-production environment before using production.
+Use the endpoint and connection details assigned to your tenant and environment. Confirm the prerequisites for your use case, then test in a non-production environment before using production.
 
 ## Identify your deployment and environment
 
@@ -71,7 +71,7 @@ Use the identifier for the Commerce instance and environment you intend to conne
 
 | Deployment | Identifier | Where to find it |
 | --- | --- | --- |
-| PaaS | Environment ID or SaaS Data Space ID (a UUID) | In Commerce Admin, go to **System** > **Services** > **Commerce Services Connector** and select the production or non-production data space. |
+| [!DNL Adobe Commerce] on Cloud infrastructure or on-premises | Environment ID or SaaS Data Space ID (a UUID) | In Commerce Admin, go to **System** > **Services** > **Commerce Services Connector** and select the production or non-production data space. |
 | [!DNL Adobe Commerce as a Cloud Service] | Tenant ID or Instance ID (a short, non-UUID value) | In Commerce Cloud Manager, or in the tenant segment of the storefront GraphQL endpoint or `config.json`. |
 | [!DNL Adobe Commerce Optimizer] | Assigned tenant or instance identifier and [!DNL Adobe Commerce Optimizer] view identifier | Confirm the assigned tenant identifier and `X-View-Id` with your Adobe Commerce representative. |
 
@@ -85,26 +85,28 @@ Use the endpoint assigned to your tenant and environment. The following public e
 
 | Deployment | Endpoint pattern |
 | --- | --- |
-| PaaS production | `https://commerce-storefront.adobe.io/mcp` |
-| PaaS sandbox | `https://commerce-storefront-sandbox.adobe.io/mcp` |
-| Cell deployment | `https://<cell-id>[-sandbox].api.commerce.adobe.com/<tenant-id>/storefront/mcp` |
-
-Do not infer or substitute a production or sandbox endpoint.
+| [!DNL Adobe Commerce] on Cloud infrastructure or on-premises (production) | `https://commerce-storefront.adobe.io/mcp` |
+| [!DNL Adobe Commerce] on Cloud infrastructure or on-premises (sandbox) | `https://commerce-storefront-sandbox.adobe.io/mcp` |
+| [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] | `https://<cell-id>[-sandbox].api.commerce.adobe.com/<tenant-id>/storefront/mcp` |
 
 ### Gather the configuration values
 
-Find website, store, and store-view codes in Commerce Admin under **Stores** > **All Stores**. Copy each value exactly as configured.
+Find website, store, and store-view codes in the Commerce Admin under **Stores** > **All Stores**. Copy each value exactly as configured.
+
+>[!NOTE]
+>
+>If you are using Storefront MCP with [!DNL Adobe Brand Concierge], website, store, and store-view codes are automatically retrieved for you.
 
 | Header or value | Description | Applicability |
 | --- | --- | --- |
-| `X-Environment-Id` | PaaS data space ID or assigned [!DNL Adobe Commerce as a Cloud Service]/[!DNL Adobe Commerce Optimizer] tenant or instance identifier. | Required |
+| `X-Environment-Id` | Data space ID for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises, or the assigned [!DNL Adobe Commerce as a Cloud Service] or [!DNL Adobe Commerce Optimizer] tenant or instance identifier. | Required |
 | `X-Website-Code` | Website to target. A common default is `base`; confirm the value in Commerce Admin. | Required |
 | `X-Store-Code` | Store group to target. Confirm the value in Commerce Admin. | Required |
 | `X-Store-View-Code` | Store view that determines the returned locale and related store-view data. | Required |
 | `X-View-Id` | [!DNL Adobe Commerce Optimizer] view identifier used for [!DNL Adobe Commerce Optimizer] tenant routing. | [!DNL Adobe Commerce Optimizer] only |
 | `X-Customer-Group` | Customer group ID. Defaults to `0` if omitted. | Optional |
-| `X-Api-Key` | Public Commerce Services Connector API key. Use the key that matches the production or sandbox environment. | PaaS only |
-| `X-Magento-Admin-Endpoint` | Commerce GraphQL URL, typically the store base URL plus `/graphql`. Routes supported cart and checkout mutations to the Commerce backend. | PaaS only |
+| `X-Api-Key` | Public Commerce Services Connector API key. Use the key that matches the production or sandbox environment. | [!DNL Adobe Commerce] on Cloud infrastructure or on-premises only |
+| `X-Magento-Admin-Endpoint` | Commerce GraphQL URL, typically the store base URL plus `/graphql`. Routes supported cart and checkout mutations to the Commerce backend. | [!DNL Adobe Commerce] on Cloud infrastructure or on-premises only |
 
 The public API key is not the private half of the Commerce Services Connector key pair. Do not put private keys or other secrets in MCP request headers.
 
@@ -143,30 +145,38 @@ After initialization:
 1. Store the returned `Mcp-Session-Id` and include it on subsequent requests as required by your MCP client.
 1. Call `tools/list` to discover the tools enabled for your tenant.
 1. Test a basic `product_search` request.
-1. Confirm that the response contains products from the expected catalog and store view.
+1. Confirm that the response contains products from the expected catalog of the store view ([!DNL Adobe Commerce] on Cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service]), or catalog view ([!DNL Adobe Commerce Optimizer]).
 
 The available tool set varies by feature enablement and deployment. Treat the live `tools/list` response as authoritative for your connection.
 
 ## Available tools
 
-Storefront MCP is generally available for PaaS, [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer]. General availability includes product discovery and cart management. Checkout tools remain in early access. Custom tools are in early access for PaaS and [!DNL Adobe Commerce as a Cloud Service]; see the section below for details. Tool availability also depends on feature enablement and tenant configuration. Use `tools/list` to confirm which tools are available to your environment.
+Available functionality depends on your [!DNL Adobe Commerce] product and deployment.
+
+| Product | Available functionality |
+|---|---|
+| [!DNL Adobe Commerce] on Cloud infrastructure or on-premises | Product discovery and cart management are generally available. Checkout tools and custom tools are in early access. |
+| [!DNL Adobe Commerce as a Cloud Service] | Product discovery and cart management are generally available. Checkout tools and custom tools are in early access. |
+| [!DNL Adobe Commerce Optimizer] | Product discovery is generally available. Use third-party services for cart management and checkout. Checkout tools and custom tools are not currently available for this product. |
+
+Tool availability also depends on feature enablement and tenant configuration. Use `tools/list` to confirm which tools are available to your environment.
 
 ### Custom tools
 
-Custom tools let you add business-specific functionality when your implementation needs differ from the available Storefront MCP tools. Custom tool support is in early access for PaaS and [!DNL Adobe Commerce as a Cloud Service]. [!DNL Adobe Commerce Optimizer] support is planned for the first half of 2027. See [Add custom tools](customize-mcp.md) for requirements and setup.
+Custom tools let you add business-specific functionality when your implementation needs differ from the available Storefront MCP tools. Support for [!DNL Adobe Commerce Optimizer] is planned for the first half of 2027. For requirements and setup, see [Add custom tools](customize-mcp.md).
 
 ### Product discovery
 
 | Tool | Purpose | Dependency or note |
 | --- | --- | --- |
-| `product_search` | Search products using a phrase, filters, sorting, and pagination. | [!DNL Live Search] is required for PaaS deployments. |
-| `searchable_attributes` | List attribute codes available for filtering and sorting. | [!DNL Live Search] is required for PaaS deployments. Use supported attribute codes in search filters. |
-| `product_facets` | Return available filter values and counts for a search context. | [!DNL Live Search] is required for PaaS deployments. |
-| `search_categories` | Find candidate categories for a phrase. | [!DNL Live Search] is required for PaaS deployments. |
+| `product_search` | Search products using a phrase, filters, sorting, and pagination. | [!DNL Live Search] is required for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises deployments. |
+| `searchable_attributes` | List attribute codes available for filtering and sorting. | [!DNL Live Search] is required for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises deployments. Use supported attribute codes in search filters. |
+| `product_facets` | Return available filter values and counts for a search context. | [!DNL Live Search] is required for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises deployments. |
+| `search_categories` | Find candidate categories for a phrase. | [!DNL Live Search] is required for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises deployments. |
 | `product_data` | Retrieve product details by exact SKU. | Catalog data must be available. Search first if you need to find the SKU. |
 | `product_variants` | Retrieve variants and option combinations for a configurable product. | Catalog data must be available. |
 | `categories_data` | Retrieve a category and up to three levels of descendants by category ID. | Uses Commerce category data. |
-| `product_recommendations` | Retrieve recommendation units for a product and page context. | [!DNL Product Recommendations] is required for PaaS deployments. |
+| `product_recommendations` | Retrieve recommendation units for a product and page context. | [!DNL Product Recommendations] is required for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises deployments. |
 
 ### Cart management
 
@@ -175,11 +185,11 @@ Custom tools let you add business-specific functionality when your implementatio
 | `add_to_cart` | Create a guest cart when needed and add products. | Save the returned cart ID for later operations. |
 | `get_cart` | Retrieve cart contents, item details, and totals. | Requires the cart ID. |
 | `remove_from_cart` | Remove a cart item by its item UID. | Requires the cart ID and item UID. |
-| `update_cart_items` | Change quantities of existing cart items; a quantity of `0` removes an item. | Documented for PaaS only. |
+| `update_cart_items` | Change quantities of existing cart items; a quantity of `0` removes an item. | Documented for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises only. |
 
 ### Checkout
 
-Checkout tools remain in early access. They are documented for PaaS and [!DNL Adobe Commerce as a Cloud Service], not [!DNL Adobe Commerce Optimizer].
+Checkout tools are in early access for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises and [!DNL Adobe Commerce as a Cloud Service]. They are not available for [!DNL Adobe Commerce Optimizer], which uses third-party services for cart management and checkout.
 
 | Tool | Purpose | Dependency or note |
 | --- | --- | --- |
@@ -191,7 +201,7 @@ Checkout tools remain in early access. They are documented for PaaS and [!DNL Ad
 | `get_available_payment_methods` | Retrieve payment methods available for the cart. | Set the billing address first. |
 | `set_payment_method` | Set the selected payment method. | Use a method supported by the Commerce store. |
 | `place_order` | Submit the cart as an order. | Irreversible. Requires cart items, a billing address, a payment method, and—unless the cart is virtual—a shipping address and shipping method. |
-| `guest_order` | Retrieve guest order details using the order number, email, and billing last name. | Documented for PaaS and [!DNL Adobe Commerce as a Cloud Service]; supplied details must match the order. |
+| `guest_order` | Retrieve guest order details using the order number, email, and billing last name. | Documented for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises and [!DNL Adobe Commerce as a Cloud Service]; supplied details must match the order. |
 
 ## Use cases
 
@@ -199,7 +209,7 @@ Compatible agents can use the available tools to support these storefront scenar
 
 ### Help shoppers find products
 
-An agent can interpret a shopper's request, search the catalog, and refine results with filters or category context. This use case requires [!DNL Live Search] for PaaS deployments.
+An agent can interpret a shopper's request, search the catalog, and refine results with filters or category context. This use case requires [!DNL Live Search] for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises deployments.
 
 ### Help shoppers evaluate products
 
@@ -211,7 +221,7 @@ An agent can add products to a guest cart, show cart contents and totals, or rem
 
 ### Help shoppers check out
 
-In PaaS and [!DNL Adobe Commerce as a Cloud Service] deployments with checkout tools enabled, an agent can collect guest checkout details, retrieve shipping and payment options, and submit an order. Checkout tools remain in early access and are not documented for [!DNL Adobe Commerce Optimizer]. The agent must review the cart with the shopper before calling `place_order`, which is irreversible.
+In [!DNL Adobe Commerce] on Cloud infrastructure or on-premises and [!DNL Adobe Commerce as a Cloud Service] deployments with checkout tools enabled, an agent can collect guest checkout details, retrieve shipping and payment options, and submit an order. Checkout tools remain in early access and are not documented for [!DNL Adobe Commerce Optimizer]. The agent must review the cart with the shopper before calling `place_order`, which is irreversible.
 
 ### Guest checkout workflow
 
@@ -230,7 +240,7 @@ The payment tools select a payment method configured for the Commerce store. The
 
 ## Optional: install the MCP enablement module
 
-The MCP enablement module is an optional, PaaS-only path for making catalog data available to Adobe Commerce SaaS services. Installing the module shares catalog information, including products, attributes, prices, and categories, with Adobe SaaS services. Before you proceed, confirm that your organization approves this data sharing.
+The MCP enablement module is an optional path for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises deployments to make catalog data available to Adobe Commerce SaaS services. Installing the module shares catalog information, including products, attributes, prices, and categories, with Adobe SaaS services. Before you proceed, confirm that your organization approves this data sharing.
 
 Before starting, confirm that cron jobs and indexers are running. Add and install the module:
 
@@ -276,11 +286,11 @@ CDN routing is optional. Coordinate the implementation with your CDN provider an
 
 | Symptom | Checks |
 | --- | --- |
-| Authentication or tenant-validation error | Verify the endpoint, environment or tenant ID, and deployment-specific headers. For PaaS, confirm that the API key matches the selected environment. |
+| Authentication or tenant-validation error | Verify the endpoint, environment or tenant ID, and deployment-specific headers. For [!DNL Adobe Commerce] on Cloud infrastructure or on-premises, confirm that the API key matches the selected environment. |
 | Search tools missing or failing | Confirm that [!DNL Live Search] is enabled and catalog data is available. |
 | Recommendations tool missing | Confirm that [!DNL Product Recommendations] is enabled for the tenant. |
 | Wrong products or store data | Check the environment, website, store, and store-view values. |
-| Cart or checkout call fails | Confirm that the deployment supports the tool, required cart or address values are present, and the PaaS Commerce endpoint is configured where applicable. |
+| Cart or checkout call fails | Confirm that the deployment supports the tool, required cart or address values are present, and the [!DNL Adobe Commerce] endpoint is configured where applicable. |
 | Connection test fails | Check network access, firewall rules, TLS support, endpoint path, request format, and required headers. |
 
 If the issue persists, contact your Adobe Commerce representative with the environment identifier, endpoint, error response, and a sanitized request example. Redact secrets and customer data.
