@@ -7,14 +7,12 @@ recommendations: noCatalog
 
 # Commerce enrichment overview
 
-After you [connect a commerce catalog to [!DNL Adobe Brand Visibility]](/help/comm-abv-integration/connect-to-abv/overview.md), use this overview to navigate shared workflows, understand common metrics and statuses, and choose an enrichment topic for details.
-
-## Choose an enrichment type
+After you [connect a commerce catalog to [!DNL Adobe Brand Visibility]](/help/comm-abv-integration/connect-to-abv/overview.md), you get access to the following enrichment opportunities:
 
 | Opportunity | Purpose | Result |
 | --- | --- | --- |
 | [Product Catalog Enrichment](./enrich-product-catalog.md) | Suggests clearer product names and descriptions. | Approved updates are applied to an [!DNL Adobe Commerce Cloud] or on-premises catalog or stored in [!DNL Adobe Commerce Optimizer] for a third-party platform to retrieve and synchronize. |
-| [Product Detail Page Enrichment](./enrich-product-detail-pages.md) | Identifies product details that AI agents cannot access on the storefront. | [Optimize at Edge](https://experienceleague.adobe.com/en/docs/llm-optimizer/using/resources/optimize-at-edge/overview) delivers optimized page content to AI agents without changing the human-facing storefront. |
+| [Product Detail Page Enrichment](./enrich-product-detail-pages.md) | Identifies product details that AI agents cannot access on the storefront. | [Optimize at Edge](https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/optimize-at-edge/overview) delivers optimized page content to AI agents without changing the human-facing storefront. |
 
 ## Open Commerce opportunities
 

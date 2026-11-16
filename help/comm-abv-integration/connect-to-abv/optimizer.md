@@ -30,7 +30,7 @@ Use these steps for [!DNL Adobe Commerce Optimizer].
 
     Use the storefront URL for that store view, including any locale or path prefix (for example, `https://brand.example.com/` or `https://brand.example.com/fr/`).
 
-1. Enter the **[!UICONTROL Environment ID]** (required), which identifies the [!DNL Adobe Commerce] PaaS environment that [!DNL Adobe Brand Visibility] should connect to.
+1. Enter the **[!UICONTROL Environment ID]** (required), which identifies the [!DNL Adobe Commerce] on Cloud or on-premises environment that [!DNL Adobe Brand Visibility] should connect to.
 1. Optional: Set a maximum character count for product names or descriptions by selecting either or both **[!UICONTROL Limit maximum characters for product name]** and **[!UICONTROL Limit maximum characters for product description]**, then entering the limits.
 
 1. Click **[!UICONTROL Save]** to store the configuration.
