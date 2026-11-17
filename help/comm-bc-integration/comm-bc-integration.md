@@ -1,6 +1,6 @@
 ---
 title: "[!DNL Adobe Brand Concierge] Integration Overview"
-description: "Learn how [!DNL Adobe Commerce] catalog data supports [!DNL Adobe Brand Concierge] product discovery and comparison through Storefront MCP."
+description: "Learn how [!DNL Adobe Commerce] catalog data supports [!DNL Adobe Brand Concierge] product discovery and comparison through Shopper MCP Server."
 role: Admin, Developer
 badgePaas: label="PaaS only" type="Informative" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."
 ---
@@ -15,13 +15,13 @@ Watch the following video for a high-level overview of the [!DNL Adobe Commerce]
 
 ## How [!DNL Adobe Brand Concierge] connects to your [!DNL Adobe Commerce] instance
 
-[!DNL Adobe Brand Concierge] connects to [!DNL Adobe Commerce] through the [Storefront MCP](/help/storefront-mcp/storefront-mcp.md). The Storefront MCP exposes Commerce capabilities as skills that compatible agents, such as [!DNL Adobe Brand Concierge], can use without connecting directly to the underlying REST or GraphQL APIs.
+[!DNL Adobe Brand Concierge] connects to [!DNL Adobe Commerce] through the [Shopper MCP Server](/help/shopper-mcp/shopper-mcp.md). The Shopper MCP Server exposes Commerce capabilities as skills that compatible agents, such as [!DNL Adobe Brand Concierge], can use without connecting directly to the underlying REST or GraphQL APIs.
 
 ![Adobe Commerce to [!DNL Adobe Brand Concierge] path](assets/comm-smcp-bc.png){width="500" zoomable="yes"}
 
 ## Commerce capabilities available in [!DNL Adobe Brand Concierge]
 
-The Commerce integration in [!DNL Adobe Brand Concierge] focuses on the following product discovery tools, which are part of the Storefront MCP:
+The Commerce integration in [!DNL Adobe Brand Concierge] focuses on the following product discovery tools, which are part of the Shopper MCP Server:
 
 - *Catalog discovery* uses catalog and search tools to find products and retrieve product details, variants, facets, and searchable attributes.
 - *Product comparison* helps shoppers compare products using catalog information.
@@ -34,7 +34,7 @@ To integrate your [!DNL Adobe Commerce] instance with [!DNL Adobe Brand Concierg
 
 1. Ensure your account is provisioned to use [!DNL Adobe Brand Concierge].
 
-1. Install the [Storefront MCP](../storefront-mcp/storefront-mcp.md).
+1. Install the [Shopper MCP Server](../shopper-mcp/shopper-mcp.md).
 
 With these prerequisites completed, you can configure the connection to [!DNL Adobe Commerce] through the [!DNL Adobe Brand Concierge] administration experience.
 

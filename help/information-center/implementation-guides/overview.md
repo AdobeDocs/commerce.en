@@ -41,7 +41,7 @@ topic_v2:
 These guides walk through common implementation journeys that span multiple Adobe Commerce products and services. Each guide frames the problem and points to the authoritative documentation for the detailed steps.
 
 - [Build a new storefront](build-new-storefront.md)
-- [Storefront MCP overview](storefront-mcp-overview.md)
+- [Shopper MCP Server overview](storefront-mcp-overview.md)
 - [[!DNL Brand Concierge] integration overview](brand-concierge-integration-overview.md)
 - [Modernize an existing storefront](modernize-storefront.md)
 - [Configure payments](configure-payments.md)

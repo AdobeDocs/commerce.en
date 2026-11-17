@@ -1,6 +1,6 @@
 ---
-title: "Connect to [!DNL Adobe Commerce] Storefront MCP"
-description: "Learn how to connect your [!DNL Adobe Commerce] instance to the [!DNL Adobe Commerce] Storefront MCP for product discovery and cart management, and request early access to checkout tools and custom tools."
+title: "Connect to [!DNL Adobe Commerce] Shopper MCP Server"
+description: "Learn how to connect your [!DNL Adobe Commerce] instance to the [!DNL Adobe Commerce] Shopper MCP Server for product discovery and cart management, and request early access to checkout tools and custom tools."
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
@@ -28,23 +28,23 @@ topic_v2:
     internal-label: Implementation
 ---
 
-# Connect to Adobe Commerce Storefront MCP
+# Connect to Adobe Commerce Shopper MCP Server
 
-[!DNL Adobe Commerce] Storefront MCP lets compatible AI assistants use tools for Commerce catalog discovery, cart management, and so on. This guide describes the onboarding path for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer].
+[!DNL Adobe Commerce] Shopper MCP Server lets compatible AI assistants use tools for Commerce catalog discovery, cart management, and so on. This guide describes the onboarding path for [!DNL Adobe Commerce] on Cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer].
 
-Storefront MCP exposes existing Commerce capabilities through MCP tools for any compatible agent or client, including [[!DNL Brand Concierge]](../comm-bc-integration/comm-bc-integration.md). The client does not need to call the underlying REST or GraphQL APIs directly.
+Shopper MCP Server exposes existing Commerce capabilities through MCP tools for any compatible agent or client, including [[!DNL Brand Concierge]](../comm-bc-integration/comm-bc-integration.md). The client does not need to call the underlying REST or GraphQL APIs directly.
 
 ## Prerequisites
 
-Prerequisites depend on your deployment. [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] include the Commerce services that Storefront MCP uses. For [!DNL Adobe Commerce] on Cloud infrastructure or on-premises deployments, choose how to make catalog data available and enable other services based on your use cases.
+Prerequisites depend on your deployment. [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] include the Commerce services that Shopper MCP Server uses. For [!DNL Adobe Commerce] on Cloud infrastructure or on-premises deployments, choose how to make catalog data available and enable other services based on your use cases.
 
 ### For [!DNL Adobe Commerce] on Cloud infrastructure or on-premises deployments
 
-You can use existing Commerce services or install the MCP enablement module to make catalog data available to Storefront MCP.
+You can use existing Commerce services or install the MCP enablement module to make catalog data available to Shopper MCP Server.
 
 | Service or setting | What it enables |
 | --- | --- |
-| [[!DNL Catalog Service]](../catalog-service/overview.md) | Provides catalog data for Storefront MCP. |
+| [[!DNL Catalog Service]](../catalog-service/overview.md) | Provides catalog data for Shopper MCP Server. |
 | [[!DNL Live Search]](../live-search/overview.md) | Enables search capabilities, including product search, search facets, and category search. Enable it if your use case needs search. |
 | [[!DNL Product Recommendations]](../product-recommendations/overview.md) | Enables product recommendations. Enable it if your use case needs recommendations. |
 | [!DNL Adobe Commerce] Catalog subscription | Required when you use existing Commerce services for this path. |
@@ -57,7 +57,7 @@ Installing the module shares catalog information, including products, attributes
 
 ### For cloud services
 
-[!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] include the Commerce services used by Storefront MCP. You do not need to install the MCP enablement module or separately configure these services.
+[!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] include the Commerce services used by Shopper MCP Server. You do not need to install the MCP enablement module or separately configure these services.
 
 ## Get access
 
@@ -75,7 +75,7 @@ Use the identifier for the Commerce instance and environment you intend to conne
 | [!DNL Adobe Commerce as a Cloud Service] | Tenant ID or Instance ID (a short, non-UUID value) | In Commerce Cloud Manager, or in the tenant segment of the storefront GraphQL endpoint or `config.json`. |
 | [!DNL Adobe Commerce Optimizer] | Assigned tenant or instance identifier and [!DNL Adobe Commerce Optimizer] view identifier | Confirm the assigned tenant identifier and `X-View-Id` with your Adobe Commerce representative. |
 
-## Connect to Storefront MCP
+## Connect to Shopper MCP Server
 
 Use the endpoint assigned to your environment, provide the required deployment-specific headers, and initialize your MCP client before testing the available tools.
 
@@ -95,7 +95,7 @@ Find website, store, and store-view codes in the Commerce Admin under **Stores**
 
 >[!NOTE]
 >
->If you are using Storefront MCP with [!DNL Adobe Brand Concierge], website, store, and store-view codes are automatically retrieved for you.
+>If you are using Shopper MCP Server with [!DNL Adobe Brand Concierge], website, store, and store-view codes are automatically retrieved for you.
 
 | Header or value | Description | Applicability |
 | --- | --- | --- |
@@ -163,7 +163,7 @@ Tool availability also depends on feature enablement and tenant configuration. U
 
 ### Custom tools
 
-Custom tools let you add business-specific functionality when your implementation needs differ from the available Storefront MCP tools. Support for [!DNL Adobe Commerce Optimizer] is planned for the first half of 2027. For requirements and setup, see [Add custom tools](customize-mcp.md).
+Custom tools let you add business-specific functionality when your implementation needs differ from the available Shopper MCP Server tools. Support for [!DNL Adobe Commerce Optimizer] is planned for the first half of 2027. For requirements and setup, see [Add custom tools](customize-mcp.md).
 
 ### Product discovery
 

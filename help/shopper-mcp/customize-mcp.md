@@ -1,12 +1,12 @@
 ---
-title: Extend the Storefront MCP with Custom Tools
-description: Learn how to build, test, deploy, and register custom tools for Storefront MCP with [!DNL Adobe App Builder], including the IMS authentication requirements.
+title: Extend the Shopper MCP Server with Custom Tools
+description: Learn how to build, test, deploy, and register custom tools for Shopper MCP Server with [!DNL Adobe App Builder], including the IMS authentication requirements.
 role: Developer
 ---
 
-# Extend the Storefront MCP with Custom Tools
+# Extend the Shopper MCP Server with Custom Tools
 
-Storefront MCP exposes Commerce Merchandising capabilities to artificial intelligence (AI) clients. You can add business-specific tools alongside it by running your own MCP server on [!DNL Adobe App Builder]. This guide shows how to generate the server from the [!DNL Adobe App Builder] template, add custom tools, deploy it to [!DNL Adobe I/O Runtime], and test it.
+Shopper MCP Server exposes Commerce Merchandising capabilities to artificial intelligence (AI) clients. You can add business-specific tools alongside it by running your own MCP server on [!DNL Adobe App Builder]. This guide shows how to generate the server from the [!DNL Adobe App Builder] template, add custom tools, deploy it to [!DNL Adobe I/O Runtime], and test it.
 
 The template appears in the [!DNL Adobe App Builder] template catalog as `@adobe/generator-app-commerce-merchandising-mcp-custom-tools` with this description: [!DNL Adobe App Builder] template for an IMS-authenticated commerce merchandising MCP server with custom tools.
 
@@ -19,7 +19,7 @@ The template provides:
 
 ## Prerequisites
 
-- Your organization has installed the Storefront MCP and is planning on using it. Custom tools extend an existing Storefront MCP setup; they do not provide access to Storefront MCP.
+- Your organization has installed the Shopper MCP Server and is planning on using it. Custom tools extend an existing Shopper MCP Server setup; they do not provide access to Shopper MCP Server.
 - Your organization uses [!DNL Adobe Commerce] on Cloud or on-premises, or [!DNL Adobe Commerce as a Cloud Service]. Support for [!DNL Adobe Commerce Optimizer] is planned.
 - [!DNL Node.js] 22 or later is installed.
 - You have the [!DNL Adobe I/O CLI] (`aio`), an [!DNL Adobe Developer Console] project with [!DNL Adobe App Builder] access, and a Runtime workspace (Stage or Production).
@@ -268,7 +268,7 @@ aio app undeploy
 
 ## Register your server
 
-After you deploy your server, register its MCP endpoint with Storefront MCP by using the Adobe-provided `bin/onboard-custom-tools` script. This script registers your [!DNL Adobe App Builder] MCP endpoint (the custom tools Runtime) for the [!DNL Adobe Commerce] instance in the Commerce Storefront MCP Registry. After registration, Storefront MCP lists your tools alongside its default tools and invokes your endpoint when a custom tool is used.
+After you deploy your server, register its MCP endpoint with Shopper MCP Server by using the Adobe-provided `bin/onboard-custom-tools` script. This script registers your [!DNL Adobe App Builder] MCP endpoint (the custom tools Runtime) for the [!DNL Adobe Commerce] instance in the Commerce Shopper MCP Server Registry. After registration, Shopper MCP Server lists your tools alongside its default tools and invokes your endpoint when a custom tool is used.
 
 Upload the onboarding script to the Adobe Commerce instance under `root/bin`.
 
