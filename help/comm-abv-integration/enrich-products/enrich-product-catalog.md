@@ -26,9 +26,34 @@ See the [[!DNL Adobe Brand Visibility]](https://experienceleague.adobe.com/en/do
 
 ## Verify catalog updates {#verify-catalog-updates}
 
-After you deploy an enrichment, verify the product in the connected catalog. For a third-party catalog, confirm that your integration retrieved the optimized data from [!DNL Adobe Commerce Optimizer] and synchronized it to your commerce platform.
+After you deploy an enrichment Adobe Brand Visibility, you return to your Commerce instance to verify the product in the connected catalog. For a [third-party catalog](../third-party-commerce.md), confirm that your integration retrieved the optimized data from [!DNL Adobe Commerce Optimizer] and synchronized it to your commerce platform.
 
-### Verify an Adobe Commerce Cloud catalog
+### Verify an Adobe Commerce on Cloud catalog
+
+1. Sign in to the [!DNL Adobe Commerce Cloud] or on-premises Admin.
+1. Go to **[!UICONTROL Catalog]** > **[!UICONTROL Products]**.
+1. Search for the SKU, using filters and the store view selector as needed.
+1. Open the product in edit mode.
+
+   The product form shows the enriched product name.
+
+   ![Product name field after [!DNL Adobe Brand Visibility] enrichment](../assets/abv-admin-name.png)
+
+1. If you want to keep a manually entered name, select **[!UICONTROL Override [!DNL Adobe Brand Visibility] provided Product Name]**.
+1. Expand **[!UICONTROL Content]** and locate the description field.
+
+   The enriched description appears if you deployed description changes.
+
+   ![Description field after [!DNL Adobe Brand Visibility] enrichment](../assets/abv-admin-description.png)
+
+1. If you want to keep a manually entered description, select **[!UICONTROL Override [!DNL Adobe Brand Visibility] provided Description]**.
+
+### Verify an Adobe Commerce Optimizer catalog
+
+Catalog updates in Commerce Optimizer are surfaced as layers in the catalog layer section.
+
+THIS WHOLE SECTION NEEDS UPDATING FOR ACO
+
 
 1. Sign in to the [!DNL Adobe Commerce Cloud] or on-premises Admin.
 1. Go to **[!UICONTROL Catalog]** > **[!UICONTROL Products]**.

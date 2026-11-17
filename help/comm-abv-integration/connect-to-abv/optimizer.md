@@ -1,6 +1,6 @@
 ---
 title: Connect your Commerce Catalog to [!DNL Adobe Brand Visibility]
-description: Connect Adobe Commerce Cloud or on-premises, Adobe Commerce Optimizer, or a third-party commerce catalog to [!DNL Adobe Brand Visibility] before reviewing opportunities or deploying updates.
+description: Connect Adobe Commerce Optimizer or a third-party commerce catalog to [!DNL Adobe Brand Visibility] before reviewing opportunities or deploying updates.
 role: Admin, User
 recommendations: noCatalog
 ---
