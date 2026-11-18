@@ -1,33 +1,40 @@
 ---
-title: Integration Limits and Boundaries
-description: Learn limits for connecting Adobe Commerce Cloud or on-premises or third-party catalogs to [!DNL Adobe Brand Visibility] through [!DNL Adobe Commerce Optimizer].
+title: Limits and Boundaries
+description: Learn what the [!DNL Adobe Brand Visibility] integration automates for each catalog source, where your team remains responsible, and what limits coverage.
 role: Admin, User, Leader
 recommendations: noCatalog
 ---
-# Integration limits and boundaries
+# Limits and boundaries
 
-Use this topic to understand what the [!DNL Adobe Brand Visibility] integration can automate for Adobe Commerce Cloud or on-premises and third-party catalogs, and where your team remains responsible.
+Use this page to understand what the [!DNL Adobe Brand Visibility] integration automates and where your team remains responsible.
 
-## Third-party catalog workflow {#third-party-catalog}
+## What Adobe does and does not change {#responsibilities}
 
-When a third-party commerce platform is the catalog system of record, [!DNL Adobe Commerce Optimizer] acts as an intermediary:
+| Catalog source | Adobe handles | Your team handles |
+| --- | --- | --- |
+| [!DNL Adobe Commerce] on cloud infrastructure or on-premises | Applies approved catalog enrichment to product fields. | Resolving conflicts with other ingestion processes. See [Catalog overrides and ingestion](enrich-products/enrich-product-catalog.md#overrides-ingestion). |
+| [!DNL Adobe Commerce Optimizer] | Stores approved catalog enrichment as a layer. The base catalog is unchanged. | Configuring catalog views that include the [!DNL Adobe Brand Visibility] layer. |
+| Third-party commerce platform | Stores approved catalog enrichment in [!DNL Adobe Commerce Optimizer] and emits update events. Adobe never writes directly to your platform. | Ingesting the catalog into [!DNL Adobe Commerce Optimizer], and building the sync-back integration that decides what is written, when, and to which fields. |
 
-- Send the product catalog from the third-party platform to [!DNL Adobe Commerce Optimizer] so [!DNL Adobe Brand Visibility] can analyze it and surface opportunities.
-- When you deploy catalog enrichments, [!DNL Adobe Commerce Optimizer] stores the optimized values and emits update events. It does not write those updates directly to the third-party platform.
-- Configure the third-party integration to receive events from [!DNL Adobe Commerce Optimizer], retrieve the optimized catalog data, and synchronize it to the source platform. The storefront reflects catalog enrichments after that synchronization.
-
-When [!DNL Adobe Commerce Cloud] or on-premises is the catalog source, approved catalog enrichments can be applied to the Commerce catalog. For details, see the [Commerce enrichment overview](/help/comm-abv-integration/enrich-products/overview.md).
-
-## Scale and technical limits {#scale-limits}
-
-Large catalogs and high URL counts can stress crawling, analysis, and edge-deploy patterns.
+For every source, PDP enrichment is served only to AI agents at the CDN edge and does not change your catalog, storefront code, or commerce backend.
 
 ## Crawling and bot readability {#crawling}
 
-Meaningful catalog and PDP insights assume that LLM-relevant **bots can access** the URLs you care about and that pages are structured so automated analysis is reliable. Robots rules, authentication, geo-blocking, and heavy personalization can reduce coverage.
+Catalog and PDP insights assume that LLM-relevant bots can access the URLs you care about, and that pages are structured so automated analysis is reliable. These factors can reduce coverage:
 
-## Related topics
+- Robots rules that block AI crawlers
+- Authentication or login walls
+- Geo-blocking
+- Heavy personalization
+
+## Scale {#scale-limits}
+
+Large catalogs and high URL counts can stress crawling, analysis, and edge deployment.
+
+<!-- TBD (SME): Add specific limits, such as maximum SKUs, URLs per store view, store views per brand, or ingestion rate limits. If none apply, remove this section. -->
+
+## Related topics {#related-topics}
 
 - [Integration overview](overview.md)
-- [Connect a commerce catalog to [!DNL Adobe Brand Visibility]](/help/comm-abv-integration/connect-to-abv/overview.md)
-- [Commerce enrichment overview](/help/comm-abv-integration/enrich-products/overview.md)
+- [Prerequisites](prerequisites.md)
+- [Enrichment overview](enrich-products/overview.md)

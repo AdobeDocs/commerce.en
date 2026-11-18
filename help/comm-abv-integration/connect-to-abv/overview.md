@@ -1,29 +1,19 @@
 ---
-title: Connect a Commerce Catalog to [!DNL Adobe Brand Visibility]
-description: Review the prerequisites for connecting an [!DNL Adobe Commerce Cloud], on-premises or [!DNL Adobe Commerce Optimizer] catalog to [!DNL Adobe Brand Visibility].
-role: Admin, User
+title: Choose a Connection Path
+description: Choose how to connect an Adobe Commerce, Adobe Commerce Optimizer, or third-party commerce catalog to [!DNL Adobe Brand Visibility].
+role: Admin, User, Developer
 recommendations: noCatalog
 ---
+# Choose a connection path
 
-# Connect your commerce catalog to [!DNL Adobe Brand Visibility]
+Connect a commerce catalog to [!DNL Adobe Brand Visibility] so you can review catalog opportunities and manage approved optimizations. The steps depend on where your catalog is managed.
 
-Connect a commerce catalog to [!DNL Adobe Brand Visibility] so you can review catalog opportunities and manage approved optimizations. The connection steps depend on where your catalog is managed.
+Before you start, review the [prerequisites](../prerequisites.md).
 
-## Choose a connection path
+| If your catalog is managed in | Do this | Who does the work |
+| --- | --- | --- |
+| [!DNL Adobe Commerce] on cloud infrastructure or on-premises | [Connect an [!DNL Adobe Commerce] catalog](cloud-on-prem.md) | [!DNL Adobe Brand Visibility] admin, with details from a Commerce administrator |
+| [!DNL Adobe Commerce Optimizer] | [Connect an [!DNL Adobe Commerce Optimizer] catalog](optimizer.md) | [!DNL Adobe Brand Visibility] admin and your Technical Account Manager |
+| A third-party commerce platform | Ingest your catalog into [!DNL Adobe Commerce Optimizer], build a sync-back integration, then connect [!DNL Adobe Commerce Optimizer]. Start with [How third-party integration works](third-party/overview.md). | Developer, then [!DNL Adobe Brand Visibility] admin |
 
-Use the task that matches your catalog:
-
-- For [!DNL Adobe Commerce Cloud] or an on-premises deployment, [connect your Cloud or on-premises catalog](./cloud-on-prem.md). Configure the required **[!UICONTROL Store View URL]**, **[!UICONTROL Environment ID]**, **[!UICONTROL Website Code]**, **[!UICONTROL Store Code]**, and **[!UICONTROL Store View Code]**, along with the **[!UICONTROL API Key]**.
-- For [!DNL Adobe Commerce Optimizer], [connect your catalog](./optimizer.md). Confirm that the catalog is available and synchronized, enter the **[!UICONTROL Store View URL]**, and coordinate with your Technical Account Manager to connect the catalog to [!DNL Adobe Brand Visibility].
-
-If a third-party commerce platform is your catalog source, [review the third-party commerce workflow](../third-party-commerce.md). The third-party platform remains the source of truth, and [!DNL Adobe Commerce Optimizer] provides the catalog used by [!DNL Adobe Brand Visibility].
-
-## Common prerequisites
-
-Before you connect a catalog, confirm the following:
-
-- Your organization is provisioned for [!DNL Adobe Brand Visibility], and you can manage brand connections.
-- You know which brand and store view to connect, including the storefront URL.
-- Catalog and storefront data are accessible through the selected commerce architecture.
-- You know whether you are configuring a sandbox or production environment, and the catalog and [!DNL Adobe Brand Visibility] use the intended environment.
-- A Commerce administrator can provide architecture-specific access details. For [!DNL Adobe Commerce Optimizer], coordinate with your Technical Account Manager to complete the tenant connection.
+After you connect, go to the [Enrichment overview](../enrich-products/overview.md) to review opportunities.

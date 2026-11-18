@@ -1,6 +1,6 @@
 ---
 title: Product Detail Page Enrichment
-description: Learn how [!DNL Adobe Brand Visibility] uses catalog data connected through [!DNL Adobe Commerce Optimizer] to identify product page details hidden from AI agents and deliver edge-based optimizations.
+description: Learn how [!DNL Adobe Brand Visibility] uses your connected catalog to find product details hidden from AI agents and delivers enriched product pages at the CDN edge.
 feature: Opportunities
 autotag-review: '2026-05-15T17:46:41.487Z'
 TQID: 'https://experienceleague.adobe.com/l4hTGNNg1NW40ceI00P41KZBSGcqmr-t1RWM-NXtRV4'
@@ -20,8 +20,24 @@ topic_v2:
     internal-label: Insights
 ---
 
-# Enrich Product Detail Pages
+# Product detail page enrichment
 
-The Enrich Product Detail Pages opportunity identifies product pages where AI agents cannot access all the product details available in the connected catalog. Catalog data can come from [!DNL Adobe Commerce Cloud] or on-premises or a third-party commerce platform through [!DNL Adobe Commerce Optimizer]. The opportunity compares the storefront content available to AI agents with the catalog data and surfaces missing attributes, variants, and product characteristics.
+The product detail page (PDP) enrichment opportunity finds product pages where AI agents cannot access all the product details available in your connected catalog. It compares the storefront content that AI agents can read with your catalog data and surfaces missing attributes, variants, and product characteristics.
 
-See the [[!DNL Adobe Brand Visibility]](https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/opportunities/enrich-product-detail-pages) documentation to learn more about the product detail page enrichment opportunity. In that documentation, you learn how to navigate the [!DNL Brand Visibility] interface and how to review and deploy approved optimizations. When you deploy those optimizations, they are delivered exclusively to AI user agents via the CDN edge layer.
+When you deploy a PDP optimization, it is delivered through [Optimize at Edge](https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/optimize-at-edge/overview) at the CDN edge and served only to AI agents. Shoppers see your pages unchanged, and your catalog, storefront code, and commerce backend are not modified.
+
+PDP enrichment works the same way for every [catalog source](../overview.md#supported-sources).
+
+To review and deploy suggestions, see [Enrich product detail pages](https://experienceleague.adobe.com/en/docs/brand-visibility/using/dashboards/opportunities/enrich-product-detail-pages) in the [!DNL Adobe Brand Visibility] documentation.
+
+## Verify a deployed optimization {#verify}
+
+1. In [!DNL Adobe Brand Visibility], open the opportunity and go to **[!UICONTROL Fixed Suggestions]**.
+1. Find the page with the **[!UICONTROL Optimized]** status and click **[!UICONTROL View Live]**.
+1. Spot-check the shopper-facing product page to confirm that it is unchanged.
+
+<!-- TBD (SME): Confirm what View Live shows (the AI-agent version of the page?), and whether there is a recommended way to check the AI-facing response directly. -->
+
+## Roll back an optimization {#rollback}
+
+Roll back the optimization in [!DNL Adobe Brand Visibility]. The edge stops serving the enriched version, and AI agents receive your original page.

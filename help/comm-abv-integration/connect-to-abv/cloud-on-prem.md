@@ -1,12 +1,28 @@
 ---
-title: Connect your Adobe Commerce Cloud or on-premises catalog to [!DNL Adobe Brand Visibility]
-description: Connect Adobe Commerce Cloud or on-premises to [!DNL Adobe Brand Visibility] before reviewing opportunities or deploying updates.
+title: Connect an [!DNL Adobe Commerce] Catalog to [!DNL Adobe Brand Visibility]
+description: Connect an Adobe Commerce on cloud infrastructure or on-premises catalog to [!DNL Adobe Brand Visibility] before reviewing opportunities or deploying updates.
 role: Admin, User
 recommendations: noCatalog
 ---
-# Connect your Adobe Commerce Cloud or on-premises catalog to [!DNL Adobe Brand Visibility]
+# Connect an [!DNL Adobe Commerce] catalog to [!DNL Adobe Brand Visibility]
 
-Configure a store view connection so [!DNL Adobe Brand Visibility] can access your [!DNL Adobe Commerce] catalog. Have the store view URL, environment ID, website code, store code, and store view code ready.
+Configure a store view connection so [!DNL Adobe Brand Visibility] can access your [!DNL Adobe Commerce] on cloud infrastructure or on-premises catalog. Approved catalog enrichment is applied to product fields in this catalog.
+
+<!-- TBD (SME): The previous draft of this page said approved catalog enrichments are "stored in Adobe Commerce Optimizer as a layer" for this source. Other pages say they are applied to the Commerce catalog. Confirm which is correct. -->
+
+## Before you begin {#before-you-begin}
+
+Complete the [prerequisites](../prerequisites.md), and get the following from your Commerce administrator:
+
+- Store view URL
+- Environment ID
+- Website code, store code, and store view code
+- API key
+- Host name and [!DNL Adobe Commerce] endpoint, if your environment requires them
+
+<!-- TBD (SME): Explain when Host Name and Adobe Commerce Endpoint are required, and where an administrator creates or finds the API key. -->
+
+## Add a store view {#add-store-view}
 
 1. In [!DNL Adobe Brand Visibility], on the left rail, go to **[!UICONTROL Configuration]** > **[!UICONTROL Brands management]**.
 1. Find the brand that you want to configure, then click its pencil icon.
@@ -18,48 +34,24 @@ Configure a store view connection so [!DNL Adobe Brand Visibility] can access yo
 
    ![Commerce configuration form with required Store View URL, Environment ID, Website Code, Store Code, and Store View Code fields](../assets/abv-commerce-paas-config.png)
 
-1. Enter the required **[!UICONTROL Store View URL]**.
-
-   Use the URL for the store view. Include any locale or path prefix, such as `https://brand.example.com/fr/`.
-
-1. Enter the required **[!UICONTROL Environment ID]**, which identifies the [!DNL Adobe Commerce] environment that [!DNL Adobe Brand Visibility] connects to.
-
-1. Enter the required **[!UICONTROL Website Code]**, **[!UICONTROL Store Code]**, and **[!UICONTROL Store View Code]**.
-
-   Use the codes for the website, store, and store view that you want to connect.
-
-1. If needed, enter the **[!UICONTROL Host Name]** for your [!DNL Adobe Commerce] instance.
-
-1. If needed, enter the **[!UICONTROL Adobe Commerce Endpoint]**, which is the URL of your [!DNL Adobe Commerce] instance.
-
-1. Enter the **[!UICONTROL API Key]** used to authenticate requests to [!DNL Adobe Commerce] APIs.
-
-   To copy the key, click **[!UICONTROL Copy]**.
-
+1. Complete the fields. See [Field descriptions](#commerce-connection-fields).
 1. Click **[!UICONTROL Save]**.
-
-## Field descriptions {#commerce-connection-fields}
-
-| Field | Description |
-| --- | --- |
-| [!UICONTROL Store View URL] | Required. URL corresponding to the store view, including any locale or path prefix. |
-| [!UICONTROL Environment ID] | Required. Unique identifier for the [!DNL Adobe Commerce] environment that the connection accesses. |
-| [!UICONTROL Website Code] | Required. Code for the [!DNL Adobe Commerce] website. |
-| [!UICONTROL Store Code] | Required. Code for the [!DNL Adobe Commerce] store. |
-| [!UICONTROL Store View Code] | Required. Code for the [!DNL Adobe Commerce] store view. |
-| [!UICONTROL Host Name] | Host name of your [!DNL Adobe Commerce] instance. |
-| [!UICONTROL Adobe Commerce Endpoint] | URL of your [!DNL Adobe Commerce] instance. |
-| [!UICONTROL API Key] | Authentication key used to access [!DNL Adobe Commerce] APIs. |
 
 To remove a store view configuration, open its entry and click **[!UICONTROL Delete]**.
 
-## Confirm tenant and environment readiness
+## Field descriptions {#commerce-connection-fields}
 
-- Verify that connected **sandbox** projects are not mixed with **production** Commerce data, unless  this is intentional.
-- Align **user roles** in Experience Cloud and Commerce so the people who approve deploy actions have the right permissions on both sides.
+| Field | Required | Description |
+| --- | --- | --- |
+| [!UICONTROL Store View URL] | Yes | Storefront URL for the store view, including any locale or path prefix, such as `https://brand.example.com/fr/`. |
+| [!UICONTROL Environment ID] | Yes | Identifies the [!DNL Adobe Commerce] environment that [!DNL Adobe Brand Visibility] connects to. |
+| [!UICONTROL Website Code] | Yes | Code for the [!DNL Adobe Commerce] website. |
+| [!UICONTROL Store Code] | Yes | Code for the [!DNL Adobe Commerce] store. |
+| [!UICONTROL Store View Code] | Yes | Code for the [!DNL Adobe Commerce] store view. |
+| [!UICONTROL Host Name] | No | Host name of your [!DNL Adobe Commerce] instance. |
+| [!UICONTROL Adobe Commerce Endpoint] | No | URL of your [!DNL Adobe Commerce] instance. |
+| [!UICONTROL API Key] | Yes | Authenticates requests to [!DNL Adobe Commerce] APIs. Click **[!UICONTROL Copy]** to copy the saved key. |
 
-Approved catalog enrichments are stored in [!DNL Adobe Commerce Optimizer] as a layer. Optimize at Edge delivers PDP optimizations to AI agents at the storefront.
+## Next step {#next-steps}
 
-## Next steps {#next-steps}
-
-[Commerce enrichment overview](/help/comm-abv-integration/enrich-products/overview.md) explains how to review opportunities and deploy catalog updates.
+[Review enrichment opportunities](../enrich-products/overview.md).

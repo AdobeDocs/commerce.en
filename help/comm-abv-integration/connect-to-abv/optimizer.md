@@ -1,20 +1,26 @@
 ---
-title: Connect your Commerce Catalog to [!DNL Adobe Brand Visibility]
-description: Connect Adobe Commerce Optimizer or a third-party commerce catalog to [!DNL Adobe Brand Visibility] before reviewing opportunities or deploying updates.
+title: Connect an [!DNL Adobe Commerce Optimizer] Catalog to [!DNL Adobe Brand Visibility]
+description: Connect an Adobe Commerce Optimizer catalog, including one that holds a third-party commerce catalog, to [!DNL Adobe Brand Visibility].
 role: Admin, User
 recommendations: noCatalog
 ---
-# Connect your commerce catalog to [!DNL Adobe Brand Visibility]
+# Connect an [!DNL Adobe Commerce Optimizer] catalog to [!DNL Adobe Brand Visibility]
 
-First open the Commerce configuration and add a store view. Then follow the tab that matches your catalog source. For third-party commerce, the third-party platform remains the source of truth, and [!DNL Adobe Commerce Optimizer] provides the intermediary catalog used by [!DNL Adobe Brand Visibility].
+Add a store view in [!DNL Adobe Brand Visibility], then work with your Technical Account Manager to connect your [!DNL Adobe Commerce Optimizer] tenant. Approved catalog enrichment is stored in [!DNL Adobe Commerce Optimizer] as a layer named [!DNL Adobe Brand Visibility]. Your base catalog is unchanged.
 
 >[!NOTE]
 >
->This article focuses on the Commerce side of the integration. For general information about [!DNL Adobe Brand Visibility], see the [[!DNL Adobe Brand Visibility] product documentation](https://experienceleague.adobe.com/en/docs/brand-visibility/using/home).
+>If your catalog comes from a third-party commerce platform, this is the final step of the [third-party setup](third-party/overview.md#implementation-lifecycle). Complete [Step 1: Ingest the catalog](third-party/ingest-catalog.md) and [Step 2: Sync enriched data back](third-party/sync-back.md) first.
 
-## Open the Commerce configuration {#open-commerce-configuration}
+## Before you begin {#before-you-begin}
 
-Use these steps for [!DNL Adobe Commerce Optimizer].
+- Complete the [prerequisites](../prerequisites.md).
+- Confirm that the catalog is available and synchronized in [!DNL Adobe Commerce Optimizer].
+- Have your [!DNL Adobe Commerce Optimizer] tenant ID, region, and environment type (sandbox or production) from [!DNL Commerce Cloud Manager].
+
+<!-- TBD (SME): Confirm whether the catalog view ID is entered anywhere in Adobe Brand Visibility or provided to the Technical Account Manager. -->
+
+## Add a store view {#add-store-view}
 
 1. In [!DNL Adobe Brand Visibility], on the left rail, go to **[!UICONTROL Configuration]** > **[!UICONTROL Brands management]**.
 1. Find the brand that you want to configure, then click its pencil icon.
@@ -24,41 +30,32 @@ Use these steps for [!DNL Adobe Commerce Optimizer].
 1. Click **[!UICONTROL Manage connections]**.
 1. Select the **[!UICONTROL Commerce]** tab, then click **[!UICONTROL Add Store View]**.
 
-   ![Commerce Configuration](../assets/abv-commerce-config.png)
+   ![Commerce configuration form](../assets/abv-commerce-config.png)
 
-1. Enter the **[!UICONTROL Store View URL]** (required).
+1. Complete the fields. See [Field descriptions](#field-descriptions).
+1. Click **[!UICONTROL Save]**.
 
-    Use the storefront URL for that store view, including any locale or path prefix (for example, `https://brand.example.com/` or `https://brand.example.com/fr/`).
+To remove a store view configuration, open its entry and click **[!UICONTROL Delete]**.
 
-1. Enter the **[!UICONTROL Environment ID]** (required), which identifies the [!DNL Adobe Commerce] on Cloud or on-premises environment that [!DNL Adobe Brand Visibility] should connect to.
-1. Optional: Set a maximum character count for product names or descriptions by selecting either or both **[!UICONTROL Limit maximum characters for product name]** and **[!UICONTROL Limit maximum characters for product description]**, then entering the limits.
+## Connect your tenant {#connect-tenant}
 
-1. Click **[!UICONTROL Save]** to store the configuration.
+1. Work with your Technical Account Manager to connect the [!DNL Adobe Commerce Optimizer] catalog to your [!DNL Adobe Brand Visibility] tenant.
+1. Wait for the initial sync or validation job to finish before you rely on catalog or audit results for the store view.
+1. Verify that catalog and storefront data are available in [!DNL Adobe Brand Visibility].
 
-After you save, wait for any **initial sync** or validation job to complete before relying on catalog or audit results for that store view.
+<!-- TBD (SME): Describe how Adobe Brand Visibility shows that the connection is active. -->
 
-To remove a store view configuration, open that entry and click **[!UICONTROL Delete]**.
+## Field descriptions {#field-descriptions}
 
-### Field descriptions
+| Field | Required | Description |
+| --- | --- | --- |
+| [!UICONTROL Store View URL] | Yes | Storefront URL for the store view, including any locale or path prefix, such as `https://brand.example.com/` or `https://brand.example.com/fr/`. [!DNL Adobe Brand Visibility] treats this URL as in scope for catalog and audit workflows. |
+| [!UICONTROL Environment ID] | Yes | Identifies the [!DNL Adobe Commerce Optimizer] environment that [!DNL Adobe Brand Visibility] connects to. |
+| [!UICONTROL Limit maximum characters for product name] | No | Maximum character count for generated product name suggestions. |
+| [!UICONTROL Limit maximum characters for product description] | No | Maximum character count for generated product description suggestions. |
 
-| Field | Description |
-| --- | --- |
-| [!UICONTROL Store View URL] | Public URL of the store view [!DNL Adobe Brand Visibility] should treat as in scope for catalog and audit workflows. |
-| [!UICONTROL Environment ID] | Unique identifier for the [!DNL Adobe Commerce] environment that the connection accesses. |
-| Product name character limit | Optional maximum character count for generated product name suggestions. |
-| Product description character limit | Optional maximum character count for generated product description suggestions. |
+<!-- TBD (SME): Confirm that Environment ID here refers to the Adobe Commerce Optimizer environment (the previous draft said "Adobe Commerce on Cloud or on-premises"). Also confirm whether the character-limit options are available only for Adobe Commerce Optimizer. -->
 
-## Confirm tenant and environment readiness
+## Next step {#next-steps}
 
-- Verify that connected **sandbox** projects are not mixed with **production** Commerce data, unless  this is intentional.
-- Align **user roles** in Experience Cloud and Commerce so the people who approve deploy actions have the right permissions on both sides.
-
-1. Confirm that the catalog is available and synchronized in [!DNL Adobe Commerce Optimizer].
-1. Enter the **[!UICONTROL Store View URL]** for the storefront and click **[!UICONTROL Save]**.
-1. Work with your Technical Account Manager to connect the [!DNL Adobe Commerce Optimizer] catalog to your [!DNL Adobe Brand Visibility] tenant, then verify that catalog and storefront data are available.
-
-Approved catalog enrichments are stored in [!DNL Adobe Commerce Optimizer] as a layer. Optimize at Edge delivers PDP optimizations to AI agents at the storefront.
-
-## Next steps {#next-steps}
-
-[Commerce enrichment overview](/help/comm-abv-integration/enrich-products/overview.md) explains how to review opportunities and deploy catalog updates.
+[Review enrichment opportunities](../enrich-products/overview.md).
