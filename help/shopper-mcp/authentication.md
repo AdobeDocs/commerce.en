@@ -108,7 +108,7 @@ The sign-in page is where the agent sends the shopper. The page receives the OAu
 
 ### Headless storefront contract {#headless-contract}
 
-Your sign-in page completes the OAuth 2.0 request with the [!DNL Adobe Commerce] GraphQL API. The reference implementation for Commerce Storefront powered by [!DNL Edge Delivery Services] follows the same contract.
+Your sign-in page completes the OAuth 2.0 request with the [!DNL Adobe Commerce] GraphQL API.
 
 1. Read the request parameters from the query string of the sign-in page:
 
