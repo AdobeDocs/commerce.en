@@ -1,54 +1,40 @@
 ---
-title: Install the MCP Enablement Module
-description: Install the MCP enablement module on [!DNL Adobe Commerce] on cloud infrastructure or on-premises to export catalog data for Shopper MCP Server.
+title: Install the Shopper MCP Enablement Module
+description: Install the Shopper MCP enablement module on [!DNL Adobe Commerce] on cloud infrastructure or on-premises to add the OAuth 2.0 server and register your store with Shopper MCP Server.
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
 ---
 
-# Install the MCP enablement module
+# Install the Shopper MCP enablement module
 
-The MCP enablement module is an optional way for [!DNL Adobe Commerce] on cloud infrastructure or on-premises to make catalog data available to Shopper MCP Server. It exports catalog data from your Commerce instance to [!DNL Adobe Commerce] SaaS services. If you already use [!DNL Catalog Service], you do not need this module.
+[!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."}
 
-The module provides catalog data only. It does not enable [!DNL Live Search] or [!DNL Product Recommendations]. See [Enable services for your use cases](prerequisites.md#services).
+The Shopper MCP enablement module registers your store with Shopper MCP Server and adds the [!DNL Adobe Commerce] OAuth 2.0 server that lets shoppers sign in from an AI agent. [!DNL Adobe Commerce as a Cloud Service] includes these capabilities, so you do not need to install the module there.
 
 ## Before you begin {#before-you-begin}
 
-- Confirm that your organization approves sharing catalog information, including products, attributes, prices, and categories, with Adobe SaaS services.
-- Confirm that cron jobs and indexers are running.
+- Complete the [prerequisites](prerequisites.md#cloud-on-prem).
+- Configure the Commerce Services Connector API keys for the production or sandbox environment that you want to connect. See [Commerce Services Connector](https://experienceleague.adobe.com/en/docs/commerce/user-guides/integration-services/saas).
 
 ## Install the module {#install}
 
-1. Add and install the module:
+1. Add the module. It also installs the [!DNL Adobe Commerce] OAuth 2.0 server (`adobe-commerce/module-oauth2-server`):
 
    ```bash
-   composer require magento/module-storefront-mcp-enablement --no-update
-   composer update magento/module-storefront-mcp-enablement --with-dependencies
+   composer require adobe-commerce/module-shopper-mcp-enablement
    bin/magento setup:upgrade
    ```
 
-1. Configure the Commerce Services Connector API keys.
-
-   <!-- TBD (SME): Link to the Commerce Services Connector configuration topic. -->
-
-1. Start the initial catalog sync:
+1. In production mode, compile the code and deploy static content.
 
    ```bash
-   bin/magento saas:resync --feed productattributes
-   bin/magento saas:resync --feed products
-   bin/magento saas:resync --feed scopesCustomerGroup
-   bin/magento saas:resync --feed scopesWebsite
-   bin/magento saas:resync --feed prices
-   bin/magento saas:resync --feed productoverrides
-   bin/magento saas:resync --feed variants
-   bin/magento saas:resync --feed categories
-   bin/magento saas:resync --feed categoryPermissions
+   bin/magento setup:di:compile
+   bin/magento setup:static-content:deploy
    ```
 
-Initial synchronization can take from approximately 30 minutes to several hours, depending on catalog size and complexity.
-
-For details about how the module handles custom product types, see [Support for custom product types in SaaS catalog data export](/help/data-export/custom-product-types.md).
+The OAuth 2.0 server is active as soon as the module is installed.
 
 ## Next step {#next-step}
 
-[Connect to Shopper MCP Server](connect.md)
+[Set up shopper authentication](authentication.md)

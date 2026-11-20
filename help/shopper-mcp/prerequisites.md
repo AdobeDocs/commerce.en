@@ -8,30 +8,21 @@ recommendations: noCatalog
 
 # Prerequisites
 
-Prerequisites depend on your deployment. [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] include the Commerce services that Shopper MCP Server uses. For [!DNL Adobe Commerce] on cloud infrastructure or on-premises, you choose how to make catalog data available and enable other services based on your use cases.
+Prerequisites depend on your deployment. [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] include the Commerce services that Shopper MCP Server uses. For [!DNL Adobe Commerce] on cloud infrastructure or on-premises, you set up [!DNL Catalog Service] and enable other services based on your use cases.
 
 ## [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] {#cloud-service}
 
-These products include the Commerce services that Shopper MCP Server uses. You do not need to install the MCP enablement module or configure these services separately. Continue to [Request access](#request-access).
+These products include the Commerce services that Shopper MCP Server uses. You do not need to install a module or configure these services separately. Continue to [Request access](#request-access).
 
 ## [!DNL Adobe Commerce] on cloud infrastructure or on-premises {#cloud-on-prem}
 
-### Make catalog data available {#catalog-data}
+### Set up [!DNL Catalog Service] {#catalog-data}
 
-Choose one option:
-
-| Option | When to use it |
-| --- | --- |
-| [[!DNL Catalog Service]](/help/catalog-service/overview.md) | You already use [!DNL Catalog Service], or plan to. |
-| [MCP enablement module](install-enablement-module.md) | You want to export catalog data to [!DNL Adobe Commerce] SaaS services without setting up [!DNL Catalog Service]. |
-
->[!IMPORTANT]
->
->The MCP enablement module shares catalog information, including products, attributes, prices, and categories, with Adobe SaaS services. Before you install it, confirm that your organization approves this data sharing.
+Shopper MCP Server reads product, category, and variant data from [!DNL Catalog Service]. Install and configure [[!DNL Catalog Service]](/help/catalog-service/overview.md).
 
 ### Enable services for your use cases {#services}
 
-Neither catalog data option enables search or recommendations. Enable these services separately if your use cases need them:
+[!DNL Catalog Service] does not enable search or recommendations. Enable these services separately if your use cases need them:
 
 | Service | What it enables | Required for |
 | --- | --- | --- |
@@ -55,5 +46,5 @@ Adobe assigns an endpoint and connection details for your tenant and environment
 
 ## Next step {#next-step}
 
-- If you are installing the MCP enablement module, go to [Install the MCP enablement module](install-enablement-module.md).
+- If agents need the shopper's cart, orders, or account, go to [Install the Shopper MCP enablement module](install-enablement-module.md) ([!DNL Adobe Commerce] on cloud infrastructure or on-premises) or [Set up shopper authentication](authentication.md) ([!DNL Adobe Commerce as a Cloud Service]).
 - Otherwise, go to [Connect to Shopper MCP Server](connect.md).

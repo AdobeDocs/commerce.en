@@ -10,7 +10,8 @@ role: Admin, Developer
 - [Shopper MCP Server overview](overview.md)
 - [Prerequisites](prerequisites.md)
 - Set up {#set-up}
-   - [Install the MCP enablement module](install-enablement-module.md)
+   - [Install the Shopper MCP enablement module](install-enablement-module.md)
+   - [Set up shopper authentication](authentication.md)
    - [Connect to Shopper MCP Server](connect.md)
 - [Tools reference](tools-reference.md)
 - Custom tools {#custom-tools}

@@ -13,6 +13,7 @@ Connect your MCP client to the Shopper MCP Server endpoint assigned to your envi
 ## Before you begin {#before-you-begin}
 
 - Complete the [prerequisites](prerequisites.md) for your deployment.
+- For cart, order, and account tools, [set up shopper authentication](authentication.md).
 - Use an MCP client that supports HTTP POST and JSON-RPC 2.0.
 - Start in a non-production environment.
 
