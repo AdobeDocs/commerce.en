@@ -10,10 +10,6 @@ recommendations: noCatalog
 
 [!DNL Adobe Commerce] Shopper MCP Server lets compatible AI assistants use Commerce tools for product discovery and cart management. Checkout and custom tools are available through [early access](/help/shopper-mcp/early-access.md) for supported deployments.
 
-## Getting started
-
-
-
 ## Related guidance
 
 For prerequisites, available tools, and setup instructions, see the [Shopper MCP Server overview](/help/shopper-mcp/overview.md).

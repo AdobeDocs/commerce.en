@@ -131,5 +131,5 @@ Ecommerce is no longer confined to storefronts and search results. LLMs and auto
 * [AI coding developer tooling for Adobe Commerce App Builder](/help/cloud-service/migration/coding-tools.md)
 * [Commerce APIs](../../apis/commerce-apis.md)
 * [Connect to Shopper MCP Server](/help/shopper-mcp/connect.md)
-* [Catalog data for [!DNL Brand Concierge]](/help/comm-bc-integration/comm-bc-integration.md)
+* [[!DNL Adobe Brand Concierge] integration overview](/help/comm-bc-integration/overview.md)
 * [Commerce Developer Agent playlist](https://experienceleague.adobe.com/en/playlists/commerce-developer-agent)—Watch technical videos on setting up and using the Commerce Developer Agent.

@@ -11,10 +11,6 @@ badgePaas: label="PaaS only" type="Informative" url="https://experienceleague.ad
 
 The [!DNL Adobe Commerce] integration makes product catalog data available to [!DNL Brand Concierge] for conversational product discovery. Shopper MCP Server also provides Commerce tools that support the catalog discovery and product comparison skills.
 
-## Getting started
-
-
-
 ## Related guidance
 
-For details about catalog data, ingestion, updates, and the Shopper MCP Server connection, see [[!DNL Adobe Commerce] integration with [!DNL Brand Concierge]](/help/comm-bc-integration/comm-bc-integration.md).
+To learn how the integration works and how to set it up, see the [[!DNL Adobe Brand Concierge] integration overview](/help/comm-bc-integration/overview.md).

@@ -30,7 +30,7 @@ topic_v2:
 
 # Shopper MCP Server overview
 
-[!DNL Adobe Commerce] Shopper MCP Server lets compatible AI assistants use Model Context Protocol (MCP) tools for catalog discovery, cart management, and checkout. It exposes existing Commerce capabilities to any compatible agent or client, including [[!DNL Adobe Brand Concierge]](/help/comm-bc-integration/comm-bc-integration.md), so the client does not need to call the underlying REST or GraphQL APIs directly.
+[!DNL Adobe Commerce] Shopper MCP Server lets compatible AI assistants use Model Context Protocol (MCP) tools for catalog discovery, cart management, and checkout. It exposes existing Commerce capabilities to any compatible agent or client, including [[!DNL Adobe Brand Concierge]](/help/comm-bc-integration/overview.md), so the client does not need to call the underlying REST or GraphQL APIs directly.
 
 Shopper MCP Server supports [!DNL Adobe Commerce] on cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer].
 
@@ -66,7 +66,7 @@ Compatible agents can use the available tools to support these storefront scenar
 
 For the tools and dependencies behind each scenario, see the [Tools reference](tools-reference.md).
 
-The following video shows how [!DNL Adobe Brand Concierge] uses Shopper MCP Server to bring product discovery, cart management, and checkout together in a shopper experience.
+The following video shows a demo shopping assistant that uses Shopper MCP Server to bring product discovery, cart management, and checkout together in one conversation.
 
 >[!VIDEO](https://video.tv.adobe.com/v/3492285)
 
@@ -79,6 +79,6 @@ The following video shows how [!DNL Adobe Brand Concierge] uses Shopper MCP Serv
 
 ## Related documentation {#related}
 
-- [Integrate [!DNL Adobe Brand Concierge] with Commerce](/help/comm-bc-integration/comm-bc-integration.md)
+- [Integrate [!DNL Adobe Brand Concierge] with Commerce](/help/comm-bc-integration/overview.md)
 - [Set up Commerce services](/help/information-center/implementation-guides/set-up-commerce-services.md)
 - [Storefronts](/help/information-center/storefronts/overview.md)
