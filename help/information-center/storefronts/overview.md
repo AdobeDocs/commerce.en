@@ -65,4 +65,4 @@ Where cart and checkout transactions are handled depends on the Commerce backend
 
 - [Architecture overview](../architecture-options/overview.md)
 - [APIs](../apis/commerce-apis.md)
-- [Connect to Adobe Commerce Shopper MCP Server](/help/shopper-mcp/shopper-mcp.md)
+- [Connect to Shopper MCP Server](/help/shopper-mcp/connect.md)

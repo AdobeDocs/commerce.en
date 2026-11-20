@@ -15,7 +15,7 @@ Watch the following video for a high-level overview of the [!DNL Adobe Commerce]
 
 ## How [!DNL Adobe Brand Concierge] connects to your [!DNL Adobe Commerce] instance
 
-[!DNL Adobe Brand Concierge] connects to [!DNL Adobe Commerce] through the [Shopper MCP Server](/help/shopper-mcp/shopper-mcp.md). The Shopper MCP Server exposes Commerce capabilities as skills that compatible agents, such as [!DNL Adobe Brand Concierge], can use without connecting directly to the underlying REST or GraphQL APIs.
+[!DNL Adobe Brand Concierge] connects to [!DNL Adobe Commerce] through the [Shopper MCP Server](/help/shopper-mcp/overview.md). The Shopper MCP Server exposes Commerce capabilities as skills that compatible agents, such as [!DNL Adobe Brand Concierge], can use without connecting directly to the underlying REST or GraphQL APIs.
 
 ![Adobe Commerce to [!DNL Adobe Brand Concierge] path](assets/comm-smcp-bc.png){width="500" zoomable="yes"}
 
@@ -34,7 +34,7 @@ To integrate your [!DNL Adobe Commerce] instance with [!DNL Adobe Brand Concierg
 
 1. Ensure your account is provisioned to use [!DNL Adobe Brand Concierge].
 
-1. Install the [Shopper MCP Server](../shopper-mcp/shopper-mcp.md).
+1. [Connect to Shopper MCP Server](/help/shopper-mcp/connect.md).
 
 With these prerequisites completed, you can configure the connection to [!DNL Adobe Commerce] through the [!DNL Adobe Brand Concierge] administration experience.
 

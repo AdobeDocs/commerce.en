@@ -1,0 +1,78 @@
+---
+title: Shopper MCP Server Overview
+description: Learn how Shopper MCP Server lets AI assistants search your [!DNL Adobe Commerce] catalog, manage carts, and check out shoppers, and which tools each deployment supports.
+role: Admin, Developer
+feature: Storefront, Integration
+recommendations: noCatalog
+product_v2:
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+feature_v2:
+  - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
+    internal-label: Integration
+  - id: d1e21356-0064-4f48-9089-16e3f0dbd2a6
+    internal-label: Storefront
+role_v2:
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+topic_v2:
+  - id: b5ce8718-c3af-4fdb-a1e9-fca32f83a87c
+    internal-label: Implementation
+---
+
+# Shopper MCP Server overview
+
+[!DNL Adobe Commerce] Shopper MCP Server lets compatible AI assistants use Model Context Protocol (MCP) tools for catalog discovery, cart management, and checkout. It exposes existing Commerce capabilities to any compatible agent or client, including [[!DNL Adobe Brand Concierge]](/help/comm-bc-integration/comm-bc-integration.md), so the client does not need to call the underlying REST or GraphQL APIs directly.
+
+Shopper MCP Server supports [!DNL Adobe Commerce] on cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service], and [!DNL Adobe Commerce Optimizer].
+
+## How it works {#how-it-works}
+
+An MCP client sends JSON-RPC 2.0 requests over HTTP to the Shopper MCP Server endpoint assigned to your environment. Request headers identify the environment, website, store, and store view. Shopper MCP Server then:
+
+- Answers product discovery requests from Commerce services, such as [!DNL Catalog Service], [!DNL Live Search], and [!DNL Product Recommendations].
+- Routes cart and checkout requests to your Commerce backend.
+- Forwards requests for [custom tools](custom-tools/create-server.md) to the [!DNL Adobe App Builder] server that you register.
+
+## Availability by deployment {#availability}
+
+| Tool group | [!DNL Adobe Commerce] on cloud infrastructure or on-premises | [!DNL Adobe Commerce as a Cloud Service] | [!DNL Adobe Commerce Optimizer] |
+| --- | --- | --- | --- |
+| [Product discovery](tools-reference.md#product-discovery) | Generally available | Generally available | Generally available |
+| [Cart management](tools-reference.md#cart-management) | Generally available | Generally available | Not available. Use third-party services. |
+| [Checkout](tools-reference.md#checkout) | Early access | Early access | Not available. Use third-party services. |
+| [Custom tools](custom-tools/create-server.md) | Early access | Early access | Planned for the first half of 2027 |
+
+Tool availability also depends on feature enablement and tenant configuration. The live `tools/list` response for your connection is authoritative. To request early access, see [Prerequisites](prerequisites.md#request-access).
+
+## Use cases {#use-cases}
+
+Compatible agents can use the available tools to support these storefront scenarios:
+
+- **Find products.** Interpret a shopper's request, search the catalog, and refine results with filters or category context.
+- **Evaluate products.** Retrieve product details and configurable variants, summarize differences between products, and, if [!DNL Product Recommendations] is enabled, suggest related products.
+- **Manage a cart.** Add products to a guest cart, show contents and totals, change quantities, and remove items.
+- **Check out.** Collect guest checkout details, offer shipping and payment options, and place the order after the shopper confirms. See [Call order for guest checkout](tools-reference.md#guest-checkout).
+
+For the tools and dependencies behind each scenario, see the [Tools reference](tools-reference.md).
+
+## Get started {#get-started}
+
+1. Review the [prerequisites](prerequisites.md) for your deployment.
+1. If you use [!DNL Adobe Commerce] on cloud infrastructure or on-premises without [!DNL Catalog Service], [install the MCP enablement module](install-enablement-module.md).
+1. [Connect to Shopper MCP Server](connect.md) and verify the connection.
+1. Optionally, [create custom tools](custom-tools/create-server.md) for business-specific functionality.
+
+## Related documentation {#related}
+
+- [Integrate [!DNL Adobe Brand Concierge] with Commerce](/help/comm-bc-integration/comm-bc-integration.md)
+- [Set up Commerce services](/help/information-center/implementation-guides/set-up-commerce-services.md)
+- [Storefronts](/help/information-center/storefronts/overview.md)

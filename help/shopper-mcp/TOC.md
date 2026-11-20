@@ -7,5 +7,14 @@ role: Admin, Developer
 
 # Adobe Commerce Shopper MCP {#shopper-mcp}
 
-- [Connect to Shopper MCP Server](shopper-mcp.md)
-- [Extend the Shopper MCP Server with custom tools](customize-mcp.md)
+- [Shopper MCP Server overview](overview.md)
+- [Prerequisites](prerequisites.md)
+- Set up {#set-up}
+   - [Install the MCP enablement module](install-enablement-module.md)
+   - [Connect to Shopper MCP Server](connect.md)
+- [Tools reference](tools-reference.md)
+- Custom tools {#custom-tools}
+   - [Create a custom tools server](custom-tools/create-server.md)
+   - [Define custom tools](custom-tools/define-tools.md)
+   - [Register custom tools](custom-tools/register.md)
+- [Troubleshooting](troubleshooting.md)

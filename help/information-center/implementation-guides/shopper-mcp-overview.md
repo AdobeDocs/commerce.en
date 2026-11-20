@@ -16,4 +16,4 @@ recommendations: noCatalog
 
 ## Related guidance
 
-For connection prerequisites, available tools, and setup instructions, see [Connect to Shopper MCP Server](/help/shopper-mcp/shopper-mcp.md).
+For prerequisites, available tools, and setup instructions, see the [Shopper MCP Server overview](/help/shopper-mcp/overview.md).
