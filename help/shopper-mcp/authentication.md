@@ -106,6 +106,8 @@ The sign-in page is where the agent sends the shopper. The page receives the OAu
 | Other headless storefront | Implement the handoff on your sign-in and create-account pages. See [Headless storefront contract](#headless-contract). |
 | Luma storefront [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."} | Leave **[!UICONTROL Sign-in URL]** set to the native login page (`customer/account/login`). After sign-in, the shopper approves the requested access on a consent screen. |
 
+[!BADGE SaaS only]{type=Positive url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service projects only (Adobe-managed SaaS infrastructure)."} If your [!DNL Adobe Commerce as a Cloud Service] storefront is built on the [Commerce boilerplate](https://github.com/hlxsites/aem-boilerplate-commerce), follow [Sign in or create an account for AI agents with OAuth 2.0](https://experienceleague.adobe.com/en/tools/commerce-storefront/how-tos/sign-in-or-create-account-for-ai-agents/) to update the `commerce-login` and `commerce-create-account` blocks.
+
 ### Headless storefront contract {#headless-contract}
 
 Your sign-in page completes the OAuth 2.0 request with the [!DNL Adobe Commerce] GraphQL API.
