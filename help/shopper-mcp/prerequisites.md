@@ -8,41 +8,47 @@ recommendations: noCatalog
 
 # Prerequisites
 
-Prerequisites depend on your deployment. [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] include the Commerce services that Shopper MCP Server uses. For [!DNL Adobe Commerce] on cloud infrastructure or on-premises, you set up [!DNL Catalog Service] and enable other services based on your use cases.
+Shopper MCP Server uses Commerce services to answer requests: [!DNL Catalog Service] for catalog data, [!DNL Live Search] for search, and [!DNL Product Recommendations] for recommendations. For every deployment, the services that your use cases need must be configured and in use. Installing or including a service is not enough.
+
+## Configure services for your use cases {#services}
+
+| Service | What it enables | Required for |
+| --- | --- | --- |
+| [[!DNL Catalog Service]](/help/catalog-service/overview.md) | Product, category, and variant data | All product discovery tools |
+| [[!DNL Live Search]](/help/live-search/overview.md) | Product search, search facets, and category search | `product_search`, `searchable_attributes`, `product_facets`, `search_categories` |
+| [[!DNL Product Recommendations]](/help/product-recommendations/overview.md) | Product recommendations | `product_recommendations` |
+
+Ask your Commerce administrator to configure any services that your use cases need.
+
+### Configure [!DNL Live Search] for consistent results {#live-search}
+
+Shopper MCP Server calls the [!DNL Live Search] API, which uses the search configuration that you set up in the Commerce Admin. Configure [!DNL Live Search] even if your storefront does not use it. With the same configuration, including facets, ranking, and merchandising rules, an AI agent returns the same results that shoppers see on your storefront.
+
+Without that configuration, Shopper MCP Server falls back to a basic search, and results might differ from your storefront.
+
+### Use a different search provider {#other-search-providers}
+
+If your storefront uses another search provider, such as [!DNL Algolia], you do not need to set up [!DNL Live Search] for Shopper MCP Server. Instead, bring your provider's APIs into Shopper MCP Server with [custom tools](custom-tools/create-server.md). Custom tools are in [early access](early-access.md).
 
 ## [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] {#cloud-service}
 
-These products include the Commerce services that Shopper MCP Server uses. You do not need to install a module or configure these services separately. Continue to [Request access](#request-access).
+These products include the Commerce services that Shopper MCP Server uses, so you do not need to install them or the Shopper MCP enablement module. You still need to [configure the services](#services) that your use cases need.
+
+<!-- TBD (SME): Confirm where Adobe Commerce Optimizer customers configure search behavior that Shopper MCP Server uses (for example, the Adobe Commerce Optimizer merchandising UI), and link to it. -->
 
 ## [!DNL Adobe Commerce] on cloud infrastructure or on-premises {#cloud-on-prem}
 
 ### Set up [!DNL Catalog Service] {#catalog-data}
 
-Shopper MCP Server reads product, category, and variant data from [!DNL Catalog Service]. Install and configure [[!DNL Catalog Service]](/help/catalog-service/overview.md).
+Shopper MCP Server reads product, category, and variant data from [!DNL Catalog Service]. Install and configure [[!DNL Catalog Service]](/help/catalog-service/overview.md), then [configure the other services](#services) that your use cases need.
 
-### Enable services for your use cases {#services}
+<!-- TBD (SME, Poornima): Review feedback describes the MCP enablement module as an optional alternative to existing Commerce services for providing catalog data. The current install page describes the Shopper MCP enablement module (adobe-commerce/module-shopper-mcp-enablement) as adding the OAuth 2.0 server and registering the store, and this page requires Catalog Service. Confirm whether a catalog-export module (previously magento/module-storefront-mcp-enablement) is still an alternative to Catalog Service, and update this section and the install page. -->
 
-[!DNL Catalog Service] does not enable search or recommendations. Enable these services separately if your use cases need them:
+## Get access {#request-access}
 
-| Service | What it enables | Required for |
-| --- | --- | --- |
-| [[!DNL Live Search]](/help/live-search/overview.md) | Product search, search facets, and category search | `product_search`, `searchable_attributes`, `product_facets`, `search_categories` |
-| [[!DNL Product Recommendations]](/help/product-recommendations/overview.md) | Product recommendations | `product_recommendations` |
+Product discovery and cart management are generally available and do not require enrollment. Checkout and custom tools are in early access. See [Early access](early-access.md).
 
-Ask your Commerce administrator to enable any services that are not configured.
-
-## Request access {#request-access}
-
-Product discovery and cart management do not require early-access enrollment. Checkout tools and custom tools are in early access.
-
-To confirm access or enroll in early access, contact your [!DNL Adobe Commerce] representative and provide:
-
-- Deployment type
-- Target environment
-- Intended use case
-- Whether the environment is production or non-production
-
-Adobe assigns an endpoint and connection details for your tenant and environment. Test in a non-production environment before you use production.
+Adobe assigns an endpoint and connection details for your tenant and environment. To get them, contact your [!DNL Adobe Commerce] representative. Test in a non-production environment before you use production.
 
 ## Next step {#next-step}
 

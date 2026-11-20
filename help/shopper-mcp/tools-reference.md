@@ -36,7 +36,7 @@ Shopper MCP Server provides tools for product discovery, cart management, and ch
 
 ## Checkout {#checkout}
 
-Checkout tools are in early access.
+Checkout tools are in [early access](early-access.md).
 
 | Tool | Purpose | Dependency or note |
 | --- | --- | --- |

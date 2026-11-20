@@ -9,6 +9,7 @@ role: Admin, Developer
 
 - [Shopper MCP Server overview](overview.md)
 - [Prerequisites](prerequisites.md)
+- [Early access](early-access.md)
 - Set up {#set-up}
    - [Install the Shopper MCP enablement module](install-enablement-module.md)
    - [Set up shopper authentication](authentication.md)

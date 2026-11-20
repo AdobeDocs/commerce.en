@@ -12,7 +12,9 @@ Custom tools add business-specific functionality to Shopper MCP Server when your
 
 This page shows how to generate the server from the [!DNL Adobe App Builder] template, configure authentication, and deploy it with the example tools. To add your own tools, see [Define custom tools](define-tools.md).
 
-Custom tools are in early access for [!DNL Adobe Commerce] on cloud infrastructure or on-premises and [!DNL Adobe Commerce as a Cloud Service]. Support for [!DNL Adobe Commerce Optimizer] is planned for the first half of 2027.
+Custom tools are in [early access](../early-access.md) for [!DNL Adobe Commerce] on cloud infrastructure or on-premises and [!DNL Adobe Commerce as a Cloud Service]. Support for [!DNL Adobe Commerce Optimizer] is planned.
+
+<!-- TBD (SME): Confirm current Adobe Commerce Optimizer support for custom tools with Codrina. The previous draft said "planned for the first half of 2027," which might come from an outdated wiki page. -->
 
 ## What the template provides {#template}
 
@@ -25,7 +27,7 @@ The template is available in the [!DNL Adobe App Builder] template catalog as `@
 
 ## Prerequisites {#prerequisites}
 
-- Your organization is connected to Shopper MCP Server and has early access to custom tools. Custom tools extend an existing connection; they do not provide access to Shopper MCP Server. See [Prerequisites](../prerequisites.md#request-access).
+- Your organization is connected to Shopper MCP Server and has early access to custom tools. Custom tools extend an existing connection; they do not provide access to Shopper MCP Server. See [Early access](../early-access.md#request).
 - Catalog data is available through [!DNL Catalog Service] or the [MCP enablement module](../install-enablement-module.md).
 - [!DNL Node.js] 22 or later is installed.
 - You have the [!DNL Adobe I/O CLI] (`aio`), an [!DNL Adobe Developer Console] project with [!DNL Adobe App Builder] access, and a Runtime workspace (Stage or Production).

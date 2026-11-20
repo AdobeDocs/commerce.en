@@ -48,10 +48,12 @@ An MCP client sends JSON-RPC 2.0 requests over HTTP to the Shopper MCP Server en
 | --- | --- | --- | --- |
 | [Product discovery](tools-reference.md#product-discovery) | Generally available | Generally available | Generally available |
 | [Cart management](tools-reference.md#cart-management) | Generally available | Generally available | Not available. Use third-party services. |
-| [Checkout](tools-reference.md#checkout) | Early access | Early access | Not available. Use third-party services. |
-| [Custom tools](custom-tools/create-server.md) | Early access | Early access | Planned for the first half of 2027 |
+| [Checkout](tools-reference.md#checkout) | [Early access](early-access.md) | [Early access](early-access.md) | Not available. Use third-party services. |
+| [Custom tools](custom-tools/create-server.md) | [Early access](early-access.md) | [Early access](early-access.md) | Planned |
 
-Tool availability also depends on feature enablement and tenant configuration. The live `tools/list` response for your connection is authoritative. To request early access, see [Prerequisites](prerequisites.md#request-access).
+Tool availability also depends on feature enablement and tenant configuration. The live `tools/list` response for your connection is authoritative. For early access capabilities, regional availability, and how to request an invitation, see [Early access](early-access.md).
+
+<!-- TBD (SME): Confirm current Adobe Commerce Optimizer support for custom tools with Codrina before publishing. -->
 
 ## Use cases {#use-cases}
 
@@ -63,6 +65,10 @@ Compatible agents can use the available tools to support these storefront scenar
 - **Check out.** Collect guest checkout details, offer shipping and payment options, and place the order after the shopper confirms. See [Call order for guest checkout](tools-reference.md#guest-checkout).
 
 For the tools and dependencies behind each scenario, see the [Tools reference](tools-reference.md).
+
+The following video shows how [!DNL Adobe Brand Concierge] uses Shopper MCP Server to bring product discovery, cart management, and checkout together in a shopper experience.
+
+>[!VIDEO](https://video.tv.adobe.com/v/3492285)
 
 ## Get started {#get-started}
 
