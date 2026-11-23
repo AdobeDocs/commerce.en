@@ -119,6 +119,8 @@ The authorization server uses the **[!UICONTROL Issuer]** set in **[!UICONTROL S
 - `/.well-known/oauth-authorization-server`: authorization server metadata
 - `/.well-known/oauth2ac/jwks`: signing keys
 
+If [!DNL Adobe Commerce] runs on a different domain than the storefront, set **[!UICONTROL Issuer]** to the storefront domain and route the same paths from the storefront CDN to [!DNL Adobe Commerce]. The metadata builds every endpoint from the issuer.
+
 Keep the cache headers that [!DNL Adobe Commerce] sends: token responses are not cacheable, and the metadata and signing keys are cacheable for a short time.
 
 ## Step 4: Activate Shopper MCP {#activate}
