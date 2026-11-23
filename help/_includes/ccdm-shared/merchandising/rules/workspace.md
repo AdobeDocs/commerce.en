@@ -22,6 +22,16 @@ The workspace also includes **[search suppression rules](https://experienceleagu
 
 ![Merchandising Rules Workspace](/help/assets/ccdm-shared/rules/rules-workspace.png)
 
+## Manage the default category rule {#default-category-rule}
+
+The **Default category rule** is a separate rule type from **Category rule** and **Default search rule**. It provides ranking and merchandising logic for all categories without a specific category rule. You can define a single default category rule; you do not need to select categories or an Adobe Commerce root category.
+
+1. To create the rule, click **[!UICONTROL Create rule]** and select **Default category rule** under **[!UICONTROL Rule applies to]**. Follow [Create and manage a default category rule](https://experienceleague.adobe.com/en/docs/commerce/optimizer/merchandising/rules/add#default-category-rule).
+1. To update the existing default, find it in the workspace and select **More** (...) > **Edit**. Review its ranking, merchandising actions, and details, then click **Save and publish**.
+1. After publishing, check category pages without a specific rule to verify the default behavior. Also check a category with its own rule to confirm that its existing merchandising remains unchanged.
+
+A category-specific rule takes precedence over the default category rule. Only one rule applies to each category; the rules do not stack. For the fallback behavior, see [Default category rule](https://experienceleague.adobe.com/en/docs/commerce/optimizer/merchandising/rules/overview#default-category-rule).
+
 ## Show/hide columns
 
 1. In the upper-right corner, click **Show/hide** ![Column selector](/help/assets/ccdm-shared/rules/btn-show-hide-columns.png) columns.
