@@ -27,7 +27,7 @@ In the **Build your rule** section, you define the rule name, schedule, rule typ
 1. In the **[!UICONTROL Name]** field, enter a name for the rule. All rule names must be unique.
 1. In the **[!UICONTROL Description]** field, enter a description for the rule.
 1. In the **[!UICONTROL Date range]** field, specify the date or range of dates you want the rule to be active.
-1. In the **[!UICONTROL Rule applies to]** section, select the [rule type](#rule-types) you want to use.
+1. In the **[!UICONTROL Rule type & conditions]** section, select the [rule type](#rule-types) you want to use.
 
 >[!BEGINTABS]
 
@@ -82,7 +82,7 @@ A search suppression rule blocks results for queries that match its conditions. 
 >
 >A preview is not shown for search suppression rules. Review the query conditions before publishing, then verify matching and nonmatching searches on the storefront after the rule becomes active.
 
-1. In **[!UICONTROL Rule applies to]**, select **Search suppression rule**.
+1. In **[!UICONTROL Rule type & conditions]**, select **Search suppression rule**.
 1. Select a query condition and enter the text to match:
 
    | Condition | When the query is blocked | Example |
@@ -131,7 +131,7 @@ When multiple categories have similar names, use the category path displayed wit
 
 A default category rule provides ranking and merchandising logic for all categories without a specific category rule. Unlike a category-specific rule, it does not display a category selector. You do not need to select a root category or apply the rule to subcategories.
 
-Under **[!UICONTROL Rule applies to]**, select **Default category rule**, then configure the ranking and merchandising logic. Follow [Create and manage a default category rule](#default-category-rule) to publish and verify the rule.
+Under **[!UICONTROL Rule type & conditions]**, select **Default category rule**, then configure the ranking and merchandising logic. Follow [Create and manage a default category rule](#default-category-rule) to publish and verify the rule.
 
 Only one rule applies per category. An explicit category rule replaces the default category rule for that category; its actions do not stack with the default rule's actions.
 
@@ -145,7 +145,7 @@ Use a single **Default category rule** to establish a shared merchandising strat
 1. Select **All views** or the specific **Catalog view** where the rule should apply.
 1. Click **[!UICONTROL Create rule]**.
 1. Enter a unique **Name** and a **Description** that identifies the rule as the category default.
-1. Under **[!UICONTROL Rule applies to]**, select **Default category rule**.
+1. Under **[!UICONTROL Rule type & conditions]**, select **Default category rule**.
 
    No category selector is shown. The rule automatically covers categories without a specific category rule; no root-category selection or export is required.
 
@@ -165,7 +165,7 @@ Use this workflow to block search terms without changing product visibility else
 1. Select **All views** or the specific **Catalog view** where the restriction is required.
 1. Click **[!UICONTROL Create rule]**.
 1. Enter a unique **Name** and a **Description** that explains the restriction.
-1. Under **[!UICONTROL Rule applies to]**, select **Search suppression rule**.
+1. Under **[!UICONTROL Rule type & conditions]**, select **Search suppression rule**.
 1. Configure **Query is**, **Query contains**, **Query starts with**, or **Query ends with**, as described in the **Search suppression rule** tab above.
 1. Complete the [schedule and publishing steps](#schedule-publish-search-suppression).
 
@@ -466,7 +466,7 @@ This option provides a quick way to see all the rule parameters, while staying o
 | Field | Description |
 | --- | --- |
 | Name | The name of the rule. Rule names must be unique. |
-| Rule Type | **Default search rule**, **Default category rule** (categories without a specific rule), **Query** (specific search conditions), **Search suppression rule** (blocks matching queries), or **Category** (selected category pages), depending on **Rule applies to**. |
+| Rule Type | **Default search rule**, **Default category rule** (categories without a specific rule), **Search rule** (specific search conditions), **Search suppression rule** (blocks matching queries), or **Category rule** (selected category pages), selected under **Rule type & conditions**. |
 | Start date | The start date of the rule, if scheduled. |
 | End date | The end date of the rule, if scheduled. |
 | Description | A brief description of the rule. |
