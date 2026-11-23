@@ -11,8 +11,8 @@ role: Admin, Developer
 - [Prerequisites](prerequisites.md)
 - [Early access](early-access.md)
 - Set up {#set-up}
-   - [Install the Shopper MCP enablement module](install-enablement-module.md)
    - Shopper authentication {#shopper-authentication}
+      - [Install the Shopper MCP enablement module](install-enablement-module.md)
       - [Set up shopper authentication](authentication.md)
       - [Commerce Storefront sign-in page](authentication/eds-storefront.md)
       - [Headless storefront sign-in page](authentication/headless-storefront.md)

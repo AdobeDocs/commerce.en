@@ -28,12 +28,10 @@ The template is available in the [!DNL Adobe App Builder] template catalog as `@
 ## Prerequisites {#prerequisites}
 
 - Your organization is connected to Shopper MCP Server and has early access to custom tools. Custom tools extend an existing connection; they do not provide access to Shopper MCP Server. See [Early access](../early-access.md#request).
-- Catalog data is available through [!DNL Catalog Service] or the [MCP enablement module](../install-enablement-module.md).
+- Catalog data is available through [!DNL Catalog Service]. See [Prerequisites](../prerequisites.md#catalog-data).
 - [!DNL Node.js] 22 or later is installed.
 - You have the [!DNL Adobe I/O CLI] (`aio`), an [!DNL Adobe Developer Console] project with [!DNL Adobe App Builder] access, and a Runtime workspace (Stage or Production).
 - Optional: an MCP-capable client for testing, such as cURL, [!DNL MCP Inspector], [!DNL Cursor], or [!DNL Claude Desktop].
-
-<!-- TBD (SME): The previous draft named the module "adobe-commerce-module-storefront-mcp-enablement" here and "magento/module-storefront-mcp-enablement" on the install page. Confirm the correct name. -->
 
 For general information, see the [[!DNL Adobe App Builder] overview](https://developer.adobe.com/app-builder/docs/intro_and_overview/) and [getting started guide](https://developer.adobe.com/app-builder/docs/get_started/app_builder_get_started/app-builder-intro).
 

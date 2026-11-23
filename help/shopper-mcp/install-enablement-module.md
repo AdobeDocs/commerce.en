@@ -10,7 +10,21 @@ recommendations: noCatalog
 
 [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."}
 
-The Shopper MCP enablement module registers your store with Shopper MCP Server and adds the [!DNL Adobe Commerce] OAuth 2.0 server that lets shoppers sign in from an AI agent. [!DNL Adobe Commerce as a Cloud Service] includes these capabilities, so you do not need to install the module there.
+The Shopper MCP enablement module adds the [!DNL Adobe Commerce] OAuth 2.0 server that lets shoppers sign in from an AI agent, and lets you register your store with Shopper MCP Server. It is the first step in [setting up shopper authentication](authentication.md).
+
+## When you need this module {#when-needed}
+
+| You want agents to | Module needed? |
+| --- | --- |
+| Search, browse, and compare products | No |
+| Manage a guest cart | No |
+| Read or update a signed-in shopper's cart, orders, addresses, profile, or wish list | Yes, on [!DNL Adobe Commerce] on cloud infrastructure or on-premises |
+
+The module does not provide catalog data. Shopper MCP Server reads catalog data from [!DNL Catalog Service] for every deployment. See [Prerequisites](prerequisites.md#catalog-data).
+
+[!DNL Adobe Commerce as a Cloud Service] includes these capabilities, so you do not need to install the module there.
+
+<!-- TBD (SME, dilie or Codrina): Confirm that store registration (Activate on the Shopper MCP page) is needed only for shopper authentication, and not for guest product discovery or guest cart connections. If every store must register, update the table above. -->
 
 ## Before you begin {#before-you-begin}
 

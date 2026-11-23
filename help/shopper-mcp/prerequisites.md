@@ -42,7 +42,9 @@ These products include the Commerce services that Shopper MCP Server uses, so yo
 
 Shopper MCP Server reads product, category, and variant data from [!DNL Catalog Service]. Install and configure [[!DNL Catalog Service]](/help/catalog-service/overview.md), then [configure the other services](#services) that your use cases need.
 
-<!-- TBD (SME, Poornima): Review feedback describes the MCP enablement module as an optional alternative to existing Commerce services for providing catalog data. The current install page describes the Shopper MCP enablement module (adobe-commerce/module-shopper-mcp-enablement) as adding the OAuth 2.0 server and registering the store, and this page requires Catalog Service. Confirm whether a catalog-export module (previously magento/module-storefront-mcp-enablement) is still an alternative to Catalog Service, and update this section and the install page. -->
+You do not need the Shopper MCP enablement module for catalog data. Install it only if agents need to act for signed-in shoppers. See [When you need this module](install-enablement-module.md#when-needed).
+
+<!-- TBD (SME, dilie or Codrina): Until November 20, this guide documented a different module, magento/module-storefront-mcp-enablement, as an optional alternative to Catalog Service for catalog data. help/data-export/custom-product-types.md still documents that module for custom product types. Confirm whether it is still supported and, if so, whether it is only for custom product types or also an alternative to Catalog Service. -->
 
 ## Get access {#request-access}
 
