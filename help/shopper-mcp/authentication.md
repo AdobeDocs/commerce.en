@@ -34,7 +34,7 @@ An OAuth 2.0 client identifies the application that requests access for the shop
 
 1. Click **[!UICONTROL New Client]**.
 
-1. Enter a **[!UICONTROL Name]** and set **[!UICONTROL Status]** to **[!UICONTROL Active]**.
+1. Enter a **[!UICONTROL Name]**. New clients are active.
 
 1. In **[!UICONTROL Redirect URIs]**, enter one URI per line. The redirect URI of each request must match one of these values exactly.
 
@@ -100,62 +100,19 @@ Shopper MCP Server receives the storefront URL and the policy URLs of each store
 
 The sign-in page is where the agent sends the shopper. The page receives the OAuth 2.0 request parameters (`response_type`, `client_id`, `redirect_uri`, `scope`, `state`, `code_challenge`, `code_challenge_method`) in its query string.
 
-| Storefront | What to do |
+Follow the guide for your storefront:
+
+| Storefront | Guide |
 | --- | --- |
-| Commerce Storefront powered by [!DNL Edge Delivery Services] | Add the OAuth 2.0 handoff to the `commerce-login` and `commerce-create-account` blocks. See [Sign in or create an account for AI agents with OAuth 2.0](https://experienceleague.adobe.com/en/tools/commerce-storefront/how-tos/sign-in-or-create-account-for-ai-agents/). |
-| Other headless storefront | Implement the handoff on your sign-in and create-account pages. See [Headless storefront contract](#headless-contract). |
-| Luma storefront [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."} | Leave **[!UICONTROL Sign-in URL]** set to the native login page (`customer/account/login`). After sign-in, the shopper approves the requested access on a consent screen. |
-
-[!BADGE SaaS only]{type=Positive url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service projects only (Adobe-managed SaaS infrastructure)."} If your [!DNL Adobe Commerce as a Cloud Service] storefront is built on the [Commerce boilerplate](https://github.com/hlxsites/aem-boilerplate-commerce), follow [Sign in or create an account for AI agents with OAuth 2.0](https://experienceleague.adobe.com/en/tools/commerce-storefront/how-tos/sign-in-or-create-account-for-ai-agents/) to update the `commerce-login` and `commerce-create-account` blocks.
-
-### Headless storefront contract {#headless-contract}
-
-Your sign-in page completes the OAuth 2.0 request with the [!DNL Adobe Commerce] GraphQL API.
-
-1. Read the request parameters from the query string of the sign-in page:
-
-   | Parameter | Required | Description |
-   | --- | --- | --- |
-   | `response_type` | Yes | Must be `code`. |
-   | `client_id` | Yes | ID of the OAuth 2.0 client registered in the Commerce Admin. |
-   | `redirect_uri` | Yes | Must exactly match a redirect URI registered for the client. |
-   | `code_challenge` | Yes | PKCE code challenge. |
-   | `code_challenge_method` | Yes | Must be `S256`. |
-   | `scope` | No | Space-separated scopes. Without it, the client's allowed scopes apply. |
-   | `state` | No | Returned unchanged to the client. |
-
-1. Keep the parameters while the shopper signs in or creates an account, for example in `sessionStorage` for the current browser tab. They contain no secret.
-
-1. Sign the shopper in as usual, for example with the `generateCustomerToken` mutation.
-
-1. Call the `issueOauthAuthorizationCode` mutation over HTTPS, with the customer token in the `Authorization: Bearer` header:
-
-   ```graphql
-   mutation {
-     issueOauthAuthorizationCode(input: {
-       client_id: "<client_id>"
-       redirect_uri: "<redirect_uri>"
-       scope: "<scope>"
-       state: "<state>"
-       code_challenge: "<code_challenge>"
-       code_challenge_method: "S256"
-     }) {
-       redirect_url
-     }
-   }
-   ```
-
-1. Send the browser to `redirect_url`, for example with `window.location.assign()`. The URL carries `code`, `state`, and `iss`, or an OAuth 2.0 `error` that the agent handles. The code can be used once and expires after five minutes.
-
-If the mutation returns a GraphQL error, do not redirect. Show the error to the shopper instead. This happens when the client or the redirect URI is not valid, the request does not use HTTPS, or the token is not a customer token.
-
-To let shoppers see and remove the agents they linked, for example on the account page, use the `customerOauthAuthorizations` query and the `revokeOauthAuthorization(client_id)` mutation.
+| Commerce Storefront powered by [!DNL Edge Delivery Services] | [Prepare the Commerce Storefront sign-in page](authentication/eds-storefront.md) |
+| Other headless storefront | [Prepare a headless storefront sign-in page](authentication/headless-storefront.md) |
+| Luma storefront [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."} | [Prepare the Luma storefront sign-in page](authentication/luma-storefront.md) |
 
 ### Route the OAuth 2.0 paths in [!DNL Fastly] {#fastly}
 
 [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."}
 
-The authorization server uses the secure base URL of the default store view as its issuer. If [!DNL Fastly] serves your [!DNL Edge Delivery Services] storefront and [!DNL Adobe Commerce] on the same domain, route these paths to [!DNL Adobe Commerce], not to [!DNL Edge Delivery Services]:
+The authorization server uses the **[!UICONTROL Issuer]** set in **[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]**, or the secure base URL of the store view when **[!UICONTROL Issuer]** is empty, as its issuer. If [!DNL Fastly] serves your [!DNL Edge Delivery Services] storefront and [!DNL Adobe Commerce] on the same domain, route these paths to [!DNL Adobe Commerce], not to [!DNL Edge Delivery Services]:
 
 - `/oauth2ac/*`: authorization endpoint
 - `/rest/V1/oauth2ac/*`: token, revocation, and introspection endpoints

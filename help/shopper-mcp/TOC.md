@@ -12,7 +12,11 @@ role: Admin, Developer
 - [Early access](early-access.md)
 - Set up {#set-up}
    - [Install the Shopper MCP enablement module](install-enablement-module.md)
-   - [Set up shopper authentication](authentication.md)
+   - Shopper authentication {#shopper-authentication}
+      - [Set up shopper authentication](authentication.md)
+      - [Commerce Storefront sign-in page](authentication/eds-storefront.md)
+      - [Headless storefront sign-in page](authentication/headless-storefront.md)
+      - [Luma storefront sign-in page](authentication/luma-storefront.md)
    - [Connect to Shopper MCP Server](connect.md)
 - [Tools reference](tools-reference.md)
 - Custom tools {#custom-tools}
