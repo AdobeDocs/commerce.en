@@ -8,7 +8,7 @@ recommendations: noCatalog
 
 # Set up shopper authentication
 
-Shopper authentication lets a shopper sign in to their [!DNL Adobe Commerce] account from an AI agent. After the shopper signs in, the agent can use Shopper MCP Server to read and update the shopper's cart, orders, addresses, and profile.
+Shopper authentication lets a shopper sign in to their [!DNL Adobe Commerce] account from an AI agent, so the agent can send requests to Shopper MCP Server as the signed-in shopper.
 
 [!DNL Adobe Commerce] acts as the OAuth 2.0 authorization server. The shopper always signs in on your storefront, so the agent never sees the shopper's password:
 
