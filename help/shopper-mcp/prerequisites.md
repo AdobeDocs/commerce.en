@@ -14,7 +14,7 @@ Shopper MCP Server uses Commerce services to answer requests: [!DNL Catalog Serv
 
 | Service | What it enables | Required for |
 | --- | --- | --- |
-| [[!DNL Catalog Service]](/help/catalog-service/overview.md) | Product, category, and variant data | All product discovery tools |
+| [[!DNL Catalog Service]](/help/catalog-service/overview.md) | Product, category, and variant data | All product discovery tools. On cloud infrastructure or on-premises, you can use the [MCP enablement module](#catalog-data) instead. |
 | [[!DNL Live Search]](/help/live-search/overview.md) | Product search, search facets, and category search | `product_search`, `searchable_attributes`, `product_facets`, `search_categories` |
 | [[!DNL Product Recommendations]](/help/product-recommendations/overview.md) | Product recommendations | `product_recommendations` |
 
