@@ -24,7 +24,6 @@ topic_v2:
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
 ---
-
 # Product discovery on AI surfaces
 
 ![Product catalog facts and shopper-focused narratives connect PDP enrichment and catalog enrichment to AI-assisted discovery](../../assets/guidance-and-insights/agentic-commerce-product-discovery-hero.svg "Product discovery on AI surfaces"){width="800"}
@@ -35,11 +34,15 @@ topic_v2:
 </tr>
 </table>
 
-*How commerce businesses can turn their product catalog data into strategic assets for AI-driven discovery and customer acquisition.*
+*How can commerce businesses turn their product catalog data into strategic assets for AI-driven discovery and customer acquisition?*
 
 Imagine a shopper looking for a new sofa. Rather than visiting multiple furniture websites, navigating categories, and comparing product specifications, they ask an AI assistant:
 
-“I need a comfortable, stain-resistant sofa for a small apartment that can withstand two dogs, costs under $1,500, and is available in light gray.”
+[!BEGINSHADEBOX]
+
+"I need a comfortable, stain-resistant sofa for a small apartment that can withstand two dogs, costs under $1,500, and is available in light gray."
+
+[!ENDSHADEBOX]
 
 Within seconds, the shopper receives a curated set of product recommendations.
 
@@ -76,8 +79,8 @@ When a shopper searches for a specific brand or product, they have already estab
 
 Consider these two queries:
 
-- Branded: “Which sofa from Brand A is best for pet owners?”
-- Unbranded: “What is the best modular sofa for a household with two large dogs?”
+- Branded: "Which sofa from Brand A is best for pet owners?"
+- Unbranded: "What is the best modular sofa for a household with two large dogs?"
 
 The second query creates an opportunity for brands the shopper may never have heard of.
 
@@ -107,7 +110,7 @@ Its product detail page contains information about electrical configurations, co
 
 An AI crawler might retrieve the product name, description, and price without accessing the configuration-specific details.
 
-![A mockup comparing product information visible to shoppers with data an AI crawler can retrieve for a $1,499 commercial convection oven. Shopper view lists 208 V and half-size sheet-pan capacity, while crawl data marks voltage and tray compatibility as “Not found,” prompting a warning that key details are missing.](../../assets/guidance-and-insights/agentic-commerce-product-information-ai-accessibility.png){width="800" zoomable="yes"}
+![A mockup comparing product information visible to shoppers with data an AI crawler can retrieve for a $1,499 commercial convection oven. Shopper view lists 208 V and half-size sheet-pan capacity, while crawl data marks voltage and tray compatibility as "Not found," prompting a warning that key details are missing.](../../assets/guidance-and-insights/agentic-commerce-product-information-ai-accessibility.png){width="800" zoomable="yes"}
 
 *Figure 3. When product information is visible to shoppers but not to AI.*
 
@@ -139,13 +142,13 @@ Product attributes:
 
 A shopper might ask:
 
-“I'm moving into a small apartment and need a sofa that's easy to clean and can adapt if I move into a larger home.”
+"I'm moving into a small apartment and need a sofa that's easy to clean and can adapt if I move into a larger home."
 
 A product description that communicates this relationship might read:
 
-“A compact modular sofa designed for smaller living spaces, with removable, machine-washable covers for easier everyday cleaning. Its modular configuration provides flexibility to rearrange seating as your living space changes.”
+"A compact modular sofa designed for smaller living spaces, with removable, machine-washable covers for easier everyday cleaning. Its modular configuration provides flexibility to rearrange seating as your living space changes."
 
-![This three-column infographic shows how a light-gray modular sofa’s product attributes translate into shopper value, moving from “Product attributes” through “What these attributes mean” to “Shopper intent.” Blue and orange panels connect details such as 82-inch width, performance fabric, removable covers, machine washability, and modular configuration to benefits like fitting small spaces and adapting to changing needs, ending with a shopper seeking an easy-to-clean sofa for a small apartment.](../../assets/guidance-and-insights/agentic-commerce-product-attributes-shopper-value.png){width="800" zoomable="yes"}
+![This three-column infographic shows how a light-gray modular sofa's product attributes translate into shopper value, moving from "Product attributes" through "What these attributes mean" to "Shopper intent." Blue and orange panels connect details such as 82-inch width, performance fabric, removable covers, machine washability, and modular configuration to benefits like fitting small spaces and adapting to changing needs, ending with a shopper seeking an easy-to-clean sofa for a small apartment.](../../assets/guidance-and-insights/agentic-commerce-product-attributes-shopper-value.png){width="800" zoomable="yes"}
 
 *Figure 4. From technical attributes to shopper value.*
 
@@ -177,7 +180,7 @@ Consider a footwear merchant selling a trail running shoe with multiple size, co
 
 Rather than relying on an AI crawler to interact with individual variant selectors, PDP Enrichment provides a structured representation of the relevant product characteristics and configurations.
 
-![A three-panel infographic shows how PDP Enrichment makes Adobe Commerce product data accessible to AI while preserving human shoppers’ storefront experience. Blue and orange panels trace TrailGuard Running Shoe facts—from hidden product data to structured product details—using arrows to show unchanged shopper views and an AI crawler’s access to attributes such as price, material, and inventory.](../../assets/guidance-and-insights/agentic-commerce-pdp-enrichment-ai-accessibility.png){width="800" zoomable="yes"}
+![A three-panel infographic shows how PDP Enrichment makes Adobe Commerce product data accessible to AI while preserving human shoppers' storefront experience. Blue and orange panels trace TrailGuard Running Shoe facts—from hidden product data to structured product details—using arrows to show unchanged shopper views and an AI crawler's access to attributes such as price, material, and inventory.](../../assets/guidance-and-insights/agentic-commerce-pdp-enrichment-ai-accessibility.png){width="800" zoomable="yes"}
 
 *Figure 6. PDP Enrichment makes product facts accessible to AI.*
 
