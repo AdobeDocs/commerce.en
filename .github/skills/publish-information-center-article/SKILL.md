@@ -14,14 +14,13 @@ argument-hint: "Jira article ticket URL or key, and optional epic key"
 - Use a dedicated article branch. Confirm the target branch or publication timing with the user if the article describes an unreleased capability.
 - Preserve the submitted content, claims, examples, ordering, and author voice. Do not rewrite for style, shorten, expand, or reorganize content without explicit approval.
 - Correct clear grammar or syntax errors. Correct technical inaccuracies only with authoritative evidence; ask if a correction could change meaning or if evidence is inconclusive.
+- Before acting on review comments, present the proposed changes and ask the user which to apply. Do not edit, reply, or resolve threads automatically. Keep deferred content questions open for the SME and record the user's decisions in the content-change report.
 - Ask about missing or ambiguous information. Do not infer author titles, photo permissions, unsupported metadata, source approval, launch status, or substantive corrections.
 - Keep internal source material and reports in the session workspace unless the user requests another appropriate location. Never put internal URLs, credentials, intake details, or unapproved material in published content or public PR descriptions.
 - Use available authenticated tools for source retrieval. If access fails, request sign-in or the source file; never substitute a login page, search summary, or reconstructed draft for the submitted article.
 - Load the applicable Adobe document structure, Markdown syntax, editorial style, SEO and discovery, localization, content cohesiveness, and Commerce glossary skills before authoring or validating.
 
 ## Process
-
-The numbering follows the submitted process; there is no step 7.
 
 ### Step 1: Create the article Markdown file
 
@@ -82,26 +81,26 @@ Distinguish publication blockers from advisory style findings. Report stylistic 
 1. Revalidate the affected surfaces and compare against the retained source.
 1. Update the report with fixed, approved, deferred, and blocked findings. Do not mark the article publication-ready while blockers remain.
 
-### Step 8: Commit the prepared article
+### Step 7: Commit the prepared article
 
 1. Verify that the scoped article changes are ready and that unrelated work is excluded.
 1. Stage only the article, overview, TOC, approved assets, and the publication skill if it was created or updated for this task.
 1. Commit with the article ticket ID and a descriptive message. Include the required coauthor trailer.
 1. Allow existing repository hooks to finish. Inspect their results and revalidate any transformed assets before continuing.
 
-### Step 9: Review committed changes
+### Step 8: Review committed changes
 
 1. Review all committed changes for this publication, including the full article, overview, TOC, byline, banner, and workflow changes.
 1. Review against the retained source and applicable ExL guidance, not just the diff summary.
 1. Create a committed-change review report in the session workspace with evidence, errors, and validation limitations.
-1. Fix discovered errors. Ask if a finding requires a decision; do not assume.
+1. Present findings and proposed changes to the user before applying review corrections. Apply only approved corrections; do not assume.
 1. Revalidate fixes and update the report.
 
-### Step 10: Commit review corrections
+### Step 9: Commit review corrections
 
 Commit any new scoped corrections with a descriptive message and required coauthor trailer. If no corrections were necessary, record that result instead of creating an empty commit.
 
-### Step 11: Generate the PR body
+### Step 10: Generate the PR body
 
 1. Invoke `create-pr-body`.
 1. Compare committed branch changes against the confirmed base; exclude unrelated worktree changes.
@@ -110,17 +109,29 @@ Commit any new scoped corrections with a descriptive message and required coauth
 1. Include the required `new-topic` label checklist and qualifying What's New digest. Keep internal URLs out of the PR body.
 1. Save the generated body in the session workspace.
 
-### Step 12: Commit remaining changes and push
+### Step 11: Commit remaining changes and push
 
 1. Commit any remaining scoped changes; do not create an empty commit or commit session reports merely to satisfy this step.
 1. If committed content changed after body generation, regenerate the PR body.
 1. Verify the final branch contents and push the dedicated branch to the appropriate remote without force.
 1. Do not include unrelated untracked files or amend existing commits without explicit approval.
 
-### Step 13: Create the PR
+### Step 12: Create the PR
 
 1. Invoke `create-pull-request` and create the PR using the generated body and confirmed base branch.
 1. Add the exact `new-topic` label and verify that it is present.
 1. Check the remote PR's head, base, body, labels, and validation status. Report pending or failed checks accurately.
 1. Return the PR link, validation and review report links, and any remaining publication gates.
 1. Do not merge automatically or represent PR creation as production publication.
+
+### Step 13: Attach publication reports to Jira
+
+1. Create two separate Markdown reports for the article ticket:
+   - **ExL validation fixes:** list errors actually corrected, with before/after evidence and verification. Distinguish manual guideline checks from automated lint or pipeline results. Keep unresolved findings separate; never list a deferred issue as fixed.
+   - **Content changes and SME questions:** compare the submitted source with the current article. Record prose, metadata, heading, formatting, byline, image, and alt-text changes. Distinguish pipeline edits from later contributor changes, and flag meaning changes and unresolved review comments for SME approval.
+1. Include the PR link, article path, reviewed commit, validation status, user decisions, and outstanding publication/GA gates. Do not claim the article is unchanged or fully approved if later commits changed its meaning.
+1. Save the reports in the session workspace; do not commit internal review reports into published content.
+1. Check existing ticket attachments and comments to avoid duplicating reports. Attach both reports to the article ticket using an authenticated Jira tool.
+1. Add a Jira comment explaining each report's purpose, naming the attachments, and requesting answers to the outstanding SME questions. State the merge hold explicitly.
+1. Verify both attachments and the explanatory comment were stored. If an upload times out, check attachments before retrying.
+1. If later changes affect the reports, attach clearly versioned updates and identify which earlier reports they supersede. Surface the report links and remaining questions to the user.
