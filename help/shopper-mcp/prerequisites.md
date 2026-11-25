@@ -14,9 +14,9 @@ Shopper MCP Server uses Commerce services to answer requests: [!DNL Catalog Serv
 
 | Service | What it enables | Required for |
 | --- | --- | --- |
-| [[!DNL Catalog Service]](/help/catalog-service/overview.md) | Product, category, and variant data | All product discovery tools. On cloud infrastructure or on-premises, you can use the [MCP enablement module](#catalog-data) instead. |
-| [[!DNL Live Search]](/help/live-search/overview.md) | Product search, search facets, and category search | `product_search`, `searchable_attributes`, `product_facets`, `search_categories` |
-| [[!DNL Product Recommendations]](/help/product-recommendations/overview.md) | Product recommendations | `product_recommendations` |
+| [[!DNL Catalog Service]](/help/catalog-service/overview.md) | Product, category, and variant data | All product discovery tools. On cloud infrastructure or on-premises, you can use the [Shopper MCP Catalog enablement module](#catalog-data) instead. |
+| [[!DNL Live Search]](/help/live-search/overview.md) or [Product discovery](../optimizer/merchandising/rules/overview.md) ([!DNL Adobe Commerce Optimizer]) | Product search, search facets, and category search | `product_search`, `searchable_attributes`, `product_facets`, `search_categories` |
+| [[!DNL Product Recommendations]](/help/product-recommendations/overview.md) or [Recommendations](../optimizer/merchandising/recommendations/overview.md) ([!DNL Adobe Commerce Optimizer]) | Product recommendations | `product_recommendations` |
 
 Ask your Commerce administrator to configure any services that your use cases need.
 
@@ -32,9 +32,7 @@ If your storefront uses another search provider, such as [!DNL Algolia], you do 
 
 ## [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] {#cloud-service}
 
-These products include the Commerce services that Shopper MCP Server uses, so you do not need to install them, the MCP enablement module, or the Shopper MCP enablement module. You still need to [configure the services](#services) that your use cases need.
-
-<!-- TBD (SME): Confirm where Adobe Commerce Optimizer customers configure search behavior that Shopper MCP Server uses (for example, the Adobe Commerce Optimizer merchandising UI), and link to it. -->
+These products include the Commerce services that Shopper MCP Server uses, so you do not need to install them, the Shopper MCP Catalog enablement module, or the Shopper MCP Authentication enablement module. You still need to [configure the services](#services) that your use cases need.
 
 ## [!DNL Adobe Commerce] on cloud infrastructure or on-premises {#cloud-on-prem}
 
@@ -45,15 +43,15 @@ Choose one option:
 | Option | When to use it |
 | --- | --- |
 | [[!DNL Catalog Service]](/help/catalog-service/overview.md) | You already use [!DNL Catalog Service], or plan to. |
-| [MCP enablement module](install-enablement-module.md) | You want to export catalog data to [!DNL Adobe Commerce] SaaS services without setting up [!DNL Catalog Service]. |
+| [Shopper MCP Catalog enablement module](install-enablement-module.md) | You want to export catalog data to [!DNL Adobe Commerce] SaaS services without setting up [!DNL Catalog Service]. |
 
 >[!IMPORTANT]
 >
->The MCP enablement module shares catalog information, including products, attributes, prices, and categories, with Adobe SaaS services. Before you install it, confirm that your organization approves this data sharing.
+>The Shopper MCP Catalog enablement module shares catalog information, including products, attributes, prices, and categories, with Adobe SaaS services. Before you install it, confirm that your organization approves this data sharing.
 
 Then [configure the other services](#services) that your use cases need.
 
-The Shopper MCP enablement module does not provide catalog data. Install it only if agents need to act for signed-in shoppers. See [When you need this module](authentication/install-module.md#when-needed).
+The Shopper MCP Authentication enablement module does not provide catalog data. Install it only if agents need to act for signed-in shoppers. See [When you need this module](authentication/install-module.md#when-needed).
 
 ## Get access {#request-access}
 
@@ -63,6 +61,6 @@ Adobe assigns an endpoint and connection details for your tenant and environment
 
 ## Next step {#next-step}
 
-- If you are installing the MCP enablement module, go to [Install the MCP enablement module](install-enablement-module.md).
-- If agents need the shopper's cart, orders, or account, go to [Install the Shopper MCP enablement module](authentication/install-module.md) ([!DNL Adobe Commerce] on cloud infrastructure or on-premises) or [Set up shopper authentication](authentication.md) ([!DNL Adobe Commerce as a Cloud Service]).
+- If you are installing the Shopper MCP Catalog enablement module, go to [Install the Shopper MCP Catalog enablement module](install-enablement-module.md).
+- If agents need the shopper's cart, orders, or account, go to [Install the Shopper MCP Authentication enablement module](authentication/install-module.md) ([!DNL Adobe Commerce] on cloud infrastructure or on-premises) or [Set up shopper authentication](authentication.md) ([!DNL Adobe Commerce as a Cloud Service]).
 - Otherwise, go to [Connect to Shopper MCP Server](connect.md).

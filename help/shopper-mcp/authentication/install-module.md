@@ -1,16 +1,16 @@
 ---
-title: Install the Shopper MCP Enablement Module
-description: Install the Shopper MCP enablement module on [!DNL Adobe Commerce] on cloud infrastructure or on-premises to add the OAuth 2.0 server and register your store with Shopper MCP Server.
+title: Install the Shopper MCP Authentication Enablement Module
+description: Install the Shopper MCP Authentication enablement module on [!DNL Adobe Commerce] on cloud infrastructure or on-premises to add the OAuth 2.0 server and register your store with Shopper MCP Server.
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
 ---
 
-# Install the Shopper MCP enablement module
+# Install the Shopper MCP Authentication enablement module
 
 [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."}
 
-The Shopper MCP enablement module adds the [!DNL Adobe Commerce] OAuth 2.0 server that lets shoppers sign in from an AI agent, and lets you register your store with Shopper MCP Server. It is the first step in [setting up shopper authentication](../authentication.md).
+The Shopper MCP Authentication enablement module adds the [!DNL Adobe Commerce] OAuth 2.0 server that lets shoppers sign in from an AI agent, and lets you register your store with Shopper MCP Server. It is the first step in [setting up shopper authentication](../authentication.md).
 
 ## When you need this module {#when-needed}
 

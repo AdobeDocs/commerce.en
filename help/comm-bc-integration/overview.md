@@ -22,8 +22,6 @@ When you connect [!DNL Adobe Commerce] to [!DNL Adobe Brand Concierge], shoppers
 
 <!-- TBD (SME): The diagram lists "Cart & orders" and "Requests and shopping actions," which suggests cart and checkout work in Brand Concierge today. Update the diagram to show discovery and comparison only, or label cart and checkout as upcoming. -->
 
-<!-- TBD (SME): The previous draft said the integration "sends product catalog data from Adobe Commerce to an Adobe Experience Platform knowledge base." Confirm whether Brand Concierge reads catalog data live through Shopper MCP Server, ingests it into a knowledge base, or both, and describe it here. -->
-
 ## Available skills {#skills}
 
 | Skill | What it does for shoppers | Shopper MCP Server tools |
