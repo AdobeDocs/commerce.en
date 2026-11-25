@@ -45,7 +45,7 @@ Imagine a shopper looking for a new sofa. Rather than visiting multiple furnitur
 
 Within seconds, the shopper receives a curated set of product recommendations.
 
-Your catalog might contain exactly what this shopper needs. But if the AI assistant fails to access your product's characteristics or understand how they address the shopper's needs, your product never enters the consideration set.
+Your catalog might contain exactly what this shopper needs. But if the AI assistant fails to access your product's characteristics or understand how they address the shopper's needs, your product may never enter the consideration set.
 
 The opportunity to influence a purchasing decision can be lost before the shopper even visits your storefront.
 
@@ -89,7 +89,7 @@ The second query creates an opportunity for brands the shopper may never have he
 
 For emerging brands, this creates opportunities to compete beyond established brand recognition. For established businesses, it creates opportunities to reach new customer segments and introduce existing products into purchasing scenarios they may not have traditionally targeted.
 
-A manufacturer selling durable commercial equipment, for example, becomes relevant to a small business owner who understands their operational requirements but is unfamiliar with the manufacturers that serve that market.
+A manufacturer selling durable commercial equipment, for example, could become relevant to a small business owner who understands their operational requirements but is unfamiliar with the manufacturers that serve that market.
 
 Product characteristics and their relevance to shopper intent become important competitive differentiators.
 
@@ -101,7 +101,7 @@ But realizing this opportunity requires addressing two fundamental gaps in how p
 
 Commerce businesses invest heavily in creating rich, interactive storefront experiences. Product detail pages often contain extensive information distributed across variant selectors, expandable sections, sizing guides, configuration tools, pop-ups, and linked resources.
 
-These experiences work well for human shoppers. However, AI crawlers may not interact with these components or retrieve dynamically loaded information consistently.
+These experiences work well for human shoppers. However, AI crawlers may not interact with these components or retrieve dynamically loaded information in the same way.
 
 Consider a configurable commercial convection oven.
 
@@ -161,7 +161,7 @@ A product description that communicates this relationship might read:
 
 The underlying product has not changed. What has changed is how explicitly its value is communicated.
 
-This distinction matters. AI systems should not have to rely on inference to determine what problems a product solves. Clear, factually grounded product descriptions can reduce ambiguity and improve how products are matched to relevant needs.
+This distinction matters. AI systems should not have to rely entirelyon inference to determine what problems a product solves. Clear, factually grounded product descriptions can reduce ambiguity and improve how products are matched to relevant needs.
 
 The objective is not to generate longer descriptions or add more keywords. It is to communicate meaningful relationships between product characteristics, benefits, and intended use.
 
@@ -240,6 +240,6 @@ Explore the [capabilities in Adobe Commerce](https://experienceleague.adobe.com/
 
 Commerce businesses can begin by evaluating their catalogs against three fundamental questions:
 
-- *AI visibility*: Can AI crawlers retrieve the product facts and configurations that differentiate your assortment? To validate how much of your PDP content is AI crawlable, install the [[!DNL AI Content Visibility Checker]](https://chromewebstore.google.com/detail/ai-content-visibility-che/jbjngahjjdgonbeinjlepfamjdmdcbcc?hl=en).
+- *AI visibility*: Can AI crawlers retrieve the product facts and configurations that differentiate your assortment? To validate how much of your PDP content is AI crawlable, install the [[!DNL AI Content Visibility Checker powered by Adobe Brand Visibility]](https://chromewebstore.google.com/detail/ai-content-visibility-che/jbjngahjjdgonbeinjlepfamjdmdcbcc?hl=en).
 - *Relevance*: Do product names and descriptions clearly communicate the problems your products solve and the shoppers they serve?
 - *Operational readiness*: Can your organization continuously improve product content at scale while maintaining accuracy and brand consistency?
