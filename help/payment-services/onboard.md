@@ -36,6 +36,10 @@ This flow diagram shows the general process for onboarding [!DNL Payment Service
 
 See below for your specific Adobe Commerce version to onboard with [!DNL Payment Services].
 
+## Hyvä implementation
+
+If your store uses Hyvä, complete [!DNL Payment Services] installation, onboarding, and configuration before installing the compatibility module. See [Hyvä Themes](hyva-themes.md) and [Hyvä Checkout](hyva-checkout.md) for requirements and installation instructions.
+
 ## Help me find my instance and version
 
 ### Adobe Commerce or Magento Open Source | v2.4.7+

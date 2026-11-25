@@ -53,6 +53,8 @@ If you're curious about how [!DNL Payment Services] can transform your commerce 
 
 For an overview of out-of-the-box payment solutions, including features and benefits, start with [Key Benefits](introduction.md). For step-by-step instructions on implementation, skip to [Onboarding](onboard.md). 
 
+For stores using Hyvä, see the installation instructions for [Hyvä Themes](hyva-themes.md) and [Hyvä Checkout](hyva-checkout.md).
+
 <table style="table-layout:fixed">
 <tr style="border: 0;">
 <td valign="top" style="text-align: center;">

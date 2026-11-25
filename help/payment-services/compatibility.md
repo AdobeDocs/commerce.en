@@ -49,6 +49,10 @@ To use [!DNL Payment Services], you'll need to connect your Commerce instance fi
 >
 > All merchants entitled for [!DNL Payment Services] can use **one production data space** and **two testing data spaces**.
 
+## Hyvä compatibility
+
+Compatibility modules are available for Hyvä Themes and Hyvä Checkout on [!DNL Adobe Commerce] and [!DNL Magento Open Source]. See [Hyvä Themes requirements](hyva-themes.md#requirements) and [Hyvä Checkout requirements](hyva-checkout.md#requirements) for supported versions and prerequisites.
+
 ## Standard vs. Advanced [!DNL Payment Services] Experience
 
 [!DNL Payment Services] provides **Standard** (Express Checkout) and **Advanced** (fully supported) payment options and onboarding flows, depending on the country in which you operate.

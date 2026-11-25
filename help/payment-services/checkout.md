@@ -28,6 +28,8 @@ role_v2:
 
 You can configure checkout for Adobe Commerce [!DNL Payment Services] to best suit your shoppers. Functionality such as [order auto-voiding](#order-auto-voided-if-error) and [credit card vaulting](#credit-card-vaulting) ensure your shoppers have a smooth user experience.
 
+If your store uses Hyvä Checkout, see [Install [!DNL Payment Services] for Hyvä Checkout](hyva-checkout.md) for compatibility module requirements and setup.
+
 ## Order auto-voided if error
 
 If an error occurs during checkout, [!DNL Payment Services] automatically voids/cancels the order.

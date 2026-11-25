@@ -67,6 +67,10 @@ See [Enable [!DNL Payment Services] for production](../payment-services/producti
 
 [!DNL Fastlane] offers a quick, secure, and hassle-free way to pay online. During a **Guest checkout**, you can securely store your card and shipping details for even faster purchases in the future.
 
+>[!NOTE]
+>
+> Fastlane is not supported by the [Hyvä Themes](hyva-themes.md#availability-and-limitations) or [Hyvä Checkout](hyva-checkout.md#availability-and-limitations) compatibility modules.
+
 * **Instant access for verified shoppers**: Recognize millions of returning customers and enable seamless payments in seconds.
 * **Boost revenue**: Enhance conversion and authorization rates with more completed purchases.
 * **Accelerate checkout**: Reduce friction with a secure, passwordless login experience.

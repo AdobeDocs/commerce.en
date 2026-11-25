@@ -115,6 +115,10 @@ This method is used for installing the [!DNL Payment Services] extension for an 
 >
 > [!DNL Payment Services] 1.6.1 is compatible with PHP versions 7.x. However, it is highly recommended to update to the latest [!DNL Payment Services] version.
 
+## Hyvä compatibility modules
+
+If your store uses Hyvä, see [Install [!DNL Payment Services] for Hyvä Themes](hyva-themes.md) or [Install [!DNL Payment Services] for Hyvä Checkout](hyva-checkout.md) for compatibility module requirements and installation instructions.
+
 ## Upgrade the extension
 
 When a new version of [!DNL Payment Services] is released, you can easily upgrade your extension.

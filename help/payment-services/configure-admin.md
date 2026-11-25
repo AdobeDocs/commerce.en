@@ -36,6 +36,8 @@ When you configure [!DNL Payment Services] for [!DNL Adobe Commerce] and [!DNL M
 
 If you run a single Commerce instance with **multiple websites** (and store views), you may need a **different PayPal merchant account** for some websites. [!DNL Payment Services] lets you complete **website-scoped** PayPal onboarding in the Admin after the instance is set up and onboarded at the **global** (default) scope. See [Connect a different PayPal account for a website](connect-website-account.md) for prerequisites and complete steps to onboard a website-scoped PayPal account.
 
+For stores using Hyvä, see the [Hyvä Themes](hyva-themes.md#configure-payment-methods) and [Hyvä Checkout](hyva-checkout.md#configure-payment-methods) configuration instructions and limitations.
+
 ## General configuration
 
 You can enable [!DNL Payment Services] for your store and your  _[!UICONTROL Merchant Location]_, and enable either sandbox testing or live payments in the _[!UICONTROL General Configuration]_ section.
