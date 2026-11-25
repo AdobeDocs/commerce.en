@@ -20,6 +20,10 @@ Shopper authentication lets a shopper sign in to their [!DNL Adobe Commerce] acc
 
 The flow uses the OAuth 2.0 authorization code grant with PKCE (Proof Key for Code Exchange). Product discovery does not require shopper authentication.
 
+>[!NOTE]
+>
+>On [!DNL Adobe Commerce Optimizer], shoppers sign in on your own OAuth 2.0 authorization server, and only your custom tools receive the shopper's token. See [Set up shopper authentication for Adobe Commerce Optimizer](authentication/aco-merchant.md) and, for agent builders, [Set up an AI agent for shopper authentication](authentication/aco-agent.md).
+
 ## Before you begin {#before-you-begin}
 
 - Complete the [prerequisites](prerequisites.md) for your deployment.

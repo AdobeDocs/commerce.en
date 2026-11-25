@@ -13,7 +13,7 @@ Connect your MCP client to the Shopper MCP Server endpoint assigned to your envi
 ## Before you begin {#before-you-begin}
 
 - Complete the [prerequisites](prerequisites.md) for your deployment.
-- For cart, order, and account tools, [set up shopper authentication](authentication.md).
+- For cart, order, and account tools, [set up shopper authentication](authentication.md). On [!DNL Adobe Commerce Optimizer], [set up shopper authentication for custom tools](authentication/aco-merchant.md).
 - Use an MCP client that supports HTTP POST and JSON-RPC 2.0.
 - Start in a non-production environment.
 
@@ -35,7 +35,9 @@ Use the endpoint assigned to your tenant and environment. The following patterns
 | --- | --- |
 | [!DNL Adobe Commerce] on cloud infrastructure or on-premises (production) | `https://commerce-storefront.adobe.io/mcp` |
 | [!DNL Adobe Commerce] on cloud infrastructure or on-premises (sandbox) | `https://commerce-storefront-sandbox.adobe.io/mcp` |
-| [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] | `https://<cell-id>[-sandbox].api.commerce.adobe.com/<tenant-id>/storefront/mcp` |
+| [!DNL Adobe Commerce as a Cloud Service] | `https://<cell-id>[-sandbox].api.commerce.adobe.com/<tenant-id>/storefront/mcp` |
+| [!DNL Adobe Commerce Optimizer] (production) | `https://commerce-storefront.adobe.io/mcp` |
+| [!DNL Adobe Commerce Optimizer] (sandbox) | `https://commerce-storefront-sandbox.adobe.io/mcp` |
 
 ## Step 3: Gather the header values {#headers}
 
@@ -53,6 +55,7 @@ If you use Shopper MCP Server with [!DNL Adobe Brand Concierge], website, store,
 | `X-Api-Key` | Public Commerce Services Connector API key for the production or sandbox environment. | [!DNL Adobe Commerce] on cloud infrastructure or on-premises only |
 | `X-Magento-Admin-Endpoint` | Commerce GraphQL URL, typically the store base URL plus `/graphql`. Routes cart and checkout requests to the Commerce backend. | [!DNL Adobe Commerce] on cloud infrastructure or on-premises only |
 | `X-Customer-Group` | Customer group ID. Defaults to `0` if omitted. | Optional |
+| `X-Agent-ID`, `X-Agent-Key`, `X-Session-Id`, `X-Mcp-Registry` | Agent credentials, shopper session, and registry lookup for custom tools that need a signed-in shopper. See [Set up an AI agent for shopper authentication](authentication/aco-agent.md#headers). | [!DNL Adobe Commerce Optimizer] shopper authentication only |
 
 >[!WARNING]
 >
