@@ -37,15 +37,15 @@ topic_v2:
 
 Imagine a shopper looking for a new sofa. Rather than visiting multiple furniture websites, navigating categories, and comparing product specifications, they ask an AI assistant:
 
-[!BEGINSHADEBOX]
+>[!BEGINSHADEBOX]
 
 "I need a comfortable, stain-resistant sofa for a small apartment that can withstand two dogs, costs under $1,500, and is available in light gray."
 
-[!ENDSHADEBOX]
+>[!ENDSHADEBOX]
 
 Within seconds, the shopper receives a curated set of product recommendations.
 
-Your catalog might contain exactly what this shopper needs. But if the AI assistant cannot access your product's characteristics or understand how they address the shopper's needs, your product may never enter the consideration set.
+Your catalog might contain exactly what this shopper needs. But if the AI assistant fails to access your product's characteristics or understand how they address the shopper's needs, your product never enters the consideration set.
 
 The opportunity to influence a purchasing decision can be lost before the shopper even visits your storefront.
 
@@ -89,7 +89,7 @@ The second query creates an opportunity for brands the shopper may never have he
 
 For emerging brands, this creates opportunities to compete beyond established brand recognition. For established businesses, it creates opportunities to reach new customer segments and introduce existing products into purchasing scenarios they may not have traditionally targeted.
 
-A manufacturer selling durable commercial equipment, for example, could become relevant to a small business owner who understands their operational requirements but is unfamiliar with the manufacturers that serve that market.
+A manufacturer selling durable commercial equipment, for example, becomes relevant to a small business owner who understands their operational requirements but is unfamiliar with the manufacturers that serve that market.
 
 Product characteristics and their relevance to shopper intent become important competitive differentiators.
 
@@ -101,7 +101,7 @@ But realizing this opportunity requires addressing two fundamental gaps in how p
 
 Commerce businesses invest heavily in creating rich, interactive storefront experiences. Product detail pages often contain extensive information distributed across variant selectors, expandable sections, sizing guides, configuration tools, pop-ups, and linked resources.
 
-These experiences work well for human shoppers. However, AI crawlers may not interact with these components or retrieve dynamically loaded information in the same way.
+These experiences work well for human shoppers. However, AI crawlers may not interact with these components or retrieve dynamically loaded information consistently.
 
 Consider a configurable commercial convection oven.
 
@@ -115,11 +115,11 @@ An AI crawler might retrieve the product name, description, and price without ac
 
 When a café owner asks for a countertop oven compatible with a 208 V electrical connection, the assistant may overlook an otherwise suitable product because it cannot establish whether the required configuration exists.
 
-The merchant does not have a product assortment problem. It has a product information accessibility problem.
+The merchant does not have a product assortment issue. They have a product information accessibility problem.
 
 Traditional structured data remains important, but merchants should also consider whether the depth of information exposed accurately represents the complexity of their products.
 
-This becomes particularly significant for businesses with configurable products, extensive variant combinations, or specification-intensive catalogs.
+This complexity becomes significant for businesses with configurable products, extensive variant combinations, or specification-intensive catalogs.
 
 ### Product specifications do not always communicate product value
 
@@ -141,11 +141,19 @@ Product attributes:
 
 A shopper might ask:
 
+>[!BEGINSHADEBOX]
+
 "I'm moving into a small apartment and need a sofa that's easy to clean and can adapt if I move into a larger home."
+
+>[!ENDSHADEBOX]
 
 A product description that communicates this relationship might read:
 
+>[!BEGINSHADEBOX]
+
 "A compact modular sofa designed for smaller living spaces, with removable, machine-washable covers for easier everyday cleaning. Its modular configuration provides flexibility to rearrange seating as your living space changes."
+
+>[!ENDSHADEBOX]
 
 ![This three-column infographic shows how a light-gray modular sofa's product attributes translate into shopper value, moving from "Product attributes" through "What these attributes mean" to "Shopper intent." Blue and orange panels connect details such as 82-inch width, performance fabric, removable covers, machine washability, and modular configuration to benefits like fitting small spaces and adapting to changing needs, ending with a shopper seeking an easy-to-clean sofa for a small apartment.](../../assets/guidance-and-insights/agentic-commerce-product-attributes-shopper-value.png){width="800" zoomable="yes"}
 
@@ -153,9 +161,9 @@ A product description that communicates this relationship might read:
 
 The underlying product has not changed. What has changed is how explicitly its value is communicated.
 
-This distinction matters because AI systems should not have to rely entirely on inference to determine what problems a product solves. Clear, factually grounded product descriptions can reduce ambiguity and improve how products are matched to relevant needs.
+This distinction matters. AI systems should not have to rely on inference to determine what problems a product solves. Clear, factually grounded product descriptions can reduce ambiguity and improve how products are matched to relevant needs.
 
-The objective is not simply to generate longer descriptions or add more keywords. It is to communicate meaningful relationships between product characteristics, benefits, and intended use.
+The objective is not to generate longer descriptions or add more keywords. It is to communicate meaningful relationships between product characteristics, benefits, and intended use.
 
 ## Preparing your product catalog for AI-driven discovery with Adobe Commerce
 
@@ -215,7 +223,7 @@ Shopper needs are not static. Seasonal events, changing preferences, emerging us
 
 A furniture merchant preparing for the back-to-school season may prioritize compact desks and seating suitable for student accommodation. A footwear merchant preparing for winter may focus on products with verified weather-resistant characteristics.
 
-[Brand Governance](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/catalog-enrichment/brand-governance) allows merchants to define requirements for generated catalog content, including tone of voice, terminology, capitalization, and campaign-specific rules. Adobe Commerce enables merchants to prioritize enrichment through agentic traffic signals or manually select products for specific business initiatives.
+[Brand Governance](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/catalog-enrichment/brand-governance) allows merchants to define requirements for generated catalog content, including tone, terminology, capitalization, and campaign-specific rules. Adobe Commerce enables merchants to prioritize enrichment through agentic traffic signals or manually select products for specific business initiatives.
 
 This makes product enrichment an ongoing, merchant-controlled activity rather than a one-time content optimization exercise.
 
@@ -228,10 +236,10 @@ This makes product enrichment an ongoing, merchant-controlled activity rather th
 Explore the [capabilities in Adobe Commerce](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/guide-overview) to get started:
 
 - [Product Detail Page Enrichment](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/pdp-enrichment/pdp-enrichment): Make structured product characteristics accessible to AI crawlers.
-- [Catalog Enrichment](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/catalog-enrichment/catalog-enrichment): Improve product names and descriptions to better align with shopper intent.
+- [Catalog Enrichment](https://experienceleague.adobe.com/en/docs/commerce-admin/ai-product-discovery/catalog-enrichment/catalog-enrichment): Improve product names and descriptions to align better with shopper intent.
 
 Commerce businesses can begin by evaluating their catalogs against three fundamental questions:
 
-- *AI visibility*: Can AI crawlers retrieve the product facts and configurations that differentiate your assortment? Install the [[!DNL AI Content Visibility Checker]](https://chromewebstore.google.com/detail/ai-content-visibility-che/jbjngahjjdgonbeinjlepfamjdmdcbcc?hl=en) to validate how much of your PDP content is AI crawlable.
+- *AI visibility*: Can AI crawlers retrieve the product facts and configurations that differentiate your assortment? To validate how much of your PDP content is AI crawlable, install the [[!DNL AI Content Visibility Checker]](https://chromewebstore.google.com/detail/ai-content-visibility-che/jbjngahjjdgonbeinjlepfamjdmdcbcc?hl=en).
 - *Relevance*: Do product names and descriptions clearly communicate the problems your products solve and the shoppers they serve?
 - *Operational readiness*: Can your organization continuously improve product content at scale while maintaining accuracy and brand consistency?
