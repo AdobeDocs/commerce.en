@@ -10,6 +10,10 @@ recommendations: noCatalog
 
 Connect [!DNL Adobe Brand Concierge] to the [!DNL Adobe Commerce] Shopper MCP Server in the [!DNL Adobe Brand Concierge] composer UI. Then review the Commerce skills and test them in the preview.
 
+>[!IMPORTANT]
+>
+>The [!DNL Adobe Brand Concierge] composer UI can configure the connection only for [!DNL Adobe Commerce] on cloud infrastructure or on-premises. If you use [!DNL Adobe Commerce as a Cloud Service] or [!DNL Adobe Commerce Optimizer], do not configure the connection yourself. Contact your [!DNL Adobe Commerce] account manager, and the Adobe implementation team configures the connection for you.
+
 ## Prerequisites {#prerequisites}
 
 - Your organization is provisioned for [!DNL Adobe Brand Concierge]. To get access, contact your Adobe account team. See the [[!DNL Adobe Brand Concierge] documentation](https://experienceleague.adobe.com/en/docs/brand-concierge/content/home).
@@ -18,9 +22,10 @@ Connect [!DNL Adobe Brand Concierge] to the [!DNL Adobe Commerce] Shopper MCP Se
 
 ## Choose your configuration path {#deployment}
 
-The composer UI configures the connection for [!DNL Adobe Commerce] on cloud infrastructure or on-premises.
+Check your deployment before you continue:
 
-[!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] are also supported. Until you can configure them in the composer UI, contact your implementation team to set up the connection, then continue to [Review the Commerce skills](#review-skills).
+- **[!DNL Adobe Commerce] on cloud infrastructure or on-premises:** Continue to [Connect to Shopper MCP Server](#connect).
+- **[!DNL Adobe Commerce as a Cloud Service] or [!DNL Adobe Commerce Optimizer]:** Do not configure the connection in the composer UI. Contact your [!DNL Adobe Commerce] account manager, and the Adobe implementation team configures the connection for you. After the connection is configured, continue to [Review the Commerce skills](#review-skills).
 
 ## Connect to Shopper MCP Server {#connect}
 
