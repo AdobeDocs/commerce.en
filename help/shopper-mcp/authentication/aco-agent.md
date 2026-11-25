@@ -51,7 +51,7 @@ Send these headers on every call to Shopper MCP Server:
 | `X-Environment-Id` | Always | The merchant's tenant ID. |
 | `X-View-Id` | Always | The merchant's [!DNL Adobe Commerce Optimizer] view ID. Required to route the call as [!DNL Adobe Commerce Optimizer]. |
 | `X-Session-Id` | When a tool needs a shopper | Your ID for the shopper's conversation: at least 32 characters from `A-Z`, `a-z`, `0-9`, `.`, `_`, and `-`. Send it on every call of that conversation. |
-| `X-Mcp-Registry` | When a tool needs a shopper | `true`. Shopper MCP Server then reads the merchant's registration from the MCP Registry. |
+| `X-Mcp-Registry` | Always | `true`. Shopper MCP Server then reads the merchant's registration from the MCP Registry. Without this header, the merchant's custom tools are not loaded and shopper sign-in is unavailable. |
 
 ```bash
 curl -X POST 'https://commerce-storefront-sandbox.adobe.io/mcp' \
@@ -162,6 +162,7 @@ curl -X POST 'https://na1-sandbox.api.commerce.adobe.com/mcp-registry/api/graphq
 | --- | --- |
 | The agent gets HTTP `401` `Invalid agent credentials.` | Check both `X-Agent-ID` and `X-Agent-Key`, and check that the key was not rotated and the agent was not deleted. |
 | `onboardAgent` or `rotateAgentApiKey` fails with `Agent key generation is temporarily unavailable`. | No agent or key was created or changed. Retry the call later. |
+| The merchant's custom tools are missing from `tools/list`. | Send `X-Mcp-Registry: true`. Custom tools are loaded only from the MCP Registry. |
 | The agent gets `auth_unavailable` instead of a sign-in link. | Check that you send `X-Mcp-Registry: true`. If you do, the merchant's registration or runtime is misconfigured. See the [merchant troubleshooting](aco-merchant.md#troubleshooting). |
 | The webhook never arrives. | Check that the webhook URL is a public `https://` URL, answers `2xx` within 5 seconds, and does not redirect. Delivery is best effort, so retry the tool call anyway. |
 

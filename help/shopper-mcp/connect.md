@@ -55,7 +55,7 @@ If you use Shopper MCP Server with [!DNL Adobe Brand Concierge], website, store,
 | `X-Api-Key` | Public Commerce Services Connector API key for the production or sandbox environment. | [!DNL Adobe Commerce] on cloud infrastructure or on-premises only |
 | `X-Magento-Admin-Endpoint` | Commerce GraphQL URL, typically the store base URL plus `/graphql`. Routes cart and checkout requests to the Commerce backend. | [!DNL Adobe Commerce] on cloud infrastructure or on-premises only |
 | `X-Customer-Group` | Customer group ID. Defaults to `0` if omitted. | Optional |
-| `X-Agent-ID`, `X-Agent-Key`, `X-Session-Id`, `X-Mcp-Registry` | Agent credentials, shopper session, and registry lookup for custom tools that need a signed-in shopper. See [Set up an AI agent for shopper authentication](authentication/aco-agent.md#headers). | [!DNL Adobe Commerce Optimizer] shopper authentication only |
+| `X-Agent-ID`, `X-Agent-Key`, `X-Session-Id`, `X-Mcp-Registry` | Agent credentials, shopper session, and registry lookup. `X-Mcp-Registry: true` is required to load the merchant's custom tools. See [Set up an AI agent for shopper authentication](authentication/aco-agent.md#headers). | [!DNL Adobe Commerce Optimizer] shopper authentication only |
 
 >[!WARNING]
 >
