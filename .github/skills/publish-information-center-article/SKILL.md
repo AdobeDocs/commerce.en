@@ -44,7 +44,7 @@ The numbering follows the submitted process; there is no step 7.
 1. Inspect existing Insights and guidance banners for dimensions, palette, composition, and article markup.
 1. Generate an original banner inspired by the submitted article. A self-contained SVG is suitable when it matches existing patterns.
 1. Store it in `help/information-center/assets/guidance-and-insights/` with a descriptive filename and reference it from the article.
-1. Copy supplied article figures into the same assets folder without altering the originals. Rename copies based on their contents, using lowercase hyphenated names, and update every article reference. Verify that copies remain byte-identical unless an asset correction was explicitly approved.
+1. Copy supplied article figures into the same assets folder without altering the originals. Rename copies based on their contents, using lowercase hyphenated names, and update every article reference. Verify byte-identical copies before committing. If an existing repository hook losslessly optimizes them, verify identical dimensions and decoded pixels afterward; ask before accepting any visual change.
 1. Add descriptive alt text. Keep assets within Experience League size limits, avoid external dependencies or executable SVG content, and retain editable source when applicable.
 1. Render and inspect the banner for legibility, clipping, contrast, and consistency. Do not claim visual validation if only source or XML checks were possible.
 1. Ask about uncertain branding, imagery, permissions, or text treatment.
@@ -87,6 +87,7 @@ Distinguish publication blockers from advisory style findings. Report stylistic 
 1. Verify that the scoped article changes are ready and that unrelated work is excluded.
 1. Stage only the article, overview, TOC, approved assets, and the publication skill if it was created or updated for this task.
 1. Commit with the article ticket ID and a descriptive message. Include the required coauthor trailer.
+1. Allow existing repository hooks to finish. Inspect their results and revalidate any transformed assets before continuing.
 
 ### Step 9: Review committed changes
 

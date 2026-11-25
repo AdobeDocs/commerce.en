@@ -63,9 +63,8 @@ Conversational AI changes this dynamic. Shoppers can describe their desired outc
 
 Consider how this manifests across different industries:
 
-Each query combines multiple dimensions of intent: functional requirements, intended use, environmental conditions, personal preferences, and commercial constraints.
-
-The shopper no longer needs to understand the product catalog to discover the right product. Instead, the AI assistant needs to understand the product catalog to serve the shopper.
+- Each query combines multiple dimensions of intent: functional requirements, intended use, environmental conditions, personal preferences, and commercial constraints.
+- The shopper no longer needs to understand the product catalog to discover the right product. Instead, the AI assistant needs to understand the product catalog to serve the shopper.
 
 This shifts a significant part of product evaluation from the shopper to the AI assistant.
 
