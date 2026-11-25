@@ -24,6 +24,7 @@ topic_v2:
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
 ---
+
 # Product discovery on AI surfaces
 
 ![Product catalog facts and shopper-focused narratives connect PDP enrichment and catalog enrichment to AI-assisted discovery](../../assets/guidance-and-insights/agentic-commerce-product-discovery-hero.svg "Product discovery on AI surfaces"){width="800"}
@@ -33,8 +34,6 @@ topic_v2:
    <td valign="middle" style="vertical-align: middle;"><img alt="Portrait of Alex Jose" src="../../assets/guidance-and-insights/alex-jose-profile-pic.png" width="96"><br><strong>Alex Jose</strong><br><em>Senior Product Manager</em></td>
 </tr>
 </table>
-
-*How can commerce businesses turn their product catalog data into strategic assets for AI-driven discovery and customer acquisition?*
 
 Imagine a shopper looking for a new sofa. Rather than visiting multiple furniture websites, navigating categories, and comparing product specifications, they ask an AI assistant:
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" role="img" aria-labelledby="title description">
   <title id="title">Product discovery on AI surfaces</title>
-  <desc id="description">Accessible product facts and shopper-focused narratives connect a commerce catalog to AI-assisted product discovery.</desc>
+  <desc id="description">Turn product catalog data into strategic assets for AI-driven discovery and customer acquisition through accessible product facts and shopper-focused narratives.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop stop-color="#1b1b1b"/>
@@ -20,7 +20,11 @@
       <text x="100" y="360">Product discovery</text>
       <text x="100" y="432" fill="#ff5a4d">on AI surfaces</text>
     </g>
-    <text x="100" y="510" fill="#d5d5d5" font-size="27">Connect your catalog to shopper intent</text>
+    <g fill="#d5d5d5" font-size="27">
+      <text x="100" y="510">Turn product catalog data into strategic assets</text>
+      <text x="100" y="550">for AI-driven discovery</text>
+      <text x="100" y="590">and customer acquisition</text>
+    </g>
     <g fill="none" stroke="#ff6b5e" stroke-width="4">
       <path d="M1190 208V268M990 380V434M1390 380V434M990 546V606H1390V546"/>
     </g>
