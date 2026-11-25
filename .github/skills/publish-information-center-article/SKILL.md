@@ -33,9 +33,10 @@ argument-hint: "Jira article ticket URL or key, and optional epic key"
 
 ### Step 2: Update the overview and TOC
 
-1. Add a descriptive article link and a source-grounded summary to `help/information-center/guidance-and-insights/overview.md`.
+1. Add a descriptive article link and a source-grounded summary to the **Start exploring** article index in `help/information-center/guidance-and-insights/overview.md`. Preserve the heading and every existing article entry and summary; do not replace the index or remove entries unless the user explicitly approves.
 1. Add the article under Insights and guidance in `help/information-center/TOC.md`, following the existing syntax, indentation, and ordering.
 1. Preserve existing section IDs and entries. Confirm the article is listed only once across TOCs and has no broken local links.
+1. Compare the overview index with the base branch: all existing entries must remain, and the new article must appear exactly once. Verify the pushed branch also contains the complete index. Distinguish the unpublished PR version from the live page; the new entry will not appear in production until the publication changes are merged and deployed.
 1. Ask before adding a new top-level navigation section, which requires information architecture review.
 
 ### Step 3: Generate and add the banner
