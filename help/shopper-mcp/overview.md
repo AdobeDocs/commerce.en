@@ -74,8 +74,8 @@ The following video shows a demo shopping assistant that uses Shopper MCP Server
 
 1. Review the [prerequisites](prerequisites.md) for your deployment.
 1. If you use [!DNL Adobe Commerce] on cloud infrastructure or on-premises without [!DNL Catalog Service], [install the Shopper MCP Catalog enablement module](install-enablement-module.md).
-1. If agents need the shopper's cart, orders, or account, set up shopper authentication:
-   - For [!DNL Adobe Commerce], [set up shopper authentication](authentication.md). On cloud infrastructure or on-premises, first [install the Shopper MCP Authentication enablement module](authentication/install-module.md).
+1. If agents need to act as a signed-in shopper, for example for checkout or custom tools, set up shopper authentication. Cart and product discovery tools do not require it.
+   - For [!DNL Adobe Commerce], [set up shopper authentication](authentication.md). On cloud infrastructure or on-premises, you must first [install the Shopper MCP Authentication enablement module](authentication/install-module.md).
    - For [!DNL Adobe Commerce Optimizer], [set up shopper authentication for custom tools](authentication/aco-merchant.md), then [set up your AI agent](authentication/aco-agent.md).
 1. [Connect to Shopper MCP Server](connect.md) and verify the connection.
 1. Optionally, [create custom tools](custom-tools/create-server.md) for business-specific functionality.
