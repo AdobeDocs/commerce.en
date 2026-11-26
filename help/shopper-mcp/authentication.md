@@ -28,7 +28,7 @@ The flow uses the OAuth 2.0 authorization code grant with PKCE (Proof Key for Co
 
 - Complete the [prerequisites](prerequisites.md) for your deployment.
 - Make sure that your storefront and your [!DNL Adobe Commerce] instance are served over HTTPS.
-- [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."} [Install the Shopper MCP enablement module](authentication/install-module.md).
+- [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."} [Install the Shopper MCP Authentication enablement module](authentication/install-module.md).
 
 ## Step 1: Register an OAuth 2.0 client {#register-client}
 

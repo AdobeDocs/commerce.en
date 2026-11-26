@@ -49,11 +49,11 @@ An MCP client sends JSON-RPC 2.0 requests over HTTP to the Shopper MCP Server en
 | [Product discovery](tools-reference.md#product-discovery) | Generally available | Generally available | Generally available |
 | [Cart management](tools-reference.md#cart-management) | Generally available | Generally available | Not available. Use third-party services. |
 | [Checkout](tools-reference.md#checkout) | [Early access](early-access.md) | [Early access](early-access.md) | Not available. Use third-party services. |
-| [Custom tools](custom-tools/create-server.md) | [Early access](early-access.md) | [Early access](early-access.md) | [Early access](early-access.md), with [shopper authentication](authentication/aco-merchant.md) |
+| [Custom tools](custom-tools/create-server.md) | [Early access](early-access.md) | [Early access](early-access.md) | Planned |
 
 Tool availability also depends on feature enablement and tenant configuration. The live `tools/list` response for your connection is authoritative. For early access capabilities, regional availability, and how to request an invitation, see [Early access](early-access.md).
 
-<!-- TBD (SME): Confirm that Adobe Commerce Optimizer custom tools are in early access (not generally available) before publishing. -->
+<!-- TBD (SME): Confirm current Adobe Commerce Optimizer support for custom tools with Codrina before publishing. -->
 
 ## Use cases {#use-cases}
 
@@ -73,8 +73,8 @@ The following video shows a demo shopping assistant that uses Shopper MCP Server
 ## Get started {#get-started}
 
 1. Review the [prerequisites](prerequisites.md) for your deployment.
-1. If you use [!DNL Adobe Commerce] on cloud infrastructure or on-premises without [!DNL Catalog Service], [install the MCP enablement module](install-enablement-module.md).
-1. If agents need the shopper's cart, orders, or account, [set up shopper authentication](authentication.md). On [!DNL Adobe Commerce] on cloud infrastructure or on-premises, first [install the Shopper MCP enablement module](authentication/install-module.md). On [!DNL Adobe Commerce Optimizer], [set up shopper authentication for custom tools](authentication/aco-merchant.md).
+1. If you use [!DNL Adobe Commerce] on cloud infrastructure or on-premises without [!DNL Catalog Service], [install the Shopper MCP Catalog enablement module](install-enablement-module.md).
+1. If agents need the shopper's cart, orders, or account, [set up shopper authentication](authentication.md). On [!DNL Adobe Commerce] on cloud infrastructure or on-premises, first [install the Shopper MCP Authentication enablement module](authentication/install-module.md).
 1. [Connect to Shopper MCP Server](connect.md) and verify the connection.
 1. Optionally, [create custom tools](custom-tools/create-server.md) for business-specific functionality.
 

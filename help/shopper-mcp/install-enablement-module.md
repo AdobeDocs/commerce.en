@@ -1,14 +1,14 @@
 ---
-title: Install the MCP Enablement Module
-description: Install the MCP enablement module on [!DNL Adobe Commerce] on cloud infrastructure or on-premises to export catalog data for Shopper MCP Server.
+title: Install the Shopper MCP Catalog Enablement Module
+description: Install the Shopper MCP Catalog enablement module on [!DNL Adobe Commerce] on cloud infrastructure or on-premises to export catalog data for Shopper MCP Server.
 role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
 ---
 
-# Install the MCP enablement module
+# Install the Shopper MCP Catalog enablement module
 
-The MCP enablement module is an optional way for [!DNL Adobe Commerce] on cloud infrastructure or on-premises to make catalog data available to Shopper MCP Server. It exports catalog data from your Commerce instance to [!DNL Adobe Commerce] SaaS services. If you already use [!DNL Catalog Service], you do not need this module.
+The Shopper MCP Catalog enablement module is an optional way for [!DNL Adobe Commerce] on cloud infrastructure or on-premises to make catalog data available to Shopper MCP Server. It exports catalog data from your Commerce instance to [!DNL Adobe Commerce] SaaS services. If you already use [!DNL Catalog Service], you do not need this module.
 
 The module provides catalog data only. It does not enable [!DNL Live Search] or [!DNL Product Recommendations]. See [Enable services for your use cases](prerequisites.md#services).
 
