@@ -39,7 +39,7 @@ Before you start, [prepare your catalog data](prepare-catalog-data.md).
 
 ## Verify ingestion {#verify-ingestion}
 
-1. In [!DNL Adobe Commerce Optimizer], go to **[!UICONTROL Setup]** > **[!UICONTROL Data sync]**.
+1. In [!DNL Adobe Commerce Optimizer], go to **[!UICONTROL Store setup]** > **[!UICONTROL Data Sync]**.
 1. Select the catalog source (locale) that you sent.
 1. Check the total number of products and the products received recently.
 1. Search for a SKU and open its JSON data to confirm that the fields and attributes arrived as expected.

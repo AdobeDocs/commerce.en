@@ -33,7 +33,7 @@ The integration provides two types of optimization. For details, see the [Enrich
 | | Product catalog enrichment | Product detail page (PDP) enrichment |
 | --- | --- | --- |
 | What changes | Product names and descriptions | An AI-facing version of the product page with structured product data |
-| Who sees it | Everyone, on every channel that uses your catalog | AI agents only. Shoppers see your pages unchanged. |
+| Who sees it | Everyone, on every channel that uses your catalog | AI agents only. Shoppers do not see changes to your pages. |
 | How it is delivered | Written to your catalog (see the table below) | [Optimize at Edge](https://experienceleague.adobe.com/en/docs/brand-visibility/using/resources/optimize-at-edge/overview), at the content delivery network (CDN) edge |
 
 ## Supported catalog sources {#supported-sources}
