@@ -2,7 +2,6 @@
 title: 'Agentic Commerce in 2027: Five Priorities for Commerce Leaders'
 description: Forward guidance for brands preparing for AI-assisted shopping, covering data readiness, discoverability, infrastructure, measurement, and experimentation.
 role: Leader
-recommendations: noCatalog
 autotag-review: '2026-11-13T23:51:37.941Z'
 TQID: 'https://experienceleague.adobe.com/CpeVDHdshsRznMyA0kj851-vvNbrPGbgdW2ZFMc8KlA'
 product_v2:
