@@ -17,18 +17,6 @@ Product discovery and cart management are generally available and do not require
 | [Checkout and payment](tools-reference.md#checkout) | Guest checkout tools, including shipping, billing, and payment method selection, order placement, and guest order lookup | [!DNL Adobe Commerce] on cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service] |
 | [Custom tools](custom-tools/create-server.md) | Your own tools, built on [!DNL Adobe App Builder] and registered with Shopper MCP Server. Use custom tools to add business-specific functionality or to bring in APIs from other providers, such as a third-party search service. | [!DNL Adobe Commerce] on cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service]. Support for [!DNL Adobe Commerce Optimizer] is planned. |
 
-<!-- TBD (SME): Confirm current Adobe Commerce Optimizer support for custom tools with Codrina. The previous draft said "planned for the first half of 2027," which might come from an outdated wiki page. -->
-
-## Regional availability {#regions}
-
-Early access capabilities have the following regional availability:
-
-| Deployment | Supported regions | Other regions |
-| --- | --- | --- |
-| [!DNL Adobe Commerce as a Cloud Service] | North America (NA) and European Union (EU) | Support is planned |
-| [!DNL Adobe Commerce Optimizer] | North America (NA) and European Union (EU) | Support is planned |
-| [!DNL Adobe Commerce] on cloud infrastructure or on-premises | North America (NA) | Support is planned |
-
 ## Request early access {#request}
 
 To request an invitation, send an email to [commerceeap@adobe.com](mailto:commerceeap@adobe.com) that includes:

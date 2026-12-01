@@ -51,9 +51,17 @@ An MCP client sends JSON-RPC 2.0 requests over HTTP to the Shopper MCP Server en
 | [Checkout](tools-reference.md#checkout) | [Early access](early-access.md) | [Early access](early-access.md) | Not available. Use third-party services. |
 | [Custom tools](custom-tools/create-server.md) | [Early access](early-access.md) | [Early access](early-access.md) | Planned |
 
-Tool availability also depends on feature enablement and tenant configuration. The live `tools/list` response for your connection is authoritative. For early access capabilities, regional availability, and how to request an invitation, see [Early access](early-access.md).
+Tool availability also depends on feature enablement and tenant configuration. The live `tools/list` response for your connection is authoritative. For early access capabilities and how to request an invitation, see [Early access](early-access.md).
 
-<!-- TBD (SME): Confirm current Adobe Commerce Optimizer support for custom tools with Codrina before publishing. -->
+## Regional availability {#regions}
+
+Shopper MCP Server has the following regional availability:
+
+| Deployment | Supported regions | Other regions |
+| --- | --- | --- |
+| [!DNL Adobe Commerce as a Cloud Service] | North America (NA) and European Union (EU) | Coming soon |
+| [!DNL Adobe Commerce Optimizer] | North America (NA) and European Union (EU) | Coming soon |
+| [!DNL Adobe Commerce] on cloud infrastructure or on-premises | North America (NA) | Not applicable |
 
 ## Use cases {#use-cases}
 
