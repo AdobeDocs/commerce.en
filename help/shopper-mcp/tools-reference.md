@@ -42,7 +42,7 @@ For tenants with an OAuth 2.0 client in the MCP Registry, send `X-Agent-ID`, `X-
 | `update_cart_items` | Change quantities of existing cart items. A quantity of `0` removes the item. | Requires the shopper token. |
 | `merge_guest_cart` | Move a guest cart into the shopper's cart after the shopper logs in. If the shopper's active cart is empty, the guest cart is assigned to the shopper and keeps its checkout state (merge_strategy: "assigned"); otherwise the guest items are merged into the shopper's cart and the guest cart is deactivated (merge_strategy: "merged"). | Requires the shopper token. |
 
-## Checkout {#checkout}
+## Checkout and payment {#checkout}
 
 Checkout and payment tools are in [early access](early-access.md).
 
