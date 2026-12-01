@@ -80,11 +80,11 @@ Learn more in [Commerce Admin in Adobe Unified Experience](https://experiencelea
 
 ## December 2026 - release #1 {#latest}
 
-[!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."}
+<!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
 
-<!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
+[!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."}
 
-The following items will be released to Production environments on December 2, 2026.
+The following items were released to Production environments on December 2, 2026.
 
 >[!BEGINSHADEBOX]
 
@@ -94,7 +94,7 @@ The [`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/r
 
 ### Nominate inventory sources through REST
 
-The following new admin REST endpoints provide source nomination and availability features: <!-- ACCS-1884 -->
+The following new admin REST endpoints provide [source nomination](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/inventory-source-nomination) and availability features: <!-- ACCS-1884 -->
 
 * `GET /V1/carts/:cartId/nominated-sources` and `PUT /V1/carts/:cartId/nominated-sources` read and set the inventory source nominated for each cart item.
 * `GET /V1/inventory/source-availability` returns per-source availability for a store.
@@ -122,7 +122,7 @@ You can now exclude individual cart items from cart price rule discounts by sett
 
 ### Retrieve customer wish lists
 
-The following new REST endpoints let you retrieve customer wish lists: <!-- ACCS-2330 -->
+The following new REST endpoints let you retrieve [customer wish lists](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/customer-wishlists): <!-- ACCS-2330 -->
 
 * `GET /V1/customers/:customerId/wishlists` returns the customer's wish lists.
 * `GET /V1/customers/:customerId/wishlists/:wishlistId/items` returns the items in a wish list with their saved product options.
@@ -135,9 +135,9 @@ Custom fees returned by the `plugin.magento.out_of_process_totals_collector.api.
 
 The **[!UICONTROL Events List]** ([!UICONTROL System] > [!UICONTROL Events] > [!UICONTROL Events List]) and **[!UICONTROL Webhooks List]** ([!UICONTROL System] > [!UICONTROL Webhooks] > [!UICONTROL Webhooks List]) pages in the [!DNL Commerce Admin] have a redesigned, searchable layout. You can search by module, event, or webhook name, select an item to view its payload schema (field names and types) in a pane next to the list, and copy the schema as JSON. <!-- CEXT-6999 -->
 
-### Apply company settings during storefront registration
+### Apply company address book settings during storefront registration
 
-The `createCompany` GraphQL mutation now accepts an optional `config` input that applies company address book settings (`address_book_enabled` and `custom_shipping_address_enabled`) when the company is created. <!-- USF-4527 -->
+The [`createCompany` GraphQL mutation](https://developer.adobe.com/commerce/webapi/graphql/schema/b2b/company/mutations/create#create-a-company-with-address-book-settings) now accepts an optional `config` input that applies company address book settings (`address_book_enabled` and `custom_shipping_address_enabled`) when the company is created. <!-- USF-4527 -->
 
 This option is disabled by default. To enable it, navigate to [!UICONTROL Stores] > [!UICONTROL Settings] > [!UICONTROL Configuration] > [!UICONTROL Customers] > [!UICONTROL Company Configuration] > [!UICONTROL General] and set **[!UICONTROL Allow Company Configuration on Storefront Registration]** to **Yes**. This field appears only when **[!UICONTROL Allow Company Registration from the Storefront]** is set to **Yes**.
 
