@@ -21,9 +21,13 @@ Product discovery and cart management are generally available and do not require
 
 ## Regional availability {#regions}
 
-For [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer], early access capabilities are initially available in North America and the European Union. Support for other regions is planned.
+Early access capabilities have the following regional availability:
 
-<!-- TBD (SME): Confirm whether a regional limit applies to Adobe Commerce on cloud infrastructure or on-premises, and whether the limit applies only to early access capabilities or to all Shopper MCP Server tools on these products. -->
+| Deployment | Supported regions | Other regions |
+| --- | --- | --- |
+| [!DNL Adobe Commerce as a Cloud Service] | North America (NA) and European Union (EU) | Support is planned |
+| [!DNL Adobe Commerce Optimizer] | North America (NA) and European Union (EU) | Support is planned |
+| [!DNL Adobe Commerce] on cloud infrastructure or on-premises | North America (NA) | Support is planned |
 
 ## Request early access {#request}
 

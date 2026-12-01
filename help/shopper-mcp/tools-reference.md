@@ -8,7 +8,7 @@ recommendations: noCatalog
 
 # Tools reference
 
-Shopper MCP Server provides tools for product discovery, cart management, and checkout. Which tools are available depends on your deployment. See [Availability by deployment](overview.md#availability). The live `tools/list` response for your connection is authoritative.
+Shopper MCP Server provides tools for product discovery, cart management, checkout, and payments. Which tools are available depends on your deployment. See [Availability by deployment](overview.md#availability). The live `tools/list` response for your connection is authoritative.
 
 ## Product discovery {#product-discovery}
 
@@ -25,9 +25,9 @@ Shopper MCP Server provides tools for product discovery, cart management, and ch
 
 ## Cart management {#cart-management}
 
-Cart tools that act on a customer's cart (and the order tools for a signed-in customer) need the shopper's token. Pass it in `auth_token` or the `Authorization: Bearer` header. Guest cart flows do not need one. A rejected token returns error `shopper_token_invalid`.
+Cart tools that act on a signed-in shopper's cart require shopper authentication. Guest cart flows do not require authentication.
 
-For tenants with an OAuth2 client in the MCP Registry, send `X-Agent-ID`, `X-Agent-Key` and `X-Session-Id` instead and the MCP obtains the token. It may return:
+For tenants with an OAuth 2.0 client in the MCP Registry, send `X-Agent-ID`, `X-Agent-Key`, and `X-Session-Id` instead and the MCP obtains the token. See the [full list](./authentication/aco-agent.md#step-2-send-agent-credentials-and-a-shopper-session) of required headers. The MCP may return:
 
 - `auth_required`: open `authorizationUrl` and retry after the webhook confirms login
 - `session_id_required`
@@ -40,7 +40,7 @@ For tenants with an OAuth2 client in the MCP Registry, send `X-Agent-ID`, `X-Age
 | `get_cart` | Retrieve cart contents, item details, and totals. | Requires the cart ID. |
 | `remove_from_cart` | Remove a cart item by its item UID. | Requires the cart ID and item UID. |
 | `update_cart_items` | Change quantities of existing cart items. A quantity of `0` removes the item. | Requires the shopper token. |
-| `merge_guest_cart` | Move a guest cart into the logged-in customer's cart after the shopper logs in. If the customer's active cart is empty, the guest cart is assigned to the customer and keeps its checkout state (merge_strategy: "assigned"); otherwise the guest items are merged into the customer's cart and the guest cart is deactivated (merge_strategy: "merged"). | Requires the shopper token. |
+| `merge_guest_cart` | Move a guest cart into the shopper's cart after the shopper logs in. If the shopper's active cart is empty, the guest cart is assigned to the shopper and keeps its checkout state (merge_strategy: "assigned"); otherwise the guest items are merged into the shopper's cart and the guest cart is deactivated (merge_strategy: "merged"). | Requires the shopper token. |
 
 ## Checkout {#checkout}
 
