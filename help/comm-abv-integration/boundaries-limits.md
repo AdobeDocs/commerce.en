@@ -12,7 +12,7 @@ Use this page to understand what the [!DNL Adobe Brand Visibility] integration a
 
 | Catalog source | Adobe handles | Your team handles |
 | --- | --- | --- |
-| [!DNL Adobe Commerce] on cloud infrastructure or on-premises | Applies approved catalog enrichment to product fields. | Resolving conflicts with other ingestion processes. See [Catalog overrides and ingestion](enrich-products/enrich-product-catalog.md#overrides-ingestion). |
+| [!DNL Adobe Commerce] on cloud infrastructure or on-premises, or [!DNL Adobe Commerce as a Cloud Service] | Applies approved catalog enrichment to product fields. | Resolving conflicts with other ingestion processes. See [Catalog overrides and ingestion](enrich-products/enrich-product-catalog.md#overrides-ingestion). |
 | [!DNL Adobe Commerce Optimizer] | Stores approved catalog enrichment as a layer. The base catalog is unchanged. | Configuring catalog views that include the [!DNL Adobe Brand Visibility] layer. |
 | Third-party commerce platform | Stores approved catalog enrichment in [!DNL Adobe Commerce Optimizer] and emits update events. Adobe never writes directly to your platform. | Ingesting the catalog into [!DNL Adobe Commerce Optimizer], and building the sync-back integration that decides what is written, when, and to which fields. |
 

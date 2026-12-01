@@ -8,7 +8,7 @@ recommendations: noCatalog
 
 Add a store view in [!DNL Adobe Brand Visibility], then work with your Technical Account Manager to connect your [!DNL Adobe Commerce Optimizer] tenant. Approved catalog enrichment is stored in [!DNL Adobe Commerce Optimizer] as a layer named [!DNL Adobe Brand Visibility]. Your base catalog is unchanged.
 
->[!NOTE]
+>[!IMPORTANT]
 >
 >If your catalog comes from a third-party commerce platform, this is the final step of the [third-party setup](third-party/overview.md#implementation-lifecycle). Complete [Step 1: Ingest the catalog](third-party/ingest-catalog.md) and [Step 2: Sync enriched data back](third-party/sync-back.md) first.
 

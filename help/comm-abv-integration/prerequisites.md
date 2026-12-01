@@ -20,7 +20,7 @@ Confirm these requirements before you connect a catalog. For access to the comme
 
 | Catalog source | Additional requirements |
 | --- | --- |
-| [!DNL Adobe Commerce] on cloud infrastructure or on-premises | Required Commerce services and catalog connectivity are enabled and healthy. A Commerce administrator can provide the environment ID, website, store, and store view codes, and an API key. |
+| [!DNL Adobe Commerce] on cloud infrastructure or on-premises, or [!DNL Adobe Commerce as a Cloud Service] | Required Commerce services and catalog connectivity are enabled and healthy. A Commerce administrator can provide the environment ID, website, store, and store view codes, and an API key. |
 | [!DNL Adobe Commerce Optimizer] | The catalog is available and synchronized in [!DNL Adobe Commerce Optimizer]. Your Technical Account Manager is available to complete the tenant connection. |
 | Third-party commerce platform | An [!DNL Adobe Commerce Optimizer] tenant, an [!DNL Adobe Developer Console] project, and the required API services. See [third-party prerequisites](connect-to-abv/third-party/overview.md#prerequisites). |
 

@@ -42,11 +42,9 @@ How approved **catalog** enrichment reaches your catalog depends on where your c
 
 | Catalog source | Where approved catalog enrichment goes | Connection guide |
 | --- | --- | --- |
-| [!DNL Adobe Commerce] on cloud infrastructure or on-premises | Applied to product fields in the [!DNL Adobe Commerce] catalog. Admin users can override the enriched values. | [Connect an [!DNL Adobe Commerce] catalog](connect-to-abv/cloud-on-prem.md) |
+| [!DNL Adobe Commerce] on cloud infrastructure or on-premises, or [!DNL Adobe Commerce as a Cloud Service] | Applied to product fields in the [!DNL Adobe Commerce] catalog. Admin users can override the enriched values. | [Connect an [!DNL Adobe Commerce] catalog](connect-to-abv/cloud-on-prem.md) |
 | [!DNL Adobe Commerce Optimizer] (including headless) | Stored in [!DNL Adobe Commerce Optimizer] as a catalog layer named [!DNL Adobe Brand Visibility]. The base catalog is unchanged. | [Connect an [!DNL Adobe Commerce Optimizer] catalog](connect-to-abv/optimizer.md) |
 | Third-party commerce platform, such as [!DNL Salesforce B2C Commerce] or [!DNL SAP Commerce] | Stored in [!DNL Adobe Commerce Optimizer] as a layer. Your sync-back integration retrieves the values and writes them to your platform. | [How third-party integration works](connect-to-abv/third-party/overview.md) |
-
-<!-- TBD (SME): Adobe Commerce as a Cloud Service was listed as supported in the previous draft. Confirm whether it is supported and which connection path it uses, then add a row. -->
 
 ## How data flows {#data-flow}
 
@@ -54,7 +52,7 @@ How approved **catalog** enrichment reaches your catalog depends on where your c
 
 | Direction | What moves |
 | --- | --- |
-| **Catalog to [!DNL Adobe Brand Visibility]** | Your connected catalog provides product and URL data that [!DNL Adobe Brand Visibility] uses to generate opportunities and suggestions. |
+| **External catalog to [!DNL Adobe Brand Visibility]** | Your connected catalog provides product and URL data that [!DNL Adobe Brand Visibility] uses to generate opportunities and suggestions. |
 | **[!DNL Adobe Brand Visibility] to catalog and storefront** | Approved catalog enrichment is written as described in [Supported catalog sources](#supported-sources). Approved PDP enrichment is delivered to AI agents at the storefront through Optimize at Edge. |
 
 ## Get started {#get-started}

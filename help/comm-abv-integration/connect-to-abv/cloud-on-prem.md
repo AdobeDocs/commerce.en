@@ -1,12 +1,16 @@
 ---
 title: Connect an [!DNL Adobe Commerce] Catalog to [!DNL Adobe Brand Visibility]
-description: Connect an Adobe Commerce on cloud infrastructure or on-premises catalog to [!DNL Adobe Brand Visibility] before reviewing opportunities or deploying updates.
+description: Connect an Adobe Commerce catalog on cloud infrastructure, on-premises, or Adobe Commerce as a Cloud Service to [!DNL Adobe Brand Visibility] before you review opportunities.
 role: Admin, User
 recommendations: noCatalog
 ---
 # Connect an [!DNL Adobe Commerce] catalog to [!DNL Adobe Brand Visibility]
 
-Configure a store view connection so [!DNL Adobe Brand Visibility] can access your [!DNL Adobe Commerce] on cloud infrastructure or on-premises catalog. Approved catalog enrichment is applied to product fields in this catalog.
+Configure a store view connection so [!DNL Adobe Brand Visibility] can access your [!DNL Adobe Commerce] catalog. Approved catalog enrichment is applied to product fields in this catalog.
+
+These steps are the same for [!DNL Adobe Commerce] on cloud infrastructure or on-premises and for [!DNL Adobe Commerce as a Cloud Service].
+
+<!-- TBD (SME): Confirm which values Adobe Commerce as a Cloud Service users enter for Environment ID (for example, the tenant ID), API Key, Host Name, and Adobe Commerce Endpoint, and where they find them. -->
 
 <!-- TBD (SME): The previous draft of this page said approved catalog enrichments are "stored in Adobe Commerce Optimizer as a layer" for this source. Other pages say they are applied to the Commerce catalog. Confirm which is correct. -->
 

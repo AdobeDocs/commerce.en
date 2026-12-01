@@ -16,7 +16,7 @@ Before you start, [prepare your catalog data](prepare-catalog-data.md).
 
 | Your platform | Approach |
 | --- | --- |
-| [!DNL Salesforce B2C Commerce] | Use the [!DNL Adobe Commerce Optimizer] SFCC Starter Kit and the [!DNL Adobe Commerce Optimizer] SFCC cartridge, both available on GitHub. |
+| [!DNL Salesforce B2C Commerce] | Use the [!DNL Adobe Commerce Optimizer] SFCC Starter Kit ([Github](https://github.com/adobe-commerce/aco-sfcc-starter-kit)) and the [!DNL Adobe Commerce Optimizer] SFCC cartridge ([Github](https://github.com/adobe-commerce/aco-sfcc-cartridges)), both available on GitHub. |
 | [!DNL SAP Commerce] | A prebuilt connector is planned for early December 2026. |
 | Any other platform | Build your own ingestion application in App Builder with the [!DNL Adobe Commerce Optimizer] SDK. Use the SFCC Starter Kit as a reference. |
 

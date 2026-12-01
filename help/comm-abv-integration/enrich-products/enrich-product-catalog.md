@@ -30,7 +30,7 @@ To review and deploy suggestions, see [Enrich product catalog](https://experienc
 
 | Catalog source | Result |
 | --- | --- |
-| [!DNL Adobe Commerce] on cloud infrastructure or on-premises | The enriched name and description are applied to the product in the [!DNL Adobe Commerce] catalog. |
+| [!DNL Adobe Commerce] on cloud infrastructure or on-premises, or [!DNL Adobe Commerce as a Cloud Service] | The enriched name and description are applied to the product in the [!DNL Adobe Commerce] catalog. |
 | [!DNL Adobe Commerce Optimizer] | The enriched values are stored in the [!DNL Adobe Brand Visibility] layer. The base catalog is unchanged. |
 | Third-party commerce platform | The enriched values are stored in the [!DNL Adobe Brand Visibility] layer in [!DNL Adobe Commerce Optimizer]. Your [sync-back integration](../connect-to-abv/third-party/sync-back.md) writes them to your platform. |
 
@@ -38,7 +38,9 @@ To review and deploy suggestions, see [Enrich product catalog](https://experienc
 
 After you deploy an enrichment in [!DNL Adobe Brand Visibility], verify the product in your catalog.
 
-### [!DNL Adobe Commerce] on cloud infrastructure or on-premises {#verify-commerce}
+### [!DNL Adobe Commerce] catalog {#verify-commerce}
+
+These steps apply to [!DNL Adobe Commerce] on cloud infrastructure or on-premises and to [!DNL Adobe Commerce as a Cloud Service].
 
 1. Sign in to the [!DNL Adobe Commerce] Admin.
 1. Go to **[!UICONTROL Catalog]** > **[!UICONTROL Products]**.
@@ -77,7 +79,7 @@ Search for the SKU on your storefront and open its product detail page. Confirm 
 Roll back the enrichment in [!DNL Adobe Brand Visibility].
 
 - **[!DNL Adobe Commerce Optimizer] and third-party:** [!DNL Adobe Commerce Optimizer] removes the layer value, so the catalog view returns the original base value. For a third-party platform, your sync-back integration writes the original value back. See [Handle rollback](../connect-to-abv/third-party/sync-back.md#handle-rollback).
-- **[!DNL Adobe Commerce] on cloud infrastructure or on-premises:** <!-- TBD (SME): Describe what happens to the product fields in the Commerce catalog on rollback. -->
+- **[!DNL Adobe Commerce] on cloud infrastructure or on-premises, or [!DNL Adobe Commerce as a Cloud Service]:** <!-- TBD (SME): Describe what happens to the product fields in the Commerce catalog on rollback. -->
 
 ## Catalog overrides and ingestion {#overrides-ingestion}
 
