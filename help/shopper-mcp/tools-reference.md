@@ -25,18 +25,26 @@ Shopper MCP Server provides tools for product discovery, cart management, and ch
 
 ## Cart management {#cart-management}
 
+Cart tools that act on a customer's cart (and the order tools for a signed-in customer) need the shopper's token. Pass it in `auth_token` or the `Authorization: Bearer` header. Guest cart flows do not need one. A rejected token returns error `shopper_token_invalid`.
+
+For tenants with an OAuth2 client in the MCP Registry, send `X-Agent-ID`, `X-Agent-Key` and `X-Session-Id` instead and the MCP obtains the token. It may return:
+
+- `auth_required`: open `authorizationUrl` and retry after the webhook confirms login
+- `session_id_required`
+- `agent_auth_required`
+- `auth_unavailable`
+
 | Tool | Purpose | Dependency or note |
 | --- | --- | --- |
 | `add_to_cart` | Create a guest cart if needed, and add products. | Save the returned cart ID for later operations. |
 | `get_cart` | Retrieve cart contents, item details, and totals. | Requires the cart ID. |
 | `remove_from_cart` | Remove a cart item by its item UID. | Requires the cart ID and item UID. |
-| `update_cart_items` | Change quantities of existing cart items. A quantity of `0` removes the item. | Available on [!DNL Adobe Commerce] on cloud infrastructure or on-premises only. |
-
-<!-- TBD (SME): The previous draft said update_cart_items was "documented for" cloud or on-premises only. Confirm whether it is unavailable on Adobe Commerce as a Cloud Service or only undocumented. -->
+| `update_cart_items` | Change quantities of existing cart items. A quantity of `0` removes the item. | Requires the shopper token. |
+| `merge_guest_cart` | Move a guest cart into the logged-in customer's cart after the shopper logs in. If the customer's active cart is empty, the guest cart is assigned to the customer and keeps its checkout state (merge_strategy: "assigned"); otherwise the guest items are merged into the customer's cart and the guest cart is deactivated (merge_strategy: "merged"). | Requires the shopper token. |
 
 ## Checkout {#checkout}
 
-Checkout tools are in [early access](early-access.md).
+Checkout and payment tools are in [early access](early-access.md).
 
 | Tool | Purpose | Dependency or note |
 | --- | --- | --- |
@@ -46,11 +54,18 @@ Checkout tools are in [early access](early-access.md).
 | `set_shipping_method` | Select a shipping method. | Use a method returned by `get_available_shipping_methods`. |
 | `set_billing_address` | Set the billing address, or indicate that it matches the shipping address. | Required before you retrieve payment methods and place an order. |
 | `get_available_payment_methods` | Retrieve payment methods available for the cart. | Set the billing address first. |
-| `set_payment_method` | Select a payment method. | Use a method configured for the Commerce store. |
+| `get_payment_configuration` | List the [[!DNL Payment Services]](/help/payment-services/guide-overview.md) payment methods enabled for a storefront location, such as checkout or cart. Read-only. Does not need a cart. | Requires [!DNL Payment Services]. Call it before `create_payment_order` to confirm that a wallet method is enabled. If the response includes a `capability` value, the method is not enabled for that location. |
+| `create_payment_order` | Create a [!DNL Payment Services] ([!DNL PayPal]) order for the cart. | Requires [!DNL Payment Services]. Call it before `set_payment_method` for any wallet method ([!DNL Google Pay], [!DNL Apple Pay], or [!DNL PayPal] Smart Buttons). Not idempotent: each call creates a new [!DNL PayPal] order, so do not retry after a timeout or error until you confirm that the earlier call failed. |
+| `set_payment_method` | Select a payment method. | Use a method configured for the Commerce store. For a [!DNL Payment Services] wallet method, pass the `mp_order_id` and `id` returned by `create_payment_order`. |
+| `get_payment_order` | Retrieve the status of a [!DNL Payment Services] ([!DNL PayPal]) order. Read-only. | Requires [!DNL Payment Services]. Confirm that the status is `APPROVED` before you call `place_order`. If the status is still `CREATED`, the shopper has not confirmed the payment and `place_order` fails. |
 | `place_order` | Submit the cart as an order. | Irreversible. Requires cart items, a billing address, and a payment method. Unless the cart is virtual, also requires a shipping address and shipping method. |
 | `guest_order` | Retrieve guest order details by order number, email, and billing last name. | The details must match the order. |
+| `guest_order_by_token` | Retrieve guest order details by the order token that `place_order` returns. | Use it instead of `guest_order` when you have the token. It works on every Commerce version, while the lookup fields that `guest_order` needs differ between releases. |
+| `customer_orders` | Retrieve the signed-in customer's orders, newest first, or the full details of one order by order number. | Requires the shopper token. Use it instead of `guest_order` for registered customers, because guest order lookups do not return their orders. Returns orders from the connected store view only. |
 
-The payment tools select a payment method that is already configured for the Commerce store. For requirements beyond that, such as separate payment-processor integrations, contact your [!DNL Adobe Commerce] representative.
+<!-- TBD (SME): The place_order response example shows only order_number and order_date. Confirm that place_order returns the order token used by guest_order_by_token. Also confirm whether create_payment_order requires the shopper token for guest carts (the source says both "requires the shopper token" and "auth_token can be empty for guest carts"). -->
+
+The payment tools select a payment method that is already configured for the Commerce store. [!DNL Payment Services] wallet methods use additional tools. See [Call order for Payment Services wallet payments](#wallet-payments). For other payment-processor integrations, contact your [!DNL Adobe Commerce] representative.
 
 ### Call order for guest checkout {#guest-checkout}
 
@@ -65,6 +80,20 @@ The payment tools select a payment method that is already configured for the Com
 >[!CAUTION]
 >
 >`place_order` is irreversible. Always get the shopper's confirmation before you call it.
+
+### Call order for [!DNL Payment Services] wallet payments {#wallet-payments}
+
+For [!DNL Google Pay], [!DNL Apple Pay], and [!DNL PayPal] Smart Buttons, replace step 5 of the [guest checkout call order](#guest-checkout) with these steps:
+
+1. Confirm that the wallet method is enabled with `get_payment_configuration`.
+1. Create a [!DNL Payment Services] order with `create_payment_order`, and save the returned `id` and `mp_order_id`.
+1. Have the shopper confirm the payment in the wallet.
+1. Set the payment method with `set_payment_method`. Pass `mp_order_id` as `payments_order_id` and `id` as `paypal_order_id`.
+1. Confirm that the order status is `APPROVED` with `get_payment_order`.
+
+Then review the cart with the shopper and submit the order with `place_order`.
+
+<!-- TBD (SME): Confirm whether the shopper confirms the payment in the wallet before or after set_payment_method. -->
 
 ## Custom tools {#custom-tools}
 
