@@ -167,7 +167,7 @@ This distinction matters. AI systems should not have to rely entirelyon inferenc
 
 The objective is not to generate longer descriptions or add more keywords. It is to communicate meaningful relationships between product characteristics, benefits, and intended use.
 
-## Preparing your product catalog for AI-driven discovery with Adobe Commerce
+## A two pronged approach to AI-driven product discovery with Adobe Commerce
 
 An effective product discovery strategy requires both accessible product facts and meaningful product narratives.
 
