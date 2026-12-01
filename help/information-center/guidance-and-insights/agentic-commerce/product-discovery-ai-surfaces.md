@@ -35,6 +35,8 @@ topic_v2:
 </tr>
 </table>
 
+## Turn product catalog data into a strategic asset for AI discovery and customer acquisition
+
 Imagine a shopper looking for a new sofa. Rather than visiting multiple furniture websites, navigating categories, and comparing product specifications, they ask an AI assistant:
 
 >[!BEGINSHADEBOX]
@@ -171,7 +173,7 @@ An effective product discovery strategy requires both accessible product facts a
 
 Adobe Commerce addresses these complementary requirements through two native capabilities: Product Detail Page (PDP) Enrichment and Catalog Enrichment.
 
-![A three-panel infographic explains how blue PDP Enrichment improves product accessibility and orange Catalog Enrichment improves product understanding for AI-driven product discovery, with both approaches feeding an Adobe Commerce catalog. Blue and orange cards list product facts, attributes, variants, pricing, inventory, shopper-focused descriptions, benefits, and review updates; a bottom banner says accessible facts and meaningful narratives improve discovery.](../../assets/guidance-and-insights/agentic-commerce-product-discovery-enrichment.png){width="800" zoomable="yes"}
+![A three-panel infographic explains how blue PDP Enrichment improves product accessibility and orange Catalog Enrichment improves product understanding for AI-driven product discovery, with an Adobe Commerce catalog at the center. Blue and orange cards list product facts, attributes, variants, pricing, inventory, shopper-focused descriptions, benefits, and review updates; a bottom banner says accessible facts and meaningful narratives improve discovery.](../../assets/guidance-and-insights/agentic-commerce-product-discovery-enrichment.png){width="800" zoomable="yes"}
 
 *Figure 5. Two complementary approaches to AI-driven product discovery.*
 
