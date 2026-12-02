@@ -49,3 +49,4 @@ These guides walk through common implementation journeys that span multiple Adob
 - [Enable Adobe Commerce Optimizer](enable-aco.md)
 - [Provision sandbox environments](provision-sandbox.md)
 - [Integrate with Adobe Experience Platform](integrate-aep.md)
+- [Stop unwanted traffic with Advanced Security](advanced-security-overview.md)
