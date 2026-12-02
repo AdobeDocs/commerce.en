@@ -42,6 +42,7 @@ Ask your Commerce administrator to configure each service that your use cases ne
 | Catalog data: [[!DNL Catalog Service]](/help/catalog-service/overview.md) or the [Shopper MCP Catalog enablement module](#catalog-data) ([!DNL Adobe Commerce] on cloud infrastructure or on-premises). Included in [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer]. | Product, category, and variant data | All product discovery tools |
 | [[!DNL Live Search]](/help/live-search/overview.md) ([!DNL Adobe Commerce]) or [Product discovery](/help/optimizer/merchandising/rules/overview.md) ([!DNL Adobe Commerce Optimizer]) | Product search, search facets, and category search | `product_search`, `searchable_attributes`, `product_facets`, `search_categories`. See [Step 4](#live-search). |
 | [[!DNL Product Recommendations]](/help/product-recommendations/overview.md) ([!DNL Adobe Commerce]) or [Recommendations](/help/optimizer/merchandising/recommendations/overview.md) ([!DNL Adobe Commerce Optimizer]) | Product recommendations | `product_recommendations` |
+| [[!DNL Payment Services]](/help/payment-services/guide-overview.md) ([!DNL Adobe Commerce] on cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service]) | Wallet payments, such as [!DNL Google Pay] | `get_payment_configuration`, `create_payment_order`, `get_payment_order`. See [Payments integration](payments-integration.md). |
 
 ## Step 4: Set up search {#live-search}
 

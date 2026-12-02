@@ -49,7 +49,7 @@ Compatible agents can use the available tools to support these storefront scenar
 - **Find products.** Interpret a shopper's request, search the catalog, and refine results with filters or category context.
 - **Evaluate products.** Retrieve product details and configurable variants, summarize differences between products, and, if recommendations are configured, suggest related products.
 - **Manage a cart.** Add products to a guest cart, show contents and totals, change quantities, and remove items.
-- **Check out as a guest** ([early access](early-access.md)). Collect guest checkout details, offer shipping and payment options, and place the order after the shopper confirms. See [Call order for guest checkout](tools-reference.md#guest-checkout).
+- **Check out as a guest** ([early access](early-access.md)). Collect guest checkout details, offer shipping and payment options, and place the order after the shopper confirms. See [Call order for guest checkout](tools-reference.md#guest-checkout). To accept [!DNL Google Pay], see [Payments integration](payments-integration.md).
 - **Check out as a signed-in shopper** ([early access](early-access.md)). After the shopper signs in from the agent, use their cart, addresses, and account to check out, and look up their orders. See [Set up shopper authentication](authentication.md).
 
 For the tools and dependencies behind each scenario, see the [Tools reference](tools-reference.md).

@@ -21,6 +21,7 @@ role: Admin, Developer
       - [Set up shopper authentication for Adobe Commerce Optimizer](authentication/aco-merchant.md)
       - [Set up an AI agent for shopper authentication](authentication/aco-agent.md)
    - [Connect to Shopper MCP Server](connect.md)
+   - [Payments integration](payments-integration.md)
 - [Tools reference](tools-reference.md)
 - Custom tools {#custom-tools}
    - [Create a custom tools server](custom-tools/create-server.md)
