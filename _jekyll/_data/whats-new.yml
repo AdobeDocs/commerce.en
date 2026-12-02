@@ -2,8 +2,30 @@
 title: What's new
 description: This page contains the changes made in the last 60 days. Minor updates,
   such as copy editing, are excluded from this list.
-updated: Mon Nov 23 15:05:53 2026
+updated: Fri Nov 27 15:39:50 2026
 entries:
+- description: Added [Merchandising API guidance](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/merchandising-services)
+    with Get Started links for the REST and GraphQL APIs.
+  versions: ''
+  type: technical
+  date: '2026-11-25'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/911
+  merge_commit: f35140dc239c7a8682e4aa6533fd952016371b6c
+  contributor: keharper_adobe
+  labels:
+  - technical
+- description: Added Sandbox [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes)
+    for Adobe Commerce as a Cloud Service.
+  versions: ''
+  type: release-notes
+  date: '2026-11-23'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/905
+  merge_commit: 6cc38f7099ab33ba06677e804dc42034995a8935
+  contributor: jhoover_adobe
+  labels:
+  - hold for release
+  - release-notes
+  - ai-reviewed
 - description: Updated the _Adobe Commerce as a Cloud Service Guide_ to notify customers
     that projects for customers that onboard after November 18, 2026 are now provisioned
     to use Merchandising Services with the composable catalog data model.

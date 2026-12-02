@@ -2,7 +2,6 @@
 title: Design a Commerce Platform for Shoppers and AI Agents
 description: Learn how to build a commerce platform that serves human shoppers and AI agents from a single source of truth, from catalog design and MCP to telemetry.
 role: Developer, Leader
-recommendations: noCatalog
 autotag-review: '2026-10-20T20:32:40.424Z'
 TQID: 'https://experienceleague.adobe.com/ub4oTxr4IfLGgqqz0S1npY-sn0FZb3mKq-GdjD9eDjI'
 product_v2:
