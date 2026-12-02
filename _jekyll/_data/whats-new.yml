@@ -2,17 +2,44 @@
 title: What's new
 description: This page contains the changes made in the last 60 days. Minor updates,
   such as copy editing, are excluded from this list.
-updated: Fri Nov 27 15:39:50 2026
+updated: Wed Dec 2 14:17:06 2026
 entries:
+- description: Added the [Adobe Brand Visibility integration guide](https://experienceleague.adobe.com/en/docs/commerce/abv-integration/overview),
+    which explains how to connect an [!DNL Adobe Commerce] on cloud infrastructure
+    or on-premises catalog, an [!DNL Adobe Commerce as a Cloud Service] catalog, an
+    [!DNL Adobe Commerce Optimizer] catalog, or a third-party catalog ingested into
+    [!DNL Adobe Commerce Optimizer] to review catalog opportunities in [!DNL Adobe
+    Brand Visibility] and deploy product catalog and product detail page enrichment
+    for AI discovery.
+  versions: ''
+  type: new-topic
+  date: '2026-12-01'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/837
+  merge_commit: 17227300e6bae6d21fc3f16b9f7c5b51860063a2
+  contributor: emarr_adobe
+  labels:
+  - new-topic
+- description: Added [Product discovery on AI surfaces](https://experienceleague.adobe.com/en/docs/commerce/information-center/insights-and-guidance/product-discovery-ai-surfaces)
+    with guidance on making product facts accessible to AI systems and aligning catalog
+    content with shopper intent.
+  versions: ''
+  type: new-topic
+  date: '2026-12-01'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/913
+  merge_commit: 648228f2a530dc5fd9ea161f145381c5bd0efca4
+  contributor: meker_adobe
+  labels:
+  - new-topic
 - description: Added [Merchandising API guidance](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/merchandising-services)
     with Get Started links for the REST and GraphQL APIs.
   versions: ''
-  type: technical
+  type: feedback, technical
   date: '2026-11-25'
   link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/911
   merge_commit: f35140dc239c7a8682e4aa6533fd952016371b6c
   contributor: keharper_adobe
   labels:
+  - feedback
   - technical
 - description: Added Sandbox [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes)
     for Adobe Commerce as a Cloud Service.
