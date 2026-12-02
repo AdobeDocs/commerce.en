@@ -1,18 +1,18 @@
 ---
-title: Payments Integration
+title: Set Up [!DNL Google Pay]
 description: Accept [!DNL Google Pay] through Shopper MCP Server with [!DNL Payment Services], including the payment flow, the components that you implement, and example code.
 role: Admin, Developer
 feature: Storefront, Integration, Payments
 recommendations: noCatalog
 ---
 
-# Payments integration
+# Set up [!DNL Google Pay]
 
 Shoppers can pay with [!DNL Google Pay] in a web or chat interface, or through an agent that acts on their behalf. Shopper MCP Server handles the Commerce side of the payment. Your application collects the [!DNL Google Pay] token, approves it with [!DNL PayPal], and places the order.
 
 >[!NOTE]
 >
->Checkout and payment tools are in [early access](early-access.md). Payments integration is available for [!DNL Adobe Commerce] on cloud infrastructure or on-premises and [!DNL Adobe Commerce as a Cloud Service].
+>Checkout and payment tools are in [early access](early-access.md). [!DNL Google Pay] through Shopper MCP Server is available for [!DNL Adobe Commerce] on cloud infrastructure or on-premises and [!DNL Adobe Commerce as a Cloud Service].
 
 ## Prerequisites {#prerequisites}
 

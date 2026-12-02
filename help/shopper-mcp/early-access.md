@@ -14,7 +14,7 @@ Product discovery and cart management are generally available and do not require
 
 | Capability | What it includes | Supported deployments |
 | --- | --- | --- |
-| [Checkout and payment](tools-reference.md#checkout) | Guest checkout tools, including shipping, billing, and payment method selection, order placement, and guest order lookup. See [Payments integration](payments-integration.md) for [!DNL Google Pay]. | [!DNL Adobe Commerce] on cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service] |
+| [Checkout and payment](tools-reference.md#checkout) | Guest checkout tools, including shipping, billing, and payment method selection, order placement, and guest order lookup. See [Set up [!DNL Google Pay]](payments-integration.md) for [!DNL Google Pay]. | [!DNL Adobe Commerce] on cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service] |
 | [Custom tools](custom-tools/create-server.md) | Your own tools, built on [!DNL Adobe App Builder] and registered with Shopper MCP Server. Use custom tools to add business-specific functionality or to bring in APIs from other providers, such as a third-party search service. | [!DNL Adobe Commerce] on cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service]. Support for [!DNL Adobe Commerce Optimizer] is planned. |
 
 ## Request early access {#request}

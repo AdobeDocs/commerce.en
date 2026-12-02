@@ -65,7 +65,7 @@ Checkout and payment tools are in [early access](early-access.md).
 
 <!-- TBD (SME): The place_order response example shows only order_number and order_date. Confirm that place_order returns the order token used by guest_order_by_token. Also confirm whether create_payment_order requires the shopper token for guest carts (the source says both "requires the shopper token" and "auth_token can be empty for guest carts"). -->
 
-The payment tools select a payment method that is already configured for the Commerce store. [!DNL Payment Services] wallet methods use additional tools. See [Payments integration](payments-integration.md) and [Call order for Payment Services wallet payments](#wallet-payments). For other payment-processor integrations, contact your [!DNL Adobe Commerce] representative.
+The payment tools select a payment method that is already configured for the Commerce store. [!DNL Payment Services] wallet methods use additional tools. See [Set up [!DNL Google Pay]](payments-integration.md) and [Call order for Payment Services wallet payments](#wallet-payments). For other payment-processor integrations, contact your [!DNL Adobe Commerce] representative.
 
 ### Call order for guest checkout {#guest-checkout}
 
@@ -93,7 +93,7 @@ For [!DNL Google Pay], [!DNL Apple Pay], and [!DNL PayPal] Smart Buttons, replac
 
 Then review the cart with the shopper and submit the order with `place_order`.
 
-For a complete [!DNL Google Pay] flow, including the [!DNL PayPal] calls that your application makes and example code, see [Payments integration](payments-integration.md).
+For a complete [!DNL Google Pay] flow, including the [!DNL PayPal] calls that your application makes and example code, see [Set up [!DNL Google Pay]](payments-integration.md).
 
 <!-- TBD (SME): Confirm whether the shopper confirms the payment in the wallet before or after set_payment_method. -->
 
