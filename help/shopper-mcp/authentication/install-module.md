@@ -28,7 +28,7 @@ The module does not provide catalog data. See [Prerequisites](../prerequisites.m
 
 ## Before you begin {#before-you-begin}
 
-- Complete the [prerequisites](../prerequisites.md#cloud-on-prem).
+- Complete the [prerequisites](../prerequisites.md).
 - Configure the Commerce Services Connector API keys for the production or sandbox environment that you want to connect. See [Commerce Services Connector](https://experienceleague.adobe.com/en/docs/commerce/user-guides/integration-services/saas).
 
 ## Install the module {#install}

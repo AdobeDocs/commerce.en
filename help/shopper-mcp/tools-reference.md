@@ -27,7 +27,7 @@ Shopper MCP Server provides tools for product discovery, cart management, checko
 
 Cart tools that act on a signed-in shopper's cart require shopper authentication. Guest cart flows do not require authentication.
 
-For tenants with an OAuth 2.0 client in the MCP Registry, send `X-Agent-ID`, `X-Agent-Key`, and `X-Session-Id` instead and the MCP obtains the token. See the [full list](./authentication/aco-agent.md#step-2-send-agent-credentials-and-a-shopper-session) of required headers. The MCP may return:
+For tenants with an OAuth 2.0 client in the MCP Registry, send `X-Agent-ID`, `X-Agent-Key`, and `X-Session-Id` instead and the MCP obtains the token. See the [full list](./authentication/aco-agent.md#headers) of required headers. The MCP may return:
 
 - `auth_required`: open `authorizationUrl` and retry after the webhook confirms login
 - `session_id_required`

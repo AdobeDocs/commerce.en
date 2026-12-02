@@ -10,7 +10,7 @@ recommendations: noCatalog
 
 The Shopper MCP Catalog enablement module is an optional way for [!DNL Adobe Commerce] on cloud infrastructure or on-premises to make catalog data available to Shopper MCP Server. It exports catalog data from your Commerce instance to [!DNL Adobe Commerce] SaaS services. If you already use [!DNL Catalog Service], you do not need this module.
 
-The module provides catalog data only. It does not enable [!DNL Live Search] or [!DNL Product Recommendations]. See [Enable services for your use cases](prerequisites.md#services).
+The module provides catalog data only. It does not configure [!DNL Live Search] or [!DNL Product Recommendations]. See [Configure the services that you need](prerequisites.md#services).
 
 ## Before you begin {#before-you-begin}
 
