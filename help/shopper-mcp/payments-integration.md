@@ -17,7 +17,7 @@ Shoppers can pay with [!DNL Google Pay] in a web or chat interface, or through a
 ## Prerequisites {#prerequisites}
 
 - [[!DNL Payment Services]](/help/payment-services/guide-overview.md) is onboarded, with [[!DNL Google Pay]](/help/payment-services/payments-options.md#google-pay-button) enabled.
-- The [!DNL Google Pay] payment action is set to **[!UICONTROL Authorize]** or **[!UICONTROL Authorize and Capture]** (**[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Sales]** > **[!UICONTROL Payment Services]**). See [Configure [!DNL Google Pay]](/help/payment-services/configure-admin.md#google-pay).
+- The [!DNL Google Pay] payment action is set to **[!UICONTROL Authorize]** or **[!UICONTROL Authorize and Capture]** (**[!UICONTROL Stores]** > _[!UICONTROL Settings]_ > **[!UICONTROL Configuration]** > **[!UICONTROL Sales]** > **[!UICONTROL Payment Methods]** > _[!UICONTROL [!DNL Payment Services]]_ > _[!UICONTROL Google Pay]_). See [Configure [!DNL Google Pay]](/help/payment-services/configure-admin.md#google-pay).
 - You are responsible for complying with the [!DNL Google Pay] API Terms of Service, Acceptable Use Policy, and brand guidelines.
 - The checkout page is served over HTTPS.
 
