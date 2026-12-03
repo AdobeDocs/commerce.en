@@ -67,7 +67,7 @@ Install this module only if agents need to act for signed-in shoppers, for examp
 
 ## Get access {#request-access}
 
-Product discovery and cart management are generally available and do not require enrollment. Checkout and custom tools are in early access. See [Early access](early-access.md).
+Product discovery and cart management are generally available. Checkout and custom tools are available to customers participating in the early access program. To join, see [Early access](early-access.md).
 
 Adobe assigns an endpoint and connection details for your tenant and environment. To get them, contact your [!DNL Adobe Commerce] representative. Test in a non-production environment before you use production.
 
