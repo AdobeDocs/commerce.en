@@ -65,7 +65,7 @@ For general information, see the [[!DNL Adobe App Builder] overview](https://dev
 
 ### Generate a standalone project {#standalone}
 
-To generate a project without `aio app init`, install the package and [Yeoman](https://yeoman.io/learning/){target="_blank", and then run the generator:
+To generate a project without `aio app init`, install the package and [Yeoman](https://yeoman.io/learning/){target="_blank"}, and then run the generator:
 
 ```bash
 npm install -g yo @adobe/generator-app-commerce-merchandising-mcp-custom-tools
