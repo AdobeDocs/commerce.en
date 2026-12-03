@@ -35,6 +35,8 @@ nudge: true
 - Insights and guidance {#insights-and-guidance}
    - [Overview](guidance-and-insights/overview.md)
    - [Design a commerce platform for shoppers and AI agents](guidance-and-insights/agentic-commerce/architectural-foundations-agentic-commerce.md)
+   - [Agentic commerce in 2027: five priorities for commerce leaders](guidance-and-insights/agentic-commerce/five-priorities-commerce-leaders-2027.md)
+   - [Product discovery on AI surfaces](guidance-and-insights/agentic-commerce/product-discovery-ai-surfaces.md)
    - [Improve product discovery with Adobe Commerce Live Search](guidance-and-insights/catalog-management/improve-product-discovery-live-search.md)
 - Architecture {#architecture}
    - [Overview](architecture-options/overview.md)
@@ -44,6 +46,9 @@ nudge: true
    - [Overview](migration-adoption/overview.md)
 - Implementation guides {#implementation-guides}
    - [Overview](implementation-guides/overview.md)
+   - [Shopper MCP Server overview](implementation-guides/shopper-mcp-overview.md)
+   - [[!DNL Brand Concierge] integration overview](implementation-guides/brand-concierge-integration-overview.md)
+   - [[!DNL Adobe Brand Visibility] integration overview](implementation-guides/comm-abv-integration-overview.md)
    - [Build a new storefront](implementation-guides/build-new-storefront.md)
    - [Modernize an existing storefront](implementation-guides/modernize-storefront.md)
    - [Configure payments](implementation-guides/configure-payments.md)

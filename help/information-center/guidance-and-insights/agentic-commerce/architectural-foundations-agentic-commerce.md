@@ -2,7 +2,6 @@
 title: Design a Commerce Platform for Shoppers and AI Agents
 description: Learn how to build a commerce platform that serves human shoppers and AI agents from a single source of truth, from catalog design and MCP to telemetry.
 role: Developer, Leader
-recommendations: noCatalog
 autotag-review: '2026-10-20T20:32:40.424Z'
 TQID: 'https://experienceleague.adobe.com/ub4oTxr4IfLGgqqz0S1npY-sn0FZb3mKq-GdjD9eDjI'
 product_v2:
@@ -53,15 +52,13 @@ topic_v2:
 
 # Design a commerce platform for shoppers and AI agents
 
+![Hero illustration of an agentic commerce platform where humans and AI agents interact with a single source of truth](../../assets/guidance-and-insights/agentic-commerce-hero.png "The architectural foundations of an agentic commerce platform"){width="800"}
+
 <table style="table-layout:auto">
 <tr style="border: 0;">
    <td valign="middle" style="vertical-align: middle;"><img alt="Portrait of Surya Lamech" src="../../assets/guidance-and-insights/agentic-commerce-author-avatar-slamech.png" width="96"><br><strong>Surya Lamech</strong><br><em>Principal Product Marketing Manager</em></td>
 </tr>
 </table>
-
-![Hero illustration of an agentic commerce platform where humans and AI agents interact with a single source of truth](../../assets/guidance-and-insights/agentic-commerce-hero.png "The architectural foundations of an agentic commerce platform")
-
-*Designing a commerce platform where humans and AI agents interact with a single source of truth.*
 
 Commerce is undergoing a structural shift. Customers are no longer relying solely on search engines or browsing storefronts to explore their options. Instead, they are turning to LLM-powered interfaces, chat-based assistants, and agentic shopping tools to ask questions, compare products across retailers, and accelerate early-stage decision-making.
 
@@ -132,4 +129,6 @@ Ecommerce is no longer confined to storefronts and search results. LLMs and auto
 * [Policies](/help/optimizer/setup/policies.md)
 * [AI coding developer tooling for Adobe Commerce App Builder](/help/cloud-service/migration/coding-tools.md)
 * [Commerce APIs](../../apis/commerce-apis.md)
+* [Connect to Shopper MCP Server](/help/shopper-mcp/connect.md)
+* [[!DNL Adobe Brand Concierge] integration overview](/help/comm-bc-integration/overview.md)
 * [Commerce Developer Agent playlist](https://experienceleague.adobe.com/en/playlists/commerce-developer-agent)—Watch technical videos on setting up and using the Commerce Developer Agent.

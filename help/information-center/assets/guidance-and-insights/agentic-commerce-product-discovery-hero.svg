@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" role="img" aria-labelledby="title description">
+  <title id="title">Product discovery on AI surfaces</title>
+  <desc id="description">Turn product catalog data into strategic assets for AI-driven discovery and customer acquisition through accessible product facts and shopper-focused narratives.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1b1b1b"/>
+      <stop offset="1" stop-color="#2c2c2c"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#eb1000" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#eb1000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="800" fill="url(#background)"/>
+  <ellipse cx="1250" cy="400" rx="560" ry="460" fill="url(#glow)"/>
+  <g font-family="Adobe Clean, Source Sans Pro, Arial, Helvetica, sans-serif">
+    <rect x="100" y="248" width="56" height="7" rx="3.5" fill="#eb1000"/>
+    <text x="176" y="260" fill="#ff6b5e" font-size="22" font-weight="700" letter-spacing="3">AGENTIC COMMERCE</text>
+    <g font-size="56" font-weight="700" fill="#ffffff">
+      <text x="100" y="360">Product discovery</text>
+      <text x="100" y="432" fill="#ff5a4d">on AI surfaces</text>
+    </g>
+    <g fill="#d5d5d5" font-size="27">
+      <text x="100" y="510">Turn product catalog data into strategic assets</text>
+      <text x="100" y="550">for AI-driven discovery</text>
+      <text x="100" y="590">and customer acquisition</text>
+    </g>
+    <g fill="none" stroke="#ff6b5e" stroke-width="4">
+      <path d="M1190 208V268M990 380V434M1390 380V434M990 546V606H1390V546"/>
+    </g>
+    <g>
+      <rect x="1050" y="122" width="280" height="86" rx="20" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".18"/>
+      <text x="1190" y="173" fill="#ffffff" font-size="30" font-weight="700" text-anchor="middle">Product catalog</text>
+      <rect x="840" y="268" width="300" height="112" rx="20" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".18"/>
+      <text x="990" y="314" fill="#ffffff" font-size="28" font-weight="700" text-anchor="middle">Accessible facts</text>
+      <text x="990" y="352" fill="#d5d5d5" font-size="22" text-anchor="middle">Attributes and variants</text>
+      <rect x="1240" y="268" width="300" height="112" rx="20" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".18"/>
+      <text x="1390" y="314" fill="#ffffff" font-size="28" font-weight="700" text-anchor="middle">Meaningful narratives</text>
+      <text x="1390" y="352" fill="#d5d5d5" font-size="22" text-anchor="middle">Benefits and use cases</text>
+      <rect x="840" y="434" width="300" height="112" rx="20" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".18"/>
+      <text x="990" y="480" fill="#ffffff" font-size="27" font-weight="700" text-anchor="middle">PDP enrichment</text>
+      <text x="990" y="518" fill="#d5d5d5" font-size="22" text-anchor="middle">Make facts discoverable</text>
+      <rect x="1240" y="434" width="300" height="112" rx="20" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".18"/>
+      <text x="1390" y="480" fill="#ffffff" font-size="27" font-weight="700" text-anchor="middle">Catalog enrichment</text>
+      <text x="1390" y="518" fill="#d5d5d5" font-size="22" text-anchor="middle">Connect facts to intent</text>
+      <rect x="1010" y="606" width="360" height="86" rx="20" fill="#eb1000"/>
+      <text x="1190" y="658" fill="#ffffff" font-size="29" font-weight="700" text-anchor="middle">AI-assisted discovery</text>
+    </g>
+    <path d="M1190 208V238H990V268M1190 238H1390V268" fill="none" stroke="#ff6b5e" stroke-width="4"/>
+  </g>
+</svg>
