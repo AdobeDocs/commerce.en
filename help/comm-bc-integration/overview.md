@@ -17,7 +17,7 @@ recommendations: noCatalog
 - Drive frictionless conversion with in-context checkout ([upcoming](#upcoming)).
 - Build long-term brand loyalty with post-purchase support and future recommendations ([upcoming](#upcoming)).
 
-Today, shoppers can find products in your catalog and compare them in the conversation, using your live product data.
+With this integration, shoppers can find products in your catalog and compare them in the conversation, using your live product data.
 
 >[!IMPORTANT]
 >
