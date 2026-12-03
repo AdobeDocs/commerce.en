@@ -12,7 +12,7 @@ Connect your MCP client to the Shopper MCP Server endpoint assigned to your envi
 
 ## Before you begin {#before-you-begin}
 
-- Complete the [prerequisites](prerequisites.md) for your deployment.
+- Verify that your deployment meets the [prerequisites](prerequisites.md).
 - For cart, order, and account tools, [set up shopper authentication](authentication.md). On [!DNL Adobe Commerce Optimizer], [set up shopper authentication for custom tools](authentication/aco-merchant.md).
 - Use an MCP client that supports HTTP POST and JSON-RPC 2.0.
 - Start in a non-production environment.

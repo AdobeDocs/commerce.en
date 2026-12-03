@@ -8,7 +8,7 @@ recommendations: noCatalog
 
 # Register custom tools
 
-After you [deploy your custom tools server](create-server.md#deploy), register its MCP endpoint with Shopper MCP Server. Registration adds your endpoint to the Commerce Shopper MCP Server Registry for your [!DNL Adobe Commerce] instance. Shopper MCP Server then lists your tools alongside its default tools and calls your endpoint when an agent uses a custom tool.
+After you [deploy your custom tools server](create-server.md#deploy), register its MCP endpoint with the Shopper MCP Server. Registration adds your endpoint to the Commerce Shopper MCP Server Registry for your [!DNL Adobe Commerce] instance. The Shopper MCP Server then lists your tools alongside its default tools and calls your endpoint when an agent uses a custom tool.
 
 You register the endpoint with the Adobe-provided `bin/onboard-custom-tools` script, which you run from your Commerce instance.
 
@@ -38,7 +38,7 @@ Run these commands from the [!DNL Adobe Commerce] root folder. Replace the URL w
      --runtime-url=https://<namespace>.adobeioruntime.net/api/v1/web/<package>/mcp-tool
    ```
 
-   To register in the sandbox registry, use `--env=sandbox`.
+   To add the custom tools server to the sandbox registry, use `--env=sandbox`.
 
 1. Confirm the registration and the discovered tools:
 

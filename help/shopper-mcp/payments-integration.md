@@ -27,7 +27,7 @@ Shoppers can pay with [!DNL Google Pay] in a web or chat interface, or through a
 | --- | --- |
 | `get_payment_configuration` | [!DNL PayPal] client ID, merchant ID, and environment |
 | `get_cart` | Cart total; confirms that addresses and shipping are set |
-| `create_payment_order` | Creates the payment order; returns the [!DNL PayPal] order ID and payments order ID |
+| `create_payment_order` | Creates the payment order. Returns the [!DNL PayPal] order ID and payments order ID |
 | `set_payment_method` | Sets [!DNL Google Pay] as the cart's payment method |
 | `place_order` | Places the order; Commerce authorizes or captures the payment |
 

@@ -36,7 +36,7 @@ Shopper MCP Server supports [!DNL Adobe Commerce] on cloud infrastructure or on-
 
 ## How it works {#how-it-works}
 
-An MCP client sends JSON-RPC 2.0 requests over HTTP to the Shopper MCP Server endpoint assigned to your environment. Request headers identify the environment (tenant) and scope: website, store, and store view for [!DNL Adobe Commerce], or catalog view for [!DNL Adobe Commerce Optimizer]. Shopper MCP Server then:
+An MCP client sends JSON-RPC 2.0 requests over HTTP to the Shopper MCP Server endpoint configured for the target environment. Request headers identify the tenant and environment, and specify the data scope: website, store, and store view for [!DNL Adobe Commerce] on cloud or on-premises, or the catalog view for [[!DNL Adobe Commerce as a Cloud Service with CCDM] and [!DNL Adobe Commerce Optimizer]. The Shopper MCP Server uses this context to process the request and then:
 
 - Answers product discovery requests from Commerce services, such as catalog, search, and recommendations services.
 - Routes cart and checkout requests to your Commerce backend.

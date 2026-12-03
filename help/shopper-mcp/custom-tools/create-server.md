@@ -10,9 +10,9 @@ recommendations: noCatalog
 
 Custom tools add business-specific functionality to Shopper MCP Server when your needs go beyond the [default tools](../tools-reference.md). You build them in your own MCP server on [!DNL Adobe App Builder], deploy it to [!DNL Adobe I/O Runtime], and then [register it](register.md) so Shopper MCP Server lists your tools alongside its own.
 
-This page shows how to generate the server from the [!DNL Adobe App Builder] template, configure authentication, and deploy it with the example tools. To add your own tools, see [Define custom tools](define-tools.md).
+This page guides you through generating the server from the [!DNL Adobe App Builder] template, configuring authentication, and deploying it with the example tools. To add your own tools, see [Define custom tools](define-tools.md).
 
-Custom tools are in [early access](../early-access.md) for [!DNL Adobe Commerce] on cloud infrastructure or on-premises and [!DNL Adobe Commerce as a Cloud Service]. Support for [!DNL Adobe Commerce Optimizer] is planned.
+Custom tools support is in [early access](../early-access.md) for [!DNL Adobe Commerce] on cloud infrastructure and on-premises and [!DNL Adobe Commerce as a Cloud Service]. Support for [!DNL Adobe Commerce Optimizer] is planned.
 
 <!-- TBD (SME): Confirm current Adobe Commerce Optimizer support for custom tools with Codrina. The previous draft said "planned for the first half of 2027," which might come from an outdated wiki page. -->
 
@@ -27,7 +27,7 @@ The template is available in the [!DNL Adobe App Builder] template catalog as `@
 
 ## Prerequisites {#prerequisites}
 
-- Your organization is connected to Shopper MCP Server and has early access to custom tools. Custom tools extend an existing connection; they do not provide access to Shopper MCP Server. See [Early access](../early-access.md#request).
+- Your organization is connected to Shopper MCP Server and has early access to custom tools. Custom tools extend an existing connection. They do not provide access to the Shopper MCP Server. See [Early access](../early-access.md#request).
 - Catalog data is available through [!DNL Catalog Service] or the [Shopper MCP Catalog enablement module](../install-enablement-module.md).
 - [!DNL Node.js] 22 or later is installed.
 - You have the [!DNL Adobe I/O CLI] (`aio`), an [!DNL Adobe Developer Console] project with [!DNL Adobe App Builder] access, and a Runtime workspace (Stage or Production).
@@ -55,7 +55,7 @@ For general information, see the [[!DNL Adobe App Builder] overview](https://dev
 
    The project name (`--project-name`, default `commerce-merchandising-mcp`) must contain 1–64 lowercase letters, digits, or hyphens, and must start with a letter or digit.
 
-1. Install dependencies, create your local environment file, and link the project to your Runtime workspace:
+1. Install dependencies; create your local environment file, and link the project to your Runtime workspace:
 
    ```bash
    npm install
@@ -65,7 +65,7 @@ For general information, see the [[!DNL Adobe App Builder] overview](https://dev
 
 ### Generate a standalone project {#standalone}
 
-To generate a project without `aio app init`, install the package and Yeoman, then run the generator:
+To generate a project without `aio app init`, install the package and [Yeoman](https://yeoman.io/learning/){target="_blank", and then run the generator:
 
 ```bash
 npm install -g yo @adobe/generator-app-commerce-merchandising-mcp-custom-tools
@@ -77,7 +77,8 @@ The `--skip-prompt` option uses the values that you supply instead of prompting.
 
 ### Add the template to an existing project {#existing-project}
 
-You can also add the template to an existing [!DNL Adobe App Builder] project. The generator merges dependencies and adds `mcp-tool` to the first Runtime package, while keeping your other actions and configuration. If an `mcp-tool` action already exists, the generator stops instead of replacing it. The generator supports the [!DNL Adobe App Builder] action-folder, config-path, and full-key-to-manifest options.
+You can also add the template to an existing [!DNL Adobe App Builder] project. The template adds the `mcp-tool`runtime action, which handles MCP requests and serves as the server endpoint. It merges the required dependencies into the project and preserves your existing actions and configuration. If an action named `mcp-tool` already exists, the generator stops rather than replacing it. The generator also supports the [!DNL Adobe App Builder] action-folder, config-path, and full-key-to-manifest options.
+
 
 ## Review the generated files {#generated-files}
 
@@ -125,7 +126,7 @@ IMS_ENV=prod
 
 <!-- TBD (SME): The previous draft said both "Choose the IMS environment that matches the environment that issues your tokens" and "Set IMS_ENV to prod in all cases." Confirm whether any other value is ever valid. -->
 
-Token validation is cached for up to 5 minutes, so a revoked token might still be accepted briefly. The server always rejects expired tokens.
+The server caches token validation results for up to 5 minutes. It may still accept a revoked token while its validation result is cached. The server always rejects expired tokens.
 
 ## Test locally {#test}
 
@@ -161,7 +162,7 @@ aio app deploy
 https://<namespace>.adobeioruntime.net/api/v1/web/<runtime-package>/mcp-tool
 ```
 
-Note this URL. You need it to [register your server](register.md).
+Save this URL. You need it to [register your server](register.md).
 
 To remove the deployment later, run `aio app undeploy`.
 

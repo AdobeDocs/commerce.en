@@ -8,7 +8,7 @@ recommendations: noCatalog
 
 # Set up an AI agent for shopper authentication
 
-This page is for teams that build AI agents that call Shopper MCP Server for [!DNL Adobe Commerce Optimizer] merchants. It explains how to onboard your agent, send agent credentials and a shopper session ID, handle sign-in requests, receive notifications, and retry.
+Use this guide to add shopper sign-in to an AI agent that calls the Shopper MCP Server for an [!DNL Adobe Commerce Optimizer] merchant. You’ll learn how to onboard the agent and include its credentials and a shopper session ID in requests. The guide also covers how to handle sign-in requests, receive notifications, and retry calls
 
 For how the flow works and what the merchant sets up, see [How it works](aco-merchant.md#how-it-works).
 
@@ -34,7 +34,7 @@ curl -X POST 'https://na1-sandbox.api.commerce.adobe.com/mcp-registry/api/graphq
 
 - `webhookUrl` is an absolute `https://` URL on a public host, at most 2048 characters. See [Step 4](#webhook).
 - The response contains your `agentId` and `apiKey` (64 lowercase hexadecimal characters). Always send the key exactly as returned.
-- An agent registration is not tied to one merchant. Use the same credentials with every [!DNL Adobe Commerce Optimizer] tenant.
+- An agent registration is not tied to one merchant. Use the same credentials for every [!DNL Adobe Commerce Optimizer] tenant.
 
 >[!WARNING]
 >

@@ -25,7 +25,7 @@ Today, shoppers can find products in your catalog and compare them in the conver
 
 ## How the integration works {#how-it-works}
 
-[!DNL Adobe Brand Concierge] connects to [!DNL Adobe Commerce] through the [!DNL Adobe Commerce] [Shopper MCP Server](/help/shopper-mcp/overview.md). Shopper MCP Server provides Model Context Protocol (MCP) tools that agents use to read Commerce data, so [!DNL Adobe Brand Concierge] does not call the underlying REST or GraphQL APIs directly.
+[!DNL Adobe Brand Concierge] connects to [!DNL Adobe Commerce] through [Shopper MCP Server](/help/shopper-mcp/overview.md). Brand Concierge uses the server’s Model Context Protocol (MCP) tools to retrieve catalog data. It does not call the underlying REST or GraphQL APIs directly.
 
 [!DNL Adobe Brand Concierge] organizes what its agent can do into *skills*. Each Commerce skill uses one or more Shopper MCP Server tools.
 
@@ -42,15 +42,17 @@ Today, shoppers can find products in your catalog and compare them in the conver
 
 Catalog discovery uses search tools, so [!DNL Live Search] must be configured. See [Shopper MCP Server prerequisites](/help/shopper-mcp/prerequisites.md#live-search).
 
+The Catalog Discovery skill uses search tools to find products in your Commerce catalog. These tools rely on [!DNL Live Search], which must be configured before you use the skill. See [Shopper MCP Server prerequisites](/help/shopper-mcp/prerequisites.md#live-search).
+
 ## Upcoming capabilities {#upcoming}
 
-The following capabilities are planned for [!DNL Adobe Brand Concierge]:
+Adobe plans to add these capabilities to the Commerce integration for [!DNL Adobe Brand Concierge]:
 
-- In-context cart and checkout
+- In-conversation cart and checkout
 - Post-purchase support
 - Product recommendations
 
-Until cart and checkout are available, when a shopper is ready to buy, [!DNL Adobe Brand Concierge] links to the product page on your storefront, where the shopper adds the product to the cart and checks out.
+For now, shoppers complete purchases on your storefront. When they’re ready to buy, [!DNL Adobe Brand Concierge] links them to the product page, where they can add the item to their cart and check out.
 
 ## Next step {#next-step}
 

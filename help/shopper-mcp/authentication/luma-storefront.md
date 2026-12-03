@@ -6,7 +6,7 @@ feature: Storefront, Integration
 recommendations: noCatalog
 ---
 
-# Prepare the Luma storefront sign-in page
+# Configure sign-in for a Luma storefront
 
 [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."}
 

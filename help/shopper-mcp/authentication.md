@@ -8,7 +8,7 @@ recommendations: noCatalog
 
 # Set up shopper authentication
 
-Shopper authentication lets a shopper sign in to their [!DNL Adobe Commerce] account from an AI agent, so the agent can send requests to Shopper MCP Server as the signed-in shopper.
+Shopper authentication lets a shopper sign in to their [!DNL Adobe Commerce] account from an AI agent, so the agent can send requests to the Shopper MCP Server as the signed-in shopper.
 
 [!DNL Adobe Commerce] acts as the OAuth 2.0 authorization server. The shopper always signs in on your storefront, so the agent never sees the shopper's password:
 
@@ -26,7 +26,7 @@ The flow uses the OAuth 2.0 authorization code grant with PKCE (Proof Key for Co
 
 ## Before you begin {#before-you-begin}
 
-- Complete the [prerequisites](prerequisites.md) for your deployment.
+- Verify that your deployment meets the [prerequisites](prerequisites.md).
 - Make sure that your storefront and your [!DNL Adobe Commerce] instance are served over HTTPS.
 - [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."} [Install the Shopper MCP Authentication enablement module](authentication/install-module.md).
 
@@ -79,7 +79,7 @@ An access token can call only the GraphQL operations bound to its scopes. Every 
 
 ## Step 2: Configure the storefront settings {#storefront-settings}
 
-Shopper MCP Server receives the storefront URL and the policy URLs of each store view. Commerce uses the sign-in URL to send shoppers to the right sign-in page.
+Shopper MCP Server receives the storefront URL and the policy URLs for each store view. Commerce uses the sign-in URL to send shoppers to the right sign-in page.
 
 1. In the Commerce Admin, go to **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL Shopper MCP]**.
 
@@ -98,7 +98,9 @@ Shopper MCP Server receives the storefront URL and the policy URLs of each store
 
    ![Shopper MCP storefront settings](assets/shopper-mcp-storefront-settings.png){width="500" zoomable="yes"}
 
-1. Click **[!UICONTROL Save Config]**. Until you save, the storefront URL and the sign-in URL use the suggested values. The privacy policy and terms of service URLs are published only after you save.
+1. Click **[!UICONTROL Save Config]**. 
+
+   Until you save, the storefront URL and the sign-in URL use the suggested values. The privacy policy and terms of service URLs are published only after you save.
 
 ## Step 3: Prepare the sign-in page {#sign-in-page}
 
@@ -116,7 +118,9 @@ Follow the guide for your storefront:
 
 [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."}
 
-The authorization server uses the **[!UICONTROL Issuer]** set in **[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]**, or the secure base URL of the store view when **[!UICONTROL Issuer]** is empty, as its issuer. If [!DNL Fastly] serves your [!DNL Edge Delivery Services] storefront and [!DNL Adobe Commerce] on the same domain, route these paths to [!DNL Adobe Commerce], not to [!DNL Edge Delivery Services]:
+You can set the authorization server’s issuer in **[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** > **[!UICONTROL Issuer]**. If you leave the field blank, the server uses the store view’s secure base URL.
+
+If [!DNL Fastly] serves both your [!DNL Edge Delivery Services] storefront and [!DNL Adobe Commerce] on the same domain, configure Fastly to route requests for the following paths to [!DNL Adobe Commerce]:
 
 - `/oauth2ac/*`: authorization endpoint
 - `/rest/V1/oauth2ac/*`: token, revocation, and introspection endpoints
@@ -129,17 +133,19 @@ Keep the cache headers that [!DNL Adobe Commerce] sends: token responses are not
 
 ## Step 4: Activate Shopper MCP {#activate}
 
-Activation registers your store with Shopper MCP Server, so that AI agents can find your storefronts and sign in your shoppers.
+Activation registers your store with the Shopper MCP Server, so that AI agents can find your storefronts and sign in your shoppers.
 
 1. In the Commerce Admin, go to **[!UICONTROL System]** > **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]**.
 
 1. Click **[!UICONTROL Activate]**.
 
-   **[!UICONTROL Status]** changes to **[!UICONTROL Active]**, and **[!UICONTROL Last published]** shows the date and time of activation. **[!UICONTROL Registry entry]** lists the published endpoints and store views.
+   **[!UICONTROL Status]** changes to **[!UICONTROL Active]**, and **[!UICONTROL Last published]** shows the date and time of activation. The **[!UICONTROL Registry entry]** lists the published endpoints and store views.
 
    ![Shopper MCP page](assets/shopper-mcp-activate.png){width="500" zoomable="yes"}
 
-Click **[!UICONTROL Republish]** after you add or change store views or change the storefront settings. Click **[!UICONTROL Deactivate]** to mark Shopper MCP as not active in the Admin. Deactivating does not remove your store from the registry.
+To apply updates after you add or change store views or change the storefront settings, click **[!UICONTROL Republish]**.
+
+To deactivate the Shopper MCP, click **[!UICONTROL Deactivate]**.  Deactivating does not remove your store from the registry.
 
 The Commerce Services Connector environment determines the registry: production keys publish to production, and sandbox keys publish to sandbox.
 

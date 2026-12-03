@@ -73,15 +73,15 @@ After you add the tool to `TOOLS`, `tools/list` publishes it in this format:
 
 The `authenticated` field controls whether the handler receives the caller's authentication context:
 
-- When `authenticated` is `true`, the server passes the caller's `{ token, clientId, scopes }` to the handler as `auth`.
+- When `authenticated` is `true`, the custom tools server passes the caller's `{ token, clientId, scopes }` to the handler as `auth`.
 - When `authenticated` is `false` or omitted, the handler receives no authentication context.
 - The server rejects any non-boolean value when it loads the definition.
 
-The server always publishes the flag in `tools/list` as `_meta.authenticated`, with a value of `true` or `false`. This tells Shopper MCP Server which tools need the caller's authorization header forwarded. The MCP SDK reserves `_meta` for custom data, so SDK clients such as `client.listTools()` keep the field.
+The custom tools server always publishes the flag in `tools/list` as `_meta.authenticated`, with a value of `true` or `false`. This tells the Shopper MCP Server which tools need the caller's authorization header forwarded. The MCP SDK reserves `_meta` for custom data, so SDK clients such as `client.listTools()` keep the field.
 
 >[!IMPORTANT]
 >
->`authenticated: false` does not make a tool public. IMS authentication applies to every `POST` request, regardless of this flag.
+>Setting a tool’s `authenticated` flag to `false` means its handler does not receive the caller’s authentication context. It does not make the tool public: every MCP POST request still requires IMS authentication.
 
 ## Example tools {#example-tools}
 

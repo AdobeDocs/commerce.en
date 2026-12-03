@@ -30,7 +30,9 @@ topic_v2:
 
 >[!IMPORTANT]
 >
->Support for custom product types is currently in **Early Access** as part of the [!DNL Commerce Shopper MCP Server]. This module is supported in Adobe Commerce versions 2.4.4 and newer. Availability, packaging, and installation requirements are subject to change before general availability. To request an invitation to this **Early Access**, send an email to [commerceeap@adobe.com](mailto:commerceeap@adobe.com). The Adobe team will respond with next steps and eligibility requirements.
+>Support for custom product types is avalable as part of the [!DNL Commerce Shopper MCP Server] Early Access program for Adobe Commerce 2.4.4 and later. Availability, packaging, and installation requirements may change before general availability.
+>
+>To request an invitation to this early access program, email [commerceeap@adobe.com](mailto:commerceeap@adobe.com). Adobe will reply with eligibility requirements and next steps.
 
 ## Overview
 
@@ -40,7 +42,7 @@ The Commerce Shopper MCP Server catalog enablement module lets [!DNL SaaS Data E
 
 ## Scope of the behavior
 
-- The Commerce Shopper MCP Server catalog enablement module does not change the product type stored in Adobe Commerce. Representing a custom product type as a simple product applies only to catalog data sent to [!DNL Live Search] and [!DNL Catalog Service].
+- The Commerce Shopper MCP Server catalog enablement module does not change the product type stored in Adobe Commerce. Representing a custom product type from a third-party extension as a simple product applies only to catalog data sent to [!DNL Live Search] and [!DNL Catalog Service].
 - No Admin setting or runtime configuration is required. Standard product types continue to export normally.
 - The module targets custom product types introduced by third-party extensions, not the standard Commerce product types.
 
