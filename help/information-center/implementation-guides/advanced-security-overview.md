@@ -61,7 +61,7 @@ Advanced Security focuses on traffic that arrives at your storefront, and on dec
 
 When Adobe enables Advanced Security on your project, the service is activated and a baseline policy is applied. This includes blocking traffic that is classified as a suspected bad bot in `sigsci_tags`, which you can view in New Relic. If any other traffic needs to be blocked based on `sigsci_tags`, additional rules need to be added.
 
-Bot management and rate limiting are different. Every storefront has its own traffic, pages, and risks. To get the protection you expect, these rules need to be tailored to yours, for example:
+Bot management and rate limiting are different and need to be customized. Every storefront has its own traffic, pages, and risks. To get the protection you expect, these rules need to be tailored to yours, for example:
 
 - Which pages and APIs attract the most unwanted traffic, such as login, account creation, checkout, search, or product pages.
 
