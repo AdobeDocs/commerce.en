@@ -12,7 +12,7 @@ Shopper MCP Server answers requests with Commerce services, such as catalog, sea
 
 Complete the following steps in order.
 
-## Step 1: Identify your deployment {#deployment}
+## Step 1: Identify your deployment type {#deployment}
 
 | Deployment | Commerce services | What you set up |
 | --- | --- | --- |
