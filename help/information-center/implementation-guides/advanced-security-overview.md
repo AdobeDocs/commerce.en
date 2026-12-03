@@ -77,7 +77,7 @@ Layer 7 DDoS protection works automatically and does not need configuration.
 
 >[!NOTE]
 >
->**How configuration works today and what is planned.** Currently, you request configuration changes through an [Adobe Commerce Support ticket](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket), and the Support team implements them. In Q1 2027, Adobe plans to release a self-service interface in the Fastly module for Adobe Commerce, so you can manage your own bot rules.
+>**How configuration works today and what is planned.** Currently, you request configuration changes through an [Adobe Commerce Support ticket](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket), and the Support team implements them. In early 2027, Adobe plans to release a self-service interface in the Fastly module for Adobe Commerce, so you can manage your own bot rules.
 
 ## Work with Advanced Security
 
@@ -114,7 +114,7 @@ Advanced Security is one layer in a broader security approach. The following tab
 | Capability | What it does for your store | Action needed from you |
 |---|---|---|
 | **Layer 3 and 4 DDoS protection** | Protects against network-level attacks. Enabled automatically with the Fastly CDN. | No. |
-| **Web Application Firewall (WAF)** | Managed protection against common web application attacks, including the OWASP Top Ten. Available on Production environments. Also includes deception technology, which responds to suspected account takeover attempts with misleading results to disrupt them. It does not require Advanced Security. | No. Managed by Adobe. |
+| **Web Application Firewall (WAF)** | Managed protection against common web application attacks, including the OWASP Top Ten. Available on Production environments. | No. Managed by Adobe. |
 | **Existing Fastly VCL controls** | Custom rules such as IP, geographic, and user-agent blocking. Advanced Security does not change them, and they keep working alongside it. | Optional. You manage your own rules. |
 
 ### Not part of Advanced Security
@@ -136,7 +136,7 @@ Below are a few examples of how you could use tuning options based on the traffi
 | Traffic pattern | What to check | Features available to use | Reference |
 |---|---|---|---|
 | Single IP or set of identifiable IPs sending a large number of requests | If it is a single IP, check if there is any scanning. If it is not legitimate, use the country code block or IP block with normal VCLs. | VCL update<br>Country code blocks<br>Specific signal block rule | [Defining rule conditions](https://www.fastly.com/documentation/guides/next-gen-waf/rules/defining-rule-conditions/)<br>[Using system signals](https://www.fastly.com/documentation/guides/next-gen-waf/signals/using-system-signals/) |
-| Automated attacks on REST API endpoints without proper authentication | Verify that API endpoints, specific path endpoints | Rate limiting based on:<br>IP<br>User agents<br>Region<br>Path | [Working with advanced rate limiting rules](https://www.fastly.com/documentation/guides/next-gen-waf/rules/working-with-advanced-rate-limiting-rules/) |
+| Automated attacks on REST API endpoints without proper authentication | Verify the API endpoints and specific path endpoints. | Rate limiting based on:<br>IP<br>User agents<br>Region<br>Path | [Working with advanced rate limiting rules](https://www.fastly.com/documentation/guides/next-gen-waf/rules/working-with-advanced-rate-limiting-rules/) |
 | Cache-busting attacks using manipulated query parameters | Verify if the cache busting is due to filtered navigation or query parameter changes, such as `?size=9&color=red`. | Browser challenge or dynamic challenge | [Challenge types](https://www.fastly.com/documentation/guides/security/client-challenges/how-client-challenges-work/#challenge-types) |
 | Unwanted AI crawlers or fetchers accessing your content | Check if the traffic is tagged as AI crawler, verified bot, and so on. | Block based on signal tagged with `sigsci_tags` | [Using system signals](https://www.fastly.com/documentation/guides/next-gen-waf/signals/using-system-signals/) |
 
@@ -156,7 +156,7 @@ You get baseline protection and automatic Layer 7 DDoS protection. For bot manag
 
 **Can I change the settings myself?**
 
-Not yet. Today, configuration changes are made by Adobe Commerce Support through a support ticket. Adobe plans to release a self-service interface in the Fastly module for Adobe Commerce in Q1 2027.
+Not yet. Today, configuration changes are made by Adobe Commerce Support through a support ticket. Adobe plans to release a self-service interface in the Fastly module for Adobe Commerce in early 2027.
 
 **Does Advanced Security replace the Web Application Firewall?**
 
