@@ -9,6 +9,12 @@ TQID: 'https://experienceleague.adobe.com/UUD0IiEiwh0sZKMkclOJtoC2bKYcmDN3WAWD16
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
     internal-label: Configuration
@@ -53,7 +59,7 @@ To use [!DNL Payment Services], you'll need to connect your Commerce instance fi
 
 Compatibility modules are available for Hyvä Themes and Hyvä Checkout on [!DNL Adobe Commerce] and [!DNL Magento Open Source]. See [Hyvä Themes requirements](hyva-themes.md#requirements) and [Hyvä Checkout requirements](hyva-checkout.md#requirements) for supported versions and prerequisites.
 
-## Standard vs. Advanced [!DNL Payment Services] Experience
+## Standard and Advanced [!DNL Payment Services] Experience
 
 [!DNL Payment Services] provides **Standard** (Express Checkout) and **Advanced** (fully supported) payment options and onboarding flows, depending on the country in which you operate.
 
@@ -109,7 +115,7 @@ See [Connect](connect.md) for more information on setting up your [!DNL Payment 
 
 ![check](assets/icon-check.png)  (L2/L3 pricing capabilities – US Only)
 
-![check](assets/icon-check.png)  Available in 37 countries. Australia, Austria, Belgium, Bulgaria, Canada, China, Cyprus, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hong Kong, Hungary, Ireland, Italy, Japan, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Mexico, Netherlands, Norway, Poland, Portugal, Romania, Singapore, Slovakia, Slovenia, Spain, Sweden, United Kingdom, United States. **Negotiated rates available in United States (US), Canada (CA), Australia (AU), France (FR), United Kingdom (GB), Italy (IT), Netherlands (NL), Germany (DE)**
+![check](assets/icon-check.png)  Available in 37 countries including Australia, Austria, Belgium, Bulgaria, Canada, China, Cyprus, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hong Kong, Hungary, Ireland, Italy, Japan, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Mexico, Netherlands, Norway, Poland, Portugal, Romania, Singapore, Slovakia, Slovenia, Spain, Sweden, United Kingdom, United States. **Negotiated rates available in United States (US), Canada (CA), Australia (AU), France (FR), United Kingdom (GB), Italy (IT), Netherlands (NL), Germany (DE)**
 
 [![learn more](assets/learn-more-button.svg)](onboard.md)
 
