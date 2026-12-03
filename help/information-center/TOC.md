@@ -24,12 +24,13 @@ nudge: true
 
 - [Commerce information center](overview.md)
 - Explore Commerce platforms and services {#explore-platforms-and-services}
-   - [Platforms and services](portfolio/platform-and-services.md)
-   - [Choose a Commerce option](portfolio/choose-commerce-option.md)
-   - [Managed Operations](portfolio/managed-operations.md)
-   - [Storefronts](storefronts/overview.md)
-   - [AEM Assets Integration for Commerce](aem-assets/aem-assets-integration.md)
-   - [APIs](apis/commerce-apis.md)
+  - [Platforms and services](portfolio/platform-and-services.md)
+  - [Choose a Commerce option](portfolio/choose-commerce-option.md)
+  - [Agentic Commerce](portfolio/agentic-commerce.md)
+  - [Managed Operations](portfolio/managed-operations.md)
+  - [Storefronts](storefronts/overview.md)
+  - [AEM Assets Integration for Commerce](aem-assets/aem-assets-integration.md)
+  - [APIs](apis/commerce-apis.md)
 - [Get started by role](get-started/get-started-by-role.md)
 - Insights and guidance {#insights-and-guidance}
    - [Overview](guidance-and-insights/overview.md)
