@@ -25,12 +25,6 @@ topic_v2:
 
 # Advanced Security: stop unwanted traffic before it reaches your store
 
-<table style="table-layout:auto">
-<tr style="border: 0;">
-   <td valign="middle" style="vertical-align: middle;"><img alt="Portrait of Matt Johnson" src="../assets/implementation-guides/advanced-security-author-avatar-mjohnson.jpeg" width="96"><br><strong>Matt Johnson</strong><br><em>Principal Product Manager</em></td>
-</tr>
-</table>
-
 Adobe Commerce Advanced Security is an optional add-on that helps protect your Adobe Commerce on Cloud Infrastructure storefront from automated and high-volume traffic. This traffic can disrupt sales, slow your site, and put customers and their data at risk. Advanced Security adds three protections at the network edge, before traffic reaches your store: bot management, advanced rate limiting, and Layer 7 (application-layer) DDoS protection. Advanced Security is powered by Fastly, the content delivery network (CDN) that already serves your Commerce on Cloud storefront.
 
 This page explains, at a business level, what Advanced Security does, what it does not do, and what you need to do to get the most from it. For technical details, see the [Adobe Commerce Advanced Security](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/cdn/advanced-security) guide.
