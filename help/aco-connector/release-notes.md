@@ -49,6 +49,12 @@ These release notes describe all releases for the [!DNL Adobe Commerce Optimizer
 
 ## 2026 Releases
 
+### 1.2.2 Release
+
+_December 4, 2026_
+
+![Fix](../assets/fix.svg) Improve API Request URL Validation. <!--MDEE-1495-->
+
 ### 1.2.1 Release
 
 _October 19, 2026_
