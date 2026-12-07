@@ -112,7 +112,7 @@ The out-of-process totals collector and tax collection webhooks now use the cart
 
 ### List a customer's order-edit chains
 
-The new `customer.order_chains` GraphQL query lists a customer's order-edit chains, an original order and every order edited from it, for the current store view. Chains with the most recent activity are listed first. <!-- ACCS-2226, ACCS-2248 -->
+The new GraphQL `Customer.order_chains` object lists a customer's order-edit chains, an original order, and every order edited from it, for the current store view. Chains with the most recent activity are listed first. <!-- ACCS-2226, ACCS-2248 -->
 
 To enable this feature, contact your Adobe Commerce Customer Success Manager or create a support ticket.
 
