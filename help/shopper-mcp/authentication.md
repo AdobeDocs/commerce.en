@@ -37,7 +37,7 @@ Shopper MCP adds an **[!UICONTROL Agentic Commerce]** resource at the top level 
 
 >[!NOTE]
 >
->[!BADGE SaaS only]{type=Positive url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service projects only (Adobe-managed SaaS infrastructure)."} The default **[!UICONTROL Developers (Default)]** and **[!UICONTROL Users (Default)]** roles do not include the **[!UICONTROL Agentic Commerce]** resources. You cannot rename or delete these roles, but you can edit their resources in the same way.
+>[!BADGE SaaS only]{type=Positive url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service projects only (Adobe-managed SaaS infrastructure)."} Each instance includes default roles. **[!UICONTROL Administrators (Default)]** and **[!UICONTROL Integrations (Default)]** have access to all resources, including **[!UICONTROL Agentic Commerce]**. **[!UICONTROL Developers (Default)]** and **[!UICONTROL Users (Default)]** do not include the **[!UICONTROL Agentic Commerce]** resources. You cannot rename or delete the default roles, but you can edit their resources in the same way. Before you click **[!UICONTROL Save Role]**, open the **[!UICONTROL Role Info]** tab and click **[!UICONTROL Confirm Identity]** next to **[!UICONTROL Verify Identity with Adobe IMS]**. The role is not saved until your Adobe identity is verified.
 
 | Resource | Grants access to | Resource ID |
 | --- | --- | --- |
