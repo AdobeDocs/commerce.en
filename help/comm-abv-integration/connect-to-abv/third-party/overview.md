@@ -12,6 +12,10 @@ Merchants on platforms such as [!DNL Salesforce B2C Commerce], [!DNL SAP Commerc
 >
 >This capability is available with both [!DNL Adobe Commerce Optimizer] and headless [!DNL Adobe Commerce Optimizer]. This guide uses [!DNL Adobe Commerce Optimizer] to refer to both.
 
+The following video demonstrates the integration between Adobe Brand Visibility and Adobe Commerce Optimizer using a Salesforce Commerce Cloud storefront.
+
+>[!VIDEO](https://video.tv.adobe.com/v/3509183)
+
 ## Benefits {#benefits}
 
 - **No replatforming.** [!DNL Adobe Commerce Optimizer] works alongside your existing platform, storefront, and catalog system.
