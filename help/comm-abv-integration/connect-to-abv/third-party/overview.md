@@ -12,6 +12,15 @@ Merchants on platforms such as [!DNL Salesforce B2C Commerce], [!DNL SAP Commerc
 >
 >This capability is available with both [!DNL Adobe Commerce Optimizer] and headless [!DNL Adobe Commerce Optimizer]. This guide uses [!DNL Adobe Commerce Optimizer] to refer to both.
 
+## How data flows {#data-flow}
+
+![Integration overview](../../assets/abv-integration-overview.png)
+
+| Direction | What moves |
+| --- | --- |
+| **External catalog to [!DNL Adobe Brand Visibility]** | Your connected catalog provides product and URL data that [!DNL Adobe Brand Visibility] uses to generate opportunities and suggestions. |
+| **[!DNL Adobe Brand Visibility] to catalog and storefront** | Approved catalog enrichment is written as described in [Supported catalog sources](../../overview.md#supported-catalog-sources). Approved PDP enrichment is delivered to AI agents at the storefront through Optimize at Edge. |
+
 The following video demonstrates the integration between Adobe Brand Visibility and Adobe Commerce Optimizer using a Salesforce Commerce Cloud storefront.
 
 >[!VIDEO](https://video.tv.adobe.com/v/3509183)
