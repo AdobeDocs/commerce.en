@@ -157,7 +157,7 @@ The command has no checkpoint. It continues after the highest entity ID already 
 >- Do not combine it with `--cleanup-feed`. The feed table is truncated first, and the resync starts from the beginning.
 >- After an interrupted run, reset the indexer (`bin/magento indexer:reset <indexer_code>`) before continuing; otherwise the command refuses to start.
 >
->This option is intended for non-production environments. In production, run a full resync again.
+>This option is intended for the initial resync, when no entity updates happen in the background (for example, by cron jobs). An updated entity with a higher ID is added to the feed table, and the command skips all unsynchronized entities below that ID. In other cases, run a full resync again.
 
 **Example:**
 
