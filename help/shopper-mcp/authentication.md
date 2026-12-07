@@ -45,7 +45,7 @@ Shopper MCP adds an **[!UICONTROL Agentic Commerce]** resource at the top level 
 | **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** | The **[!UICONTROL Shopper MCP]** page and **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL Shopper MCP]** | `AdobeCommerce_ShopperMcpEnablement::shopper_mcp` |
 | **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** | **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** | `AdobeCommerce_Oauth2Server::config` |
 
-The **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** and **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** resources control only the Shopper MCP and OAuth2 sections of the Commerce configuration page. To open the configuration page itself (**[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]**), the role also needs the core resource of the same name. Select both in the role resource tree.
+The **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** and **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** resources show the Shopper MCP and OAuth2 sections on the Commerce configuration page, but they don't grant access to the page itself. To open the configuration page (**[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]**), the role also needs the core resource of the same name. Select both in the role resource tree.
 
 Role changes take effect the next time a user signs in. After you change a role, ask users with that role to sign out and sign in again.
 
