@@ -1,242 +1,243 @@
 ---
 title: Adobe Commerce Optimizer Connector
-description: Learn how to connect your data from your Commerce cloud or on-premises project to Adobe Commerce Optimizer
-feature: Personalization, Integration, Configuration
+description: Learn how the [!DNL Adobe Commerce Optimizer Connector] syncs catalog data from Commerce to [!DNL Adobe Commerce Optimizer] for search and storefront delivery.
+feature: Integration, Storefront, Configuration
 badgePaas: label="PaaS only" type="Informative" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."
-hidefromtoc: yes
-hide: yes
-
+autotag-review: '2026-06-09T19:00:00.000Z'
+nudge: true
+TQID: 'https://experienceleague.adobe.com/v769V06jl-9YfovpL3HOB-FxovIMZyHxOlHXHvkQmbc'
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+feature_v2:
+  - id: d1e21356-0064-4f48-9089-16e3f0dbd2a6
+    internal-label: Storefront
+  - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
+    internal-label: Configuration
+  - id: e8818fe6-9c8b-4bc0-9ef8-377a10b7bc75
+    internal-label: Architecture
+  - id: c32adafa-ed01-4b31-997e-2413013911b0
+    internal-label: Integrations
+  - id: f08fa0de-a550-4acd-b570-f81cf1d03aaf
+    internal-label: Commerce ecosystem
+  - id: 00451af3-7b97-5414-9992-3a6c269e413f
+    internal-label: Paas
+  - id: 4067ab89-2e97-5de1-8d98-de8318461a8d
+    internal-label: Products
+  - id: 58c984c2-e237-5c50-9718-500e40d1e82c
+    internal-label: Merchandising
+  - id: 5a951749-fac9-5bc7-9a98-ebe4ff066437
+    internal-label: Cloud
+  - id: 76cfaac4-e563-56dd-8938-708bf8b84956
+    internal-label: Attributes
+  - id: 8cd50456-5eb0-5364-922a-f14161feb828
+    internal-label: Checkout
+  - id: 8d0b446f-5b16-5a10-b272-01143504a11c
+    internal-label: System
+  - id: adedf70c-c1e1-5734-acdc-c5c43b114964
+    internal-label: Release Notes
+  - id: bcd8874c-7b93-5596-bdaa-22660e84df14
+    internal-label: Deploy
+  - id: bd989d82-1e15-4534-88db-f1f51dd77ffa
+    internal-label: Accounts
+  - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
+    internal-label: Integration
+  - id: d3b92bef-63fa-5031-a925-d04d9362d616
+    internal-label: Saas
+  - id: da76473c-f99b-5ad0-9b14-896aed473f8a
+    internal-label: Services
+  - id: dec06508-d41f-555a-87e8-29e8bcdfa95a
+    internal-label: Recommendations
+  - id: e9004f3c-09ae-5d24-acd2-fa0987fdb66e
+    internal-label: Companies
+  - id: f37757d8-3174-5335-b977-1161792f965d
+    internal-label: Personalization
+subfeature_v2:
+  - id: ae62cf09-5996-4921-bda8-fbe67b62e470
+    internal-label: Storefront configuration
+  - id: f8ddfd3b-6194-46e8-a176-0e918039be56
+    internal-label: Cloud architecture
+  - id: dad884f1-e840-49a1-970e-2f965bdbc410
+    internal-label: Extensions
+  - id: 3c398179-d35a-51ba-b317-6c5b95feef5e
+    internal-label: Logs
+  - id: a1d22079-48b9-5e69-9ee6-eb236068ef34
+    internal-label: Search
+  - id: e396cff5-f586-484c-89f0-7f1da3308f92
+    internal-label: GraphQL
+  - id: f56d26ed-050b-4fb7-b29b-8e6e994e80a2
+    internal-label: B2B
+role_v2:
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+topic_v2:
+  - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
+    internal-label: Administration
+  - id: e0eb8757-182f-49f3-94a4-1587d16f5094
+    internal-label: Personalization
+  - id: df401a2a-327d-468c-a5e4-b7b7ccd071a0
+    internal-label: Data integration
+  - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
+    internal-label: Metadata
+  - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
+    internal-label: Implementation
+  - id: c1579802-ddd4-4214-8a91-97b2066abe11
+    internal-label: Troubleshooting
 ---
+# [!DNL Adobe Commerce Optimizer Connector]
 
-# Adobe Commerce Optimizer Connector for Commerce
+The [!DNL Adobe Commerce Optimizer Connector] is a native, first-party integration between [!DNL Adobe Commerce] (cloud or on-premises) and [!DNL Adobe Commerce Optimizer]. It synchronizes catalog and pricing data from your [!DNL Adobe Commerce] stores into [!DNL Adobe Commerce Optimizer] so you can:
 
-The Adobe Commerce Connector is the integration bridge that synchronizes catalog and pricing data between an existing Adobe Commerce Cloud on cloud or on-premises deployment and Adobe Commerce Optimizer composable catalog data model. This enables features such as dynamic AI search, recommendations, fast-loading headless storefronts, including Adobe Commerce storefronts on Edge Delivery Services, and real-time performance analytics.
+- Power **AI-driven product discovery and recommendations**
+- Run **high-performance headless storefronts** (including Commerce storefronts powered by [!DNL Edge Delivery Services])
+- Analyze **before and after** KPIs and data-sync health in a single place
 
->[!NOTE]
->
->This documentation describes a product in early-access development and does not reflect all functionality intended for general availability.
+[!DNL Adobe Commerce] remains your system of record for products, prices, and catalog structure. [!DNL Adobe Commerce Optimizer] becomes your experience and merchandising layer, serving fast, relevant results to any connected storefront or channel.
 
-## Architecture and experience
+## Key benefits {#key-benefits}
 
-The Adobe Commerce Connector operates by mapping Commerce's `website/store/storeview` catalog hierarchy to Adobe Commerce Optimizer `channel/policy/source` data model.
+| Benefit | What it means for you |
+| --- | --- |
+| **No custom connector to build** | Use a supported, first-party integration instead of writing and maintaining bespoke feeds and scripts. |
+| **Faster time to value with [!DNL Adobe Commerce Optimizer]** | Turn on AI search, recommendations, and headless storefronts on top of your existing [!DNL Adobe Commerce] deployment. |
+| **Aligned with Commerce scopes** | Automatically maps websites, store views, and customer groups into [!DNL Adobe Commerce Optimizer] catalog constructs (Catalog Sources and Price Books). |
+| **Operational visibility** | Monitor feed health, last sync times, and per-SKU status from a dedicated [!UICONTROL Data Feed Sync Status] view. |
+| **Future-ready path toward SaaS** | Provides a phased migration path from Commerce on cloud or on-premises to [!DNL Adobe Commerce as a Cloud Service] + [!DNL Adobe Commerce Optimizer], without re-platforming. |
 
-Instead of configuring and managing Commerce Services (Live Search and Product Recommendations) from the Commerce Admin, you use [Adobe Commerce Optimizer Merchandising tools](../optimizer/merchandising/overview.md) to manage product discovery (Live Search) and recommendations (Product Recommendations) rule configuration.  The Adobe Commerce instance becomes the data-origin for catalog and price data. When the data is updated in Commerce, the updates are synced to the Adobe Commerce Optimizer instance.
+## Connector architecture {#connector-architecture}
 
-## Workflows
+The following diagram illustrates the end-to-end architecture for the connector, from [!DNL Adobe Commerce] through [!DNL Adobe Commerce Optimizer] and out to storefronts and checkout systems.
 
-The Connector enables several key workflows:
+![Adobe Commerce Optimizer Connector end-to-end architecture diagram](./assets/aco-connector-end2end-architecture.png){width="700" zoomable="yes"}
 
-* **Export Commerce catalog data to Adobe Commerce Optimizer**—price and price book data is exported at the `website` level. Product and product attribute data is exported at the `store view` level. By default, catalog data sync is enabled for all Commerce scopes (websites and store views).
+In this architecture:
 
-  To enable this workflow, use Composer to install the `adobe-commerce/commerce-data-export-aco-adapter` PHP extension, and then provide the IMS credentials to authenticate the connection between the Commerce project.
+- [!DNL Adobe Commerce] (on cloud or on-premises) is the system of record and feed producer
+- The connector exports catalog, price, and category feeds
+- [!DNL Adobe Commerce Optimizer] ingests and normalizes the feed data into catalog sources, price books, and catalog views
+- Storefronts (Commerce storefront on [!DNL Edge Delivery Services] or custom headless builds) call [!DNL Adobe Commerce Optimizer] GraphQL APIs for discovery and recommendations and call [!DNL Adobe Commerce] or another connected third-party platform for cart and checkout operations
 
-* **Map the Commerce `website/store/storeview` data to export to Adobe Commerce Optimizer**
+Built on [[!DNL SaaS Data Export]](/help/data-export/overview.md), the connector maps collected feeds to the [!DNL Catalog Data Ingestion API] format and handles authentication and submission. See [Connector sync pipeline](/help/aco-connector/connector-sync-pipeline.md) for synchronization behavior, scope control, and error handling.
 
-  You have the option to customize the Adobe Commerce Optimizer exporter settings to export data only for specific scopes by updating the exporter configuration from the Store grid in Admin (**[!UICONTROL Stores]** -> [!UICONTROL Settings] -> **[!UICONTROL All Stores]**).
+## How the connector works with [!DNL Adobe Commerce] {#how-the-connector-works-with-adobe-commerce}
 
-* **Merchandising rule configuration and management**
+The [!DNL Adobe Commerce Optimizer Connector] supports B2C catalog synchronization. It syncs catalog and pricing feeds from an [!DNL Adobe Commerce] instance and maps store views, websites, and customer groups to catalog sources and price books in [!DNL Adobe Commerce Optimizer]. It does not sync B2B shared catalog or company-assignment configuration. After the sync, configure catalog views and policies in [!DNL Adobe Commerce Optimizer] Studio.
 
-  When the Connector is enabled, merchandising rules for product discovery and recommendations are defined and managed from Adobe Commerce Optimizer UI, not from the [!UICONTROL Live Search] and [!UICONTROL Product Recommendations] pages in the Commerce Admin.
+![Mapping [!DNL Adobe Commerce] data to [!DNL Adobe Commerce Optimizer]](./assets/storeview-to-catalogview-mapping.png){width="750" zoomable="yes"}
 
-* **Deploy your Commerce Storefront on Edge Delivery Services**
+### Base catalog mapping
 
-  After setting up the integraation with Adobe Commerce Optimizer, you can set up and deploy a Commerce Storefront on Edge Delivery services to deliver ultra-fast performance, scalability, seamless content authoring, integrated personalization, and reduced operational costs using the composable, API-driven architecture and modular components available with Adobe Commerce Optimizer.  
+The connector maps [!DNL Adobe Commerce] catalog data to the [!DNL Adobe Commerce Optimizer] catalog model:
 
-## Requirements to use the integration
+- **Store view → Catalog Sources** — Each store view becomes a separate catalog source in [!DNL Adobe Commerce Optimizer]. That source includes localized product attributes and any store-view-specific data.
+- **Website → Price Books** — Each [!DNL Adobe Commerce] website maps to one or more price books in [!DNL Adobe Commerce Optimizer]. Website pricing and customer group pricing export as price books and price entries.
+- **Customer group → Price book entries** — [!DNL Adobe Commerce] customer group pricing appears as additional entries in the relevant price books.
 
-* Adobe Commerce 2.4.7+
+After the connector syncs the catalog data, configure the merchandising model in [!DNL Adobe Commerce Optimizer] Studio. For example, configure:
 
-  * PHP 8.2, 8.3, or 8.4
-  * Composer 2.x
+- **Catalog Views and Policies** for region-, brand-, or customer-specific subsets
+- **Product Discovery** for search, facets, and merchandising rules
+- **[!DNL Product Recommendations]**
 
-* Adobe Commerce Optimizer license with a provisioned sandbox instance.
+### B2B connector behavior {#b2b-shared-catalog-projection-specification}
 
-* Access to [repo.magento.com](https://repo.magento.com) to download the Commerce Connector metapackage using Composer.
+The [!DNL Adobe Commerce Optimizer Connector for B2B] extends the base connector with a one-way projection of B2B shared catalog and company-assignment configuration into protected catalog experiences. [!DNL Adobe Commerce] remains the system of record for catalog and pricing data. The B2B connector builds on the base catalog and pricing sync and manages its connector-generated projections.
 
-* Admin access to an [Adobe Commerce Optimizer sandbox instance](https://experienceleague.adobe.com/en/docs/commerce-learn/tutorials/adobe-commerce-optimizer/create-first-instance).
-
-The Adobe Commerce user configuring the integration must have:
-
-* Administrator access to the Adobe Commerce Admin.
-
-* [Command line access to the Adobe Commerce application server](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/user-access).
-
-* Developer access to the [IMS Organization](https://experienceleague.adobe.com/en/docs/core-services/interface/administration/organizations?) where the Adobe Commerce Optimizer project is provisioned.
-
-## Get Started
-
-1. **Set up the Integration**
-
-   1. [Install the Commerce Connector package](#install-the-commerce-connector-package).
-
-   1. [Get the required values for configuring the Commerce Optimizer connection](#get-required-values-for-configuring-the-commerce-optimizer-connection)
-
-   1. [Enable the Adobe Commerce Optimizer integration](#enable-the-adobe-commerce-optimizer-integration).
-
-   1. [Verify that the data sync is working](#verify-that-the-data-sync-is-working).
-
-   1. [Customize the data export configuration](#customize-commerce-data-export-configuration) (optional).
-
-1. **[Configure Adobe Commerce Optimizer stores](#configure-adobe-commerce-optimizer-stores)**
-
-1. **[Set up a Commerce Storefront on Edge Delivery Services](#set-up-a-commerce-storefront-on-edge-delivery-services)**
-
-## Install the Commerce Connector package
-
-The Adobe Commerce Connector Composer metapackage is available to all Commerce merchants with an active license for Adobe Commerce Optimizer.
-
-### Installation steps
-
-1. Add the `adobe-commerce/commerce-data-export-aco-adapter` module using Composer:
-
-  ```shell
-   composer require adobe-commerce/commerce-data-export-aco-adapter
-  ```
-
-1. Deploy the changes to your Adobe Commerce staging environment.
-
-  After your changes are deployed, the Commerce Optimizer Optimizer option is available in the Commerce Admin menu.
+For the projection mapping, runtime authorization flow, and protection boundary, see [B2B shared catalog projection](b2b-shared-catalog-projection.md). For setup instructions, see [Get started with the B2B connector](/help/aco-connector/get-started-b2b-shared-catalogs.md).
 
 >[!NOTE]
 >
->For detailed extension installation instructions, see the following guides:
+>For details on configuring [!DNL Adobe Commerce Optimizer], see [[!DNL Adobe Commerce Optimizer] Merchandising tools](/help/optimizer/overview.md#quick-tour).
+
+## Typical workflows {#typical-workflows}
+
+These workflows describe how teams set up and use the [!DNL Adobe Commerce Optimizer Connector]. For details on how to set up the integration and enable these workflows, see [Get Started](/help/aco-connector/get-started.md).
+
+### Initial setup and configuration {#initial-setup}
+
+See [Configuration steps](/help/aco-connector/get-started.md#configuration-steps) in the _Get Started_ guide.
+
+### Ongoing data synchronization {#ongoing-sync}
+
+After the initial configuration, the connector supports:
+
+- **Full catalog sync** for initial migration or large structural changes
+- **Delta syncs** for ongoing updates when products or prices change
+- **Resync commands** for synchronizing targeted feeds
+
+For automated sync behavior, cron schedules, and error handling, see [Connector sync pipeline](/help/aco-connector/connector-sync-pipeline.md). Before a full catalog sync or large update, use [Estimate data volume and sync time](/help/aco-connector/reference/estimate-data-volume-sync-time.md) to plan timing and avoid site disruption.
+
+The following feeds are available for the [!DNL Adobe Commerce Optimizer Connector]:
+
+- `products` - products data
+- `productAttributes` - metadata for product attributes
+- `priceBooks` - price books
+- `prices` - product prices
+- `categories` - categories data
+
+For additional details, see the following topics:
+
+- Verify catalog data sync and manually resync connector feeds: [Manage synchronization](/help/aco-connector/data-sync-status.md)
+- For [!DNL Adobe Commerce] CLI resync operations, see [Sync feeds using the Commerce CLI](/help/data-export/data-export-cli-commands.md)
+- [[!DNL Adobe Commerce Optimizer Connector] modules and feed endpoints](/help/aco-connector/reference/connector-reference.md)
+- [Field mapping for connector feeds](/help/aco-connector/reference/field-mapping.md)
+
+### Configure merchandising and storefronts {#merchandising-storefronts}
+
+Once [!DNL Adobe Commerce] data is available in [!DNL Adobe Commerce Optimizer], use [[!DNL Adobe Commerce Optimizer] Studio](/help/optimizer/overview.md#quick-tour) to connect merchandising and storefront experiences to your synced catalog. Typical next steps include:
+
+- **Catalog views and policies** — For the base connector, define region-, brand-, or customer-specific subsets and access rules from the [!UICONTROL Store setup] menu. To restrict who can query a catalog view, see [Private catalog views](/help/optimizer/setup/private-catalog-view.md)
+- **Product discovery and recommendations** — Configure search, facets, merchandising rules, synonyms, and recommendation units in the [!UICONTROL Merchandising] menu. Search and recommendation behavior is managed in [!DNL Adobe Commerce Optimizer]; [!DNL Live Search] and [!DNL Product Recommendations] settings in the [!DNL Adobe Commerce] Admin no longer apply to these flows
+- **Storefront connections** — Point Commerce storefronts on [!DNL Edge Delivery Services] or third-party headless builds at the correct [!DNL Adobe Commerce Optimizer] tenant, catalog view, and Merchandising API endpoints. For custom headless integrations, see [Headless storefront integration](/help/aco-connector/headless-storefront.md). For an example third-party integration, see the [Salesforce Commerce Connector for [!DNL Adobe Commerce Optimizer]](/help/optimizer/developer/salesforce-connector.md)
+- **Checkout** — Keep cart, checkout, order management, and customer accounts on [!DNL Adobe Commerce] or a connected third-party platform. Use [!DNL App Builder] and [!DNL API Mesh] for cart handoff when needed
+
+For step-by-step configuration guidance, see [Get Started](/help/aco-connector/get-started.md) and the [[!DNL Adobe Commerce Optimizer] Merchandising tools](/help/optimizer/overview.md#quick-tour).
+
+## Supported scenarios {#supported-scenarios}
+
+The base [!DNL Adobe Commerce Optimizer Connector] supports B2C merchants with [!DNL Adobe Commerce] on cloud and on-premises deployments who want to adopt [!DNL Adobe Commerce Optimizer] without rebuilding their backend.
+
+The separate [!DNL Adobe Commerce Optimizer Connector for B2B] extends the base connector to synchronize shared catalog configuration and automatically project custom shared catalogs as private catalog views. For details, see [B2B catalog projection](b2b-shared-catalog-projection.md).
+
+**Common use cases:**
+
+- **Storefront migration to Edge Delivery**
+  Keep your existing [!DNL Adobe Commerce] backend, move PLP/Search/PDP to [!DNL Edge Delivery Services] storefronts powered by [!DNL Adobe Commerce Optimizer].
+
+- **Scaling catalog and search performance**
+  Offload heavy catalog indexing and search to [!DNL Adobe Commerce Optimizer] SaaS (Software as a Service) services while maintaining product and price ownership in [!DNL Adobe Commerce].
+
+## Responsibilities and implementation prerequisites {#responsibilities-prerequisites}
+
+[!DNL Adobe Commerce] is the system of record for products, pricing, and customer groups. Make changes in [!DNL Adobe Commerce], and the connector syncs them to [!DNL Adobe Commerce Optimizer].
+
+**[!DNL Adobe Commerce Optimizer] is responsible for:**
+
+- Catalog modeling (catalog sources, price books, catalog views, policies)
+- Product discovery and recommendations
+- Storefront metrics, data-sync dashboards, and success metrics reports
+
+**The connector does not:**
+
+- Modify [!DNL Adobe Commerce] cart, checkout, or order flows
+- Automatically provision storefront projects (Commerce Storefront / [!DNL Edge Delivery Services] tooling handles that)
+
+**Before you begin:**
+
+- Verify that [!DNL Adobe Commerce] meets the minimum version and [!DNL Adobe Commerce Optimizer Connector] requirements. See [Get Started](/help/aco-connector/get-started.md#requirements-to-use-the-integration) for details.
+- Ensure that you have IMS org access, an [!DNL Adobe Commerce Optimizer] instance, and the necessary credentials and region details.
+
+>[!MORELIKETHIS]
 >
->[Install extension on Adobe Commerce on Cloud Infrastructure](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/configure-store/extensions)
->
->[Install extension Adobe Commerce on-premises](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/tutorials/extensions)
-
-## Get required values for configuring the Commerce Optimizer connection
-
-### Get API credentials
-
->[!NOTE]
->
->If you already have a developer project configured with the Data Ingestion API in the IMS organization where your Commerce Optimizer instance is deployed, you can get the required API credentials and organization ID from the OAUTH-server-to-server credentials in that project.
-
-Create a new developer project in Adobe Developer console to get Adobe Commerce Optimizer Ingestion API credentials to configure the integration between Commerce and Commerce Optimizer instances. For instructions, see [Obtain IMS Credentials](https://developer.adobe.com/commerce/services/optimizer/data-ingestion/authentication/#obtain-ims-credentials) in the *Merchandising Developer Guide*.
-
-After you create the project, save the following values from the OAUTH Server-to-Server credentials page:
-
-* **Organization ID** (`org_id`)
-
-* **IMS `client_id` and `client_secret`**
-
-### Get Adobe Commerce Optimizer instance details
-
-Save the following values from your Adobe Commerce Optimizer instance details.
-
-* **Instance ID—**The unique identifier for your Adobe Commerce Optimizer instance. Also known as the tenant ID.
-
-  Get the instance ID from the URL to access your Adobe Commerce Optimizer instance. For example, in the URL `https://na1-sandbox.admin.commerce.adobe.com/1234567890abcdef`, the instance ID is `1234567890abcdef`.
-
-* **Region—**The region where your Adobe Commerce Optimizer sandbox instance is hosted.
-
-  Get the region from the Adobe Commerce Optimizer URL. For example, in the URL `https://na1-sandbox.admin.commerce.adobe.com/1234567890abcdef`, the region is `na1`.
-
-## Enable the Adobe Commerce Optimizer integration
-
->[!IMPORTANT]
->
->Data sync processing starts as as you run the configuration command. By default, catalog data sync is enabled for all Commerce scopes (websites and store views). Depending on the size of your catalog, the data sync process can take many hours.
-
-Using the API credentials and instance details you gathered in the previous steps, you can now configure the integration between your Commerce and Adobe Commerce Optimizer instances.
-
-1. From the Commerce Admin, select **[!UICONTROL Adobe Commerce Optimizer]** to display the configuration page with instructions.
-
-   ![Adobe Commerce Optimizer configuration page](../assets/aco-connector-config-page.png)
-
-1. From the command line, [use SSH](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/develop/secure-connections) to connect to the Commerce staging environment.
-
-1. Run the following Commerce CLI command to configure the integration, replacing the placeholder values with the values for your Commerce Optimizer project:
-
-  ```terminal
-  bin/magento aco:config:init --org_id=<<your_org_id>> --tenant_id=<<your_tenant_id>> --client_id=<<your_client_id>> --client_secret=<<your_client_secret>> --region=<<na1>> --type=sandbox
-  ```
-
-1. Verify the connection by returning to the Commerce Admin and selecting the [!UICONTROL Adobe Commerce Optimizer] option.
-
-   When you click the option, it opens the Adobe Commerce Optimizer UI in a new tab.
-
-## Verify that the data sync is working
-
-You can check the data sync from both the Commerce Admin and Commerce Optimizer.
-
-* The **[Data Feed Sync Status page](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/data-transfer/data-sync/data-feed-sync-status.md)** shows the progress of the catalog data synchronization from Commerce to Adobe Commerce Optimizer.
-
-* The **[[!UICONTROL Data Sync] page](https://experienceleague.adobe.com/en/docs/commerce/optimizer/setup/data-sync)** in Adobe Commerce Optimizer shows the catalog data transferred from your Commerce instance.
-
-1. Verify that catalog data is flowing from Commerce to Commerce Optimizer:
-
-   From the Commerce Admin, open the [!UICONTROL Data Feed Sync Status] page by selecting [!UICONTROL System]** > [!UICONTROL Data Transfer] > **[!UICONTROL Data Feed Sync Status]**.
-
-    ![Data Feed Sync Status page with feed item status reporting](./assets/data-feed-sync-status.png)
-
-    If the data sync has started, the feed data shows successfully sent records. You can also view and troubleshoot sync issues by viewing the details for each feed.
-
-1. Verify that Adobe Commerce Optimizer is receiving the catalog data:
-
-   From the Commerce Optimizer menu, select **[!UICONTROL Data Sync]** to open the Data Sync page.
-
-   ![Data Sync](./assets/data-sync.png)
-
-### Troubleshooting
-
-If the data sync has not started, ensure that the catalog indexes are valid. If the indexes are invalid, run the following command from the Commerce CLI to reindex the catalog data:
-
-```terminal
-bin/magento indexer:reindex" catalog indexer re-index CLI command to start PaaS to ACO catalog data synchronization.
-```
-
-## Customize Commerce data export configuration
-
-You have the option to customize the Adobe Commerce Optimizer exporter settings to export data only for specific scopes by updating the exporter configuration from the Store grid in Admin (**[!UICONTROL Stores]** -> [!UICONTROL Settings] -> **[!UICONTROL All Stores]**).
-
-* At the `website` level, disabling the exporter setting stops the export of prices and price book data to Adobe Commerce Optimizer.
-
-* At the `storeview` level, disabling the exporter setting stops the export of products and product attributes to Adobe Commerce Optimizer.
-
-When the configuration is changed, the corresponding indexes are invalidated to trigger re-export of the affected entities.
-
-## Configure Adobe Commerce Optimizer stores
-
-Configure Adobe Commerce Optimizer stores by creating catalog views and policies.​ See [Creating Catalog Views](../optimizer/setup/catalog-view.md) in the Adobe Commerce Optimizer Guide.
-
-Note that price books are created automatically from Adobe Commerce customer groups.
-
-## Set up a Commerce Storefront on Edge Delivery Services
-
-This section provides a high-level overview of the steps required to set up your Commerce storefront. Detailed information is available in the [Adobe Commerce Storefront] (https://experienceleague.adobe.com/developer/commerce/storefront/) documentation site.
-
-1. Clone and deploy Adobe Commerce Storefront boilerplate to EDS using the [Site Creator tool](https://da.live/app/adobe-commerce/storefront-tools/tools/site-creator/site-creator).
-
-1. [Set up a local development environment](https://experienceleague.adobe.com/developer/commerce/storefront/get-started/create-storefront/#set-up-local-environment).
-
-1. [Install GraphQL Storefront Compatibility package](https://experienceleague.adobe.com/developer/commerce/storefront/setup/configuration/storefront-compatibility/install/).​
-
-1. [Configure CORS headers for Commerce instance in cloud environment](#configure-cors-headers-for-commerce-instance).
-
-1. [Connect the storefront to Commerce data sources](#connect-the-storefront-to-commerce-data-sources).
-
-### Configure CORS headers for Commerce instance
-
-To allow GraphQL requests to come from an Edge Delivery Services (EDS) storefront to Adobe Commerce on cloud or on-premises environment, add specific Cross-Origin Resource Sharing (CORS) headers to the Adobe Commerce GraphQL endpoints.​ For instructions, see [CORS setup](https://experienceleague.adobe.com/developer/commerce/storefront/setup/configuration/cors-setup/) in the *Adobe Commerce Storefront* documentation.
-
-### Connect the storefront to Commerce data sources
-
-In the GitHub repository for the Storefront boilerplate code, update the storefront configuration file, `config.json` with the following parameters:
-
-* `"commerce-core-endpoint": "Commerce cloud instance GraphQL endpoint"`, for example `https://{{your store}}/graphql`.
-
-* `"commerce-endpoint": "Commerce Optimizer instance GraphQL endpoint"`, for example `https://na1-sandbox.api.commerce.adobe.com/{{instanceId}}/v1/catalog​`.
-
-* `"AC-Environment-Id": "Customer organization ID"` - Get this value from the [Commerce cloud project](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/overview#project-overview).
-
-* `"AC-View-ID": "Catalog view ID in Commerce Optimizer Admin"` - Get this value from the [catalog view details](../optimizer/setup/catalog-view.md#view-details) in Adobe Commerce Optimizer.
-
-* `"AC-Price-Book-ID": "base::b6589fc6ab0dc82cf12099d1c2d40ab994e8410c"` — Get this value from the list of assigned price books in the [catalog view details](../optimizer/setup/catalog-view.md#view-details) in Adobe Commerce Optimizer.
-
-* `"AC-Source-Locale": "catalogSource"`— Specify the source associated with the Commerce storeview to connect to the storefront. You can see available sources from the [Data Sync](../optimizer/setup/data-sync.md) page in Adobe Commerce Optimizer.
-
-For more information, see [Storefront configuration](https://experienceleague.adobe.com/developer/commerce/storefront/setup/configuration/commerce-configuration/) in the *Adobe Commerce Storefront* documentation.
-
-
+> - [Get Started with the [!DNL Adobe Commerce Optimizer Connector]](/help/aco-connector/get-started.md) — Set up the integration and enable key workflows.
+> - [Connector sync pipeline](/help/aco-connector/connector-sync-pipeline.md) — Understand sync mechanism, initialization, and error handling.
+> - [Manage synchronization](/help/aco-connector/data-sync-status.md) — Verify catalog data sync and manually resync feeds.
+> - [Field mapping for connector feeds](/help/aco-connector/reference/field-mapping.md) — Review field-level data mapping for all feeds.
+> - [Troubleshooting scenarios](/help/aco-connector/troubleshooting/troubleshooting-scenarios.md) — Resolve misconfiguration or unexpected sync results.
+> - [Release notes](/help/aco-connector/release-notes.md) — Review connector updates and known issues.

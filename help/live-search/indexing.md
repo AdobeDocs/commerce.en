@@ -2,6 +2,21 @@
 title: Indexing
 description: Learn how [!DNL Live Search] indexes product attribute properties.
 exl-id: 01cbbf56-2e12-4ad0-a56d-de0fe13df50f
+TQID: https://experienceleague.adobe.com/8STop-AunMGpKCLgjQaywtpPRNHF-l7sobRnh82QOXI
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+feature_v2:
+  - id: d1e21356-0064-4f48-9089-16e3f0dbd2a6
+    internal-label: Storefront
+  - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
+    internal-label: Configuration
+role_v2:
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+topic_v2:
+  - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
+    internal-label: Metadata
 ---
 # Indexing
 
@@ -31,6 +46,8 @@ To construct a dynamic query, the search service needs to know which attributes 
 
 `vendor/magento/module-catalog-data-exporter/etc/et_schema.xml`
 
+To understand how searchable attributes and weights interact with **exact**, **near**, same-field, and cross-field matching at query time, see [Search matching and ranking](search-relevance-matching.md).
+
 ![[!DNL Live Search] indexing client search diagram](assets/indexing-pipeline.svg)
 
 1. Check merchant for [!DNL Live Search] entitlement.
@@ -44,7 +61,7 @@ When [!DNL Live Search] is configured and synchronized during onboarding, it can
 
 The following events trigger a full sync and index build:
 
-* Onboarding [catalog data sync](install.md#synchronize-catalog-data)
+* Onboarding [catalog data sync](install.md#sync)
 * Changes to attribute metadata
 
 For example, changing the `Use in Search` property of the `color` attribute from `No` to `Yes` changes the attribute metadata to `searchable=true`, and triggers a full sync and reindex. The following attribute metadata trigger a full sync and reindex when changed:
@@ -56,7 +73,7 @@ For example, changing the `Use in Search` property of the `color` attribute from
 
 ### Streaming product updates
 
-After the initial index is built during [onboarding](install.md#synchronize-catalog-data), the following incremental product updates are continuously synced and reindexed:
+After the initial index is built during [onboarding](install.md#sync), the following incremental product updates are continuously synced and reindexed:
 
 * New products added to the catalog
 * Changes to product attribute values

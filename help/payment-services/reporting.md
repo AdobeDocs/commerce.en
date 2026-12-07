@@ -1,9 +1,35 @@
 ---
 title: Reporting
-description: Use the Transactions report to get visibility into transaction authorization rates and transaction trends.
+description: Use the [!DNL Payment Services] Transactions report in the Admin to review authorization rates, transaction results, response codes, and trends on Adobe Commerce on cloud, on-premises, and SaaS deployments.
 role: User
 level: Intermediate
 exl-id: dd1d80f9-5983-4181-91aa-971522eb56fa
+TQID: https://experienceleague.adobe.com/G4EOSDBdBepDJG0HyuCcQlq3-megOqpOGzSbEEnT1jc
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+feature_v2:
+  - id: ba9e5be9-7de1-4f71-a5d2-baead0e425ee
+    internal-label: Security
+  - id: bd989d82-1e15-4534-88db-f1f51dd77ffa
+    internal-label: Accounts
+  - id: c1256247-af4b-46d8-9dca-0c654ecfa157
+    internal-label: Order Management System
+  - id: d1e21356-0064-4f48-9089-16e3f0dbd2a6
+    internal-label: Storefront
+  - id: f42e0a1a-0d79-488d-a83f-f2c30672b137
+    internal-label: Reporting
+role_v2:
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
+level_v2:
+  - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
+    internal-label: Intermediate
+topic_v2:
+  - id: aa2f3246-cb95-4b30-8899-fdf7d73550cc
+    internal-label: Reporting
+  - id: d095671a-1355-40aa-8b5f-06c33c68080b
+    internal-label: Security
 ---
 # Reporting
 
@@ -21,15 +47,31 @@ You can download the Transactions report in a .csv file format for use in existi
 
 >[!NOTE]
 >
->You cannot view financial reports if you have not [onboarded and activated Live mode](production.md#enable-live-payments) for [!DNL Payment Services].
+> You cannot view financial reports if you have not [onboarded and activated Live mode](production.md#enable-live-payments) for [!DNL Payment Services].
 
 ## Transactions report view
 
 The Transactions report view is available in the Transactions view of Payment Services. It includes all available information about transactions for your store(s).
 
-On the _Admin_ sidebar, go to **[!UICONTROL Sales]** > **[!UICONTROL Payment Services]** > _[!UICONTROL Transactions]_ > **[!UICONTROL View Report]** to see the detailed tabular Transactions report view.
+On the _Admin_ sidebar, go to **[!UICONTROL Sales]** > **[!UICONTROL [!DNL Payment Services]]** > _[!UICONTROL Transactions]_ > **[!UICONTROL View Report]** to see the detailed tabular Transactions report view. From **[!UICONTROL Home]**, you can also choose **[!UICONTROL View Report]** under **[!UICONTROL Transactions]** in [!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer].
+
+>[!BEGINTABS]
+
+>[!TAB Adobe Commerce on cloud and on-premises]
 
 ![Transactions report view](assets/transactions-report-view.png){width="800" zoomable="yes"}
+
+>[!TAB Adobe Commerce as a Cloud Service and Commerce Optimizer]
+
+For these SaaS deployments, the tabular Transactions report in the dashboard matches the capabilities described in this topic (filters, columns, data source, downloads, and so on). Breadcrumbs show **[!UICONTROL Home]** > **[!UICONTROL Transactions]**, and the grid includes columns such as **[!UICONTROL Order ID]**, **[!UICONTROL PayPal Transaction ID]**, **[!UICONTROL Customer ID]**, **[!UICONTROL Transaction Date]**, **[!UICONTROL Payment Method]**, **[!UICONTROL Payment Detail]**, **[!UICONTROL Card Last Four]**, **[!UICONTROL Result]**, and **[!UICONTROL Response Code]**.
+
+![Transactions report view on SaaS](assets/transactions-report-view-saas.png){width="800" zoomable="yes"}
+
+>[!NOTE]
+>
+>The SaaS [!DNL Payment Services] dashboard does not include every report or Home entry point that appears for Adobe Commerce on cloud and on-premises. See [[!DNL Payment Services] Home](payments-home.md) for what is available per deployment.
+
+>[!ENDTABS]
 
 You can configure this view, per the sections in this topic, to best present the data you desire to see.
 

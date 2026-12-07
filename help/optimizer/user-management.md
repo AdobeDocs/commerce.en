@@ -1,8 +1,34 @@
 ---
 title: User and Identity Management
 description: Learn how to create and manage users and assign user roles for [!DNL Adobe Commerce Optimizer].
-badgeSaas: label="SaaS only" type="Positive" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service and Adobe Commerce Optimizer projects only (Adobe-managed SaaS infrastructure)."
+badgeSaas: label="SaaS only" type="Positive" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service and [!DNL Adobe Commerce Optimizer] projects only (Adobe-managed SaaS infrastructure)."
 exl-id: 9ab2118d-b7e3-4e2e-adac-8f3950fe1824
+TQID: https://experienceleague.adobe.com/ORS8H-GM48FMaTL7ywENU6lJnPrz7PULLhlu5AVlzDc
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+feature_v2:
+  - id: c4f010fa-1478-4300-a88d-706fbc036a7a
+    internal-label: APIs and SDKs
+  - id: cc250cf1-34eb-4863-80d0-d170d45ea067
+    internal-label: Developer tools
+  - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
+    internal-label: Configuration
+subfeature_v2:
+  - id: a743e5dc-8f37-4b5d-a848-03c32ca30598
+    internal-label: App Builder
+  - id: ce84ce08-883f-4337-ae83-6bb1855ca732
+    internal-label: API Mesh
+role_v2:
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
+topic_v2:
+  - id: e0eb8757-182f-49f3-94a4-1587d16f5094
+    internal-label: Personalization
 ---
 # User management
 
@@ -16,8 +42,8 @@ You can assign users to any of the following roles:
 
 - **Admin** - There are three different types of admin roles:
     - [System admins](https://helpx.adobe.com/enterprise/using/admin-roles.html){target="_blank"} - The system admin has access to all products and product profiles in the organization through the Adobe Admin Console.
-    - [Product admins](#add-a-product-admin) - Product admins can [manage users, roles, and permissions for the product](#add-users-and-admins) in the [!DNL Adobe Admin Console].
-    - [Product profile admins](#add-users-developers-and-product-profile-admins) - Product profile admins can manage users for the product in the [!DNL Adobe Admin Console].
+    - [Product admins](#add-a-product-admin) - Product admins can [manage users, roles, and permissions for the product](#add-users) in the [!DNL Adobe Admin Console].
+    - [Product profile admins](#add-developers-and-product-profile-admins) - Product profile admins can manage users for the product in the [!DNL Adobe Admin Console].
 
 ## Add a product admin
 
@@ -26,6 +52,8 @@ You can assign users to any of the following roles:
 >[!NOTE]
 >
 >Assign product admins the [User role](#add-users) before adding them as product admins. The User role is required for basic Commerce permissions.
+
+There are two different ways to add product admin users to [!DNL Adobe Commerce Optimizer] based on when your organization was provisioned. In early access organizations, each user who is assigned the product admin role has permission to manage all instances in the organization. In General Availability (GA) organizations provisioned after October 13, 2025, you can assign a user as the product admin for specific instances. When the product admin user logs in, they can see only the instances they have permission to manage.
 
 >[!TAB GA (Provisioned after October 13, 2025)]
 
@@ -45,7 +73,7 @@ You can assign users to any of the following roles:
 
 1. Click **+** to add products.
 
-1. Select the existing Commerce Optimizer instance to add the admin to. Commerce Optimizer instances use the following format: `Adobe Commerce - <instance-name> - ACO - <environment-type> - <tenant-id>`.
+1. Select the existing Commerce Optimizer instance to add the admin to. Commerce Optimizer instances use the following format: `Adobe Commerce - <instance-name> - Commerce Optimizer - <environment-type> - <tenant-id>`.
 
 1. Select the product profile.
 
@@ -77,7 +105,7 @@ The following instructions provide information on how to add users to the [!DNL 
 
 >[!NOTE]
 >
->Only product admins and system admins can add users and developers to the Adobe Commerce Optimizer product.
+>Only product admins and system admins can add users and developers to the [!DNL Adobe Commerce Optimizer] product.
 
 >[!BEGINTABS]
 
@@ -91,7 +119,7 @@ The following instructions provide information on how to add users to the [!DNL 
 
 1. Select the [!UICONTROL **Adobe Commerce**] product.
 
-1. Select the Commerce Cloud Manager product if you want to add the user to the cloud manager interface, where they can create and manage Commerce Optimizer instances, or select the existing Commerce Optimizer instance to add the user to. Commerce Optimizer instances use the following format: `Adobe Commerce - <instance-name> - ACO - <environment-type> - <tenant-id>`.
+1. Select the Commerce Cloud Manager product if you want to add the user to the cloud manager interface, where they can create and manage Commerce Optimizer instances, or select the existing Commerce Optimizer instance to add the user to. Commerce Optimizer instances use the following format: `Adobe Commerce - <instance-name> - Commerce Optimizer - <environment-type> - <tenant-id>`.
 
 1. Select the [!UICONTROL **Users**] tab and click [!UICONTROL **Add Users**].
 
@@ -138,7 +166,7 @@ To add developers and product profile admins, repeat the [add users](#add-users)
 You can add multiple users more efficiently with one of the following methods:
 
 - Use the **Add Users by CSV** feature in the Adobe Admin Console to perform a [bulk CSV upload](https://helpx.adobe.com/enterprise/using/bulk-upload-users.html){target="_blank"}.
-- Add multiple users to a role by creating a [user group](https://helpx.adobe.com/enterprise/using/user-groups.html){target="_blank"}. Then, add the [!UICONTROL **Adobe Commerce - Commerce Cloud Manager**] product to the user group.
+- Add multiple users to a role by creating a [user group](https://helpx.adobe.com/enterprise/using/user-groups.html){target="_blank"}. Then you can add the appropriate products to the user group.
 
 ## Identity management and single sign-on configuration
 

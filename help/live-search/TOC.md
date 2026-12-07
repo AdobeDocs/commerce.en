@@ -1,5 +1,6 @@
 ---
 user-guide-title: "[!DNL Live Search] Guide"
+breadcrumb-title: "[!DNL Live Search]"
 user-guide-description: "This guide provides detailed instructions for using [!DNL Live Search] from Adobe Commerce."
 role: Admin
 feature: Services, Search
@@ -16,6 +17,7 @@ feature: Services, Search
    - [Storefront Widgets](storefront-widgets.md)
    - [Product Listing Page](plp-styling.md)
    - [Storefront [!DNL Popover]](storefront-popover.md)
+   - [Migrate to PLP Widget](migrate-to-plp.md)
 - Admin {#live-search-admin}
    - [Performance](performance.md)
    - Facets {#facets}
@@ -35,8 +37,11 @@ feature: Services, Search
       - [Add Rules](rules-add.md)
       - [Manage Rules](rules-manage.md)
    - [Category Merchandising](category-merch.md)
+   - [Manage out-of-stock products](manage-out-of-stock-products.md)
    - [Indexing](indexing.md)
+   - {hide-from-toc}[Search matching and ranking](search-relevance-matching.md)
    - [GraphQL](graphql.md)
    - [Settings](settings.md)
+   - [Semantic search](semantic-search.md)
 - [Developer Guide](https://developer.adobe.com/commerce/services/shared-services/storefront-events/)
-- [Return to Commerce Services Home](https://experienceleague.adobe.com/docs/commerce/user-guides/home.html)
+- [Return to Commerce Services Home](https://experienceleague.adobe.com/en/docs/commerce/user-guides/home)

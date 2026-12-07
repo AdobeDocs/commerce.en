@@ -1,22 +1,26 @@
 ---
 user-guide-title: "[!DNL Adobe Commerce Optimizer] Guide"
+breadcrumb-title: "[!DNL Adobe Commerce Optimizer]"
 user-guide-description: Documentation and resources for [!DNL Adobe Commerce Optimizer].
 role: Admin, Leader, User
 feature: Personalization, Integration
 recommendations: noDisplay
+nudge: true
 ---
 # [!DNL Adobe Commerce Optimizer] {#optimizer}
 
-- [What is Adobe Commerce Optimizer?](overview.md)
-- [Get Started](get-started.md)
+- [What is [!DNL Adobe Commerce Optimizer]?](overview.md)
+- [Get started](get-started.md)
+- [Integrations](./integrations/integrations-overview.md)
 - [User and identity management](user-management.md)
 - [Shared responsibility](shared-responsibility.md)
-- [Boundaries and limitations](boundaries-limits.md)
-- [Release notes](release-notes.md)
+- [Limits and boundaries](boundaries-limits.md)
 - Managing Results {#manage-results}
-   - [Success Metrics](./manage-results/success-metrics.md)
-   - [Search Performance](./manage-results/search-performance.md)
-   - [Recommendations Performance](./manage-results/recommendation-performance.md)
+   - [Opportunities](./manage-results/opportunities.md)
+   - [Success metrics](./manage-results/success-metrics.md)
+   - [Search performance](./manage-results/search-performance.md)
+   - {hide-from-toc}[Search matching and ranking](./manage-results/search-relevance-matching.md)
+   - [Recommendations performance](./manage-results/recommendation-performance.md)
 - Merchandising {#merchandising}
    - [Overview](./merchandising/overview.md)
    - Recommendations {#recommendations}
@@ -25,7 +29,7 @@ recommendations: noDisplay
       - [Filters](./merchandising/recommendations/filters.md)
       - [Types](./merchandising/recommendations/types.md)
       - [Best practices](./merchandising/recommendations/best-practice.md)
-   - Merchandising Rules {#rules}
+   - Merchandising rules {#rules}
       - [Overview](./merchandising/rules/overview.md)
       - [Workspace](./merchandising/rules/workspace.md)
       - [Create and manage](./merchandising/rules/add.md)
@@ -41,18 +45,26 @@ recommendations: noDisplay
       - [Create and manage](./merchandising/synonyms/add.md)
       - [Types](./merchandising/synonyms/type.md)
       - [Best practices](./merchandising/synonyms/best-practice.md)
-- Store Setup {#setup}
-   - [Catalog Views](./setup/catalog-view.md)
+- Store setup {#setup}
+   - [Catalog sources](./setup/catalog-sources.md)
+   - [Catalog views](./setup/catalog-view.md)
+   - [Private catalog views](./setup/private-catalog-view.md)
+   - [Restricted access keys](./setup/restricted-access-keys.md)
+   - [Catalog layers](./setup/catalog-layer.md)
    - [Policies](./setup/policies.md)
-   - [Price Books](./setup/pricebooks.md)
-   - [Data Sync](./setup/data-sync.md)
+   - [Price books](./setup/pricebooks.md)
+   - [Product visuals](./setup/product-visuals.md)
+   - [Data sync](./setup/data-sync.md)
+   - [Semantic search](./setup/semantic-search.md)
    - Events {#events}
       - [Overview](./setup/events/overview.md)
 - [Storefront](storefront.md)
 - [Settings](settings.md)
-- Use Case {#use-case}
+- Use case {#use-case}
    - [Storefront and Catalog Admin end-to-end use case](./use-case/admin-use-case.md)
-- Developer Resources {#developer}
+- Launch site {#launch}
+   - [Launch checklist](./launch/launch-checklist.md)
+- Developer resources {#developer}
+   - [Developer guide and API references](https://developer.adobe.com/commerce/services/optimizer/)
    - [Salesforce Commerce Connector](./developer/salesforce-connector.md)
-   - [Data Ingestion REST API Reference](https://developer.adobe.com/commerce/services/reference/rest/)
-   - [Merchandising GraphQL API Reference](https://developer.adobe.com/commerce/services/reference/graphql/)
+- [Release notes](release-notes.md)

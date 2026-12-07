@@ -4,6 +4,19 @@ description: Learn about line items for [!DNL Payment Services] and how to view 
 feature: Payments, Paas, Saas
 role: User
 exl-id: f690ff94-f83d-4525-9d52-1dea25a71060
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+feature_v2:
+  - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
+    internal-label: Payments
+  - id: 00451af3-7b97-5414-9992-3a6c269e413f
+    internal-label: Paas
+  - id: d3b92bef-63fa-5031-a925-d04d9362d616
+    internal-label: Saas
+role_v2:
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
 ---
 # Line items for [!DNL Payment Services]
 
@@ -15,7 +28,29 @@ Line items for [!DNL Payment Services] are the items included in an order. These
  
 This information is useful for customer service, order management, and proper billing.
 
-This feature is enabled by default for [!DNL Payment Services]. To  view line items:
+## Configure line items
+
+Line items are enabled by default for [!DNL Payment Services]. To configure:
+
+1. On the _Admin_ sidebar, navigate to **[!UICONTROL Stores]** > _[!UICONTROL Settings]_ > **[!UICONTROL Configuration]**.
+
+1. Go to **[!UICONTROL Sales]** and select **[!UICONTROL Payment Methods]**.
+
+1. Expand the _[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_ section.
+
+1. In the _[!UICONTROL Payment Services]_ section, expand the _[!UICONTROL Line Items]_ section.
+
+1. For **[!UICONTROL Line Items Enabled]**, select `Yes` to enable (default) or `No` to disable line items.
+
+1. Click **[!UICONTROL Save Config]** to save your changes.
+
+>[!IMPORTANT]
+>
+> If you have third-party extensions that add custom fees (such as handling fees) to your orders, you may need to disable line items. [!DNL Payment Services] calculates line items based on standard Commerce order components (items, tax, shipping, and discounts). Third-party fees that are not recognized by [!DNL Payment Services] can cause a mismatch between the line item total and the order total, which may prevent checkout from completing.
+
+## View line items
+
+To view line items:
 
 1. Navigate to your [PayPal merchant dashboard](https://www.paypal.com/merchant/){target=_blank}.
 

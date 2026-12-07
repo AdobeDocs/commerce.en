@@ -1,22 +1,23 @@
 ---
 title: Merchandising Rules Best Practices
-description: Learn the best practices for implementing merchandising rules in your store.
+description: Learn the best practices for implementing merchandising rules for search, search suppression, default listings, and category pages.
 role: Admin, Developer
-badgeSaas: label="SaaS only" type="Positive" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service and Adobe Commerce Optimizer projects only (Adobe-managed SaaS infrastructure)."
+badgeSaas: label="SaaS only" type="Positive" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service and [!DNL Adobe Commerce Optimizer] projects only (Adobe-managed SaaS infrastructure)."
 exl-id: cc8d0879-c253-4ad4-8e7d-e066dff9112d
+TQID: https://experienceleague.adobe.com/DrdrBBXeMyqQr16h1LrlSoet3F6ihn57LBmPFBUXmTs
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+role_v2:
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+topic_v2:
+  - id: e0eb8757-182f-49f3-94a4-1587d16f5094
+    internal-label: Personalization
+last-update: 2026-11-23
 ---
 # Merchandising Rules Best Practices
 
-To optimize your conversion rate and revenue, you must implement effective search rules. Adjust product rankings based on sales data, stock levels, and promotions with [Merchandising rules](add.md#intelligent-ranking).
-
-It is crucial to establish a well thought out default search rule. Your [default rule](overview.md#default-rule) determines how search results are initially sorted and displayed to shoppers, enhancing their overall experience and increasing the likelihood of purchase. Regular monitoring and adjustment of this rule ensures that it continues to meet shopper needs and business objectives effectively.
-
-## Tips to optimize search rules
-
-- Pin or boost products with high sales volumes or recent sales activity.
-- Prioritize products with high ratings and positive reviews.
-- Ensure that in-stock items are ranked higher.
-- Slightly prioritize products with higher profit margins without compromising relevance.
-- Highlight products that are on sale or part of special promotions.
-- Set search rules during promotion or sales periods automatically by using the date range during your promotion period.
-- Tailor search results based on individual shopper behavior using [intelligent ranking](add.md#intelligent-ranking), such as "recommended for you", "most viewed" and so on.
+{{$include /help/_includes/ccdm-shared/merchandising/rules/best-practice.md}}

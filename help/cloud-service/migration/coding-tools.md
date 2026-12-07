@@ -1,27 +1,80 @@
 ---
-title: AI coding tools for extensions
-description: Learn how to use the AI tools for creating Commerce App Builder extensions.
+title: AI coding developer tooling for Adobe Commerce App Builder
+description: Learn how to use the AI tools for creating Commerce App Builder applications.
+feature: App Builder, Cloud
 badgeSaas: label="SaaS only" type="Positive" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service and Adobe Commerce Optimizer projects only (Adobe-managed SaaS infrastructure)."
 role: Developer
-hide: yes
-hidefromtoc: yes
+level: Intermediate
+autotag-review: '2026-06-18T16:11:12.988Z'
+TQID: 'https://experienceleague.adobe.com/ZbqP1MO-QrqAtocvmgFStqaluqQdzMm4LXlY3o4o3xY'
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+feature_v2:
+  - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
+    internal-label: Configuration
+  - id: e8818fe6-9c8b-4bc0-9ef8-377a10b7bc75
+    internal-label: Architecture
+  - id: 5a951749-fac9-5bc7-9a98-ebe4ff066437
+    internal-label: Cloud
+  - id: cc250cf1-34eb-4863-80d0-d170d45ea067
+    internal-label: Developer tools
+subfeature_v2:
+  - id: adedf3b3-e153-47a3-ae73-b5d65067b544
+    internal-label: Build system
+  - id: a743e5dc-8f37-4b5d-a848-03c32ca30598
+    internal-label: App Builder
+role_v2:
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+level_v2:
+  - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
+    internal-label: Intermediate
+topic_v2:
+  - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
+    internal-label: Implementation
 ---
-# AI coding tools for extensions
+# AI coding developer tooling for Adobe Commerce App Builder
 
-When migrating to [!DNL Adobe Commerce as a Cloud Service], you can use the AI coding tools to convert existing [!DNL Adobe Commerce] PHP extensions to [!DNL Adobe Developer App Builder] extensions. It can also be used to create new [!DNL App Builder] extensions.
+When migrating to [!DNL Adobe Commerce as a Cloud Service], you can use the AI coding tools to convert existing [!DNL Adobe Commerce] PHP extensions to [!DNL Adobe Developer App Builder] applications. You can also use these tools to create new [!DNL App Builder] applications.
 
-Using the AI coding tools provides the following benefits:
+The AI coding tools provide the following benefits:
 
 * **Enhanced development workflow**: Integrated Adobe Commerce development tools.
 * **AI-powered assistance**: Context-aware code generation and debugging.
 * **Commerce-specific features**: Specialized tools for Adobe Commerce App Builder development.
 * **Automated workflows**: Streamlined development and deployment processes.
 
+By installing the AI coding tools, you get access to:
+
+* Skills - An Adobe Commerce and App Builder specific skill set designed to guide and inform your application development.
+* Developer MCP Server
+* App Builder MCP Server
+
+## Updating to the latest version
+
+After [installing the AI coding developer tooling](#installation), you can update to the latest version by running the following command:
+
+```bash
+aio commerce extensibility tools-setup
+```
+
+This command updates the tools to the latest version.
+
 ## Prerequisites
 
-* A coding agent, such as [Cursor](https://cursor.com/download)(recommended), [Github Copilot](https://github.com/features/copilot), [Google Gemini CLI](https://github.com/google-gemini/gemini-cli), or [Claude Code](https://www.claude.com/product/claude-code)
+* Any coding agent that supports [agent skills](https://agentskills.io/home#adoption), such as:
+
+   * [Cursor](https://cursor.com/download)
+   * [Claude Code](https://claude.com/product/claude-code)
+   * [GitHub Copilot](https://github.com/features/copilot)
+   * [Devin desktop](https://devin.ai/desktop)
+   * [Gemini CLI](https://github.com/google-gemini/gemini-cli)
+   * [OpenAI Codex](https://openai.com/index/introducing-codex/)
+   * [Cline](https://cline.bot)
+
 * [Node.js](https://nodejs.org/en/download): LTS version
-* Package Manager: [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) or [yarn](https://classic.yarnpkg.com/lang/en/docs/install/#mac-stable)
+* Package Manager: [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm/) or [yarn](https://classic.yarnpkg.com/lang/en/docs/install/#mac-stable)
 * [Git](https://github.com/git-guides/install-git): For repository cloning and version control
 
 ## Installation
@@ -32,17 +85,29 @@ Using the AI coding tools provides the following benefits:
    npm install -g @adobe/aio-cli
    ```
 
-1. Install the [Adobe I/O CLI Commerce plugin](https://github.com/adobe-commerce/aio-cli-plugin-commerce):
+1. Install the following plugins:
+
+   * [Adobe I/O CLI Commerce](https://github.com/adobe-commerce/aio-cli-plugin-commerce)
+   * [Adobe I/O CLI Runtime](https://github.com/adobe/aio-cli-plugin-runtime)
+   * [App Builder CLI](https://github.com/adobe/aio-cli-plugin-app-dev)
 
    ```bash
-   aio plugins:install https://github.com/adobe-commerce/aio-cli-plugin-commerce
+   aio plugins:install https://github.com/adobe-commerce/aio-cli-plugin-commerce @adobe/aio-cli-plugin-app-dev @adobe/aio-cli-plugin-runtime
    ```
 
-1. Clone the Commerce [integration starter kit](https://developer.adobe.com/commerce/extensibility/starter-kit/integration/create-integration):
+1. Clone one of the following:
 
-   ```bash
-   git clone git@github.com:adobe/commerce-integration-starter-kit.git
-   ```
+   * Commerce [integration starter kit](https://developer.adobe.com/commerce/extensibility/starter-kit/integration/create-integration) - for building back-office integrations.
+
+      ```bash
+      git clone git@github.com:adobe/commerce-integration-starter-kit.git
+      ```
+
+   * Commerce [checkout starter kit](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/) for building or extending the checkout experience, including payments, shipping, and taxes.
+
+      ```bash
+      git clone git@github.com:adobe/commerce-checkout-starter-kit.git
+      ```
 
 1. Navigate to the starter kit directory:
 
@@ -56,57 +121,88 @@ Using the AI coding tools provides the following benefits:
    aio commerce extensibility tools-setup
    ```
 
-  The setup process will prompt you with configuration options. For the setup location, choose "Current directory" to install the tools in your current workspace:
+   The setup process prompts you with configuration options. To complete the installation, follow the prompts. The tools install in the selected directory.
 
-  ```terminal
-  ? Where would you like to setup the tools?
-  ❯ Current directory
-    New directory
-  ```
+   * Select the starter kit you want to use for your project.
 
-  When selecting the coding agent, Adobe recommends selecting `Cursor` for the best development experience:
+      ```shell-session
+      ? Which starter kit would you like to use?
+      ❯ Integration starter kit
+         Checkout starter kit
+      ```
 
-  ```terminal
-  ? Which coding agent would you like to use?
-  ❯ Cursor
-    Copilot
-    Gemini CLI
-    Claude Code
-  ```
+   * Select your preferred coding agent. Over 40 coding agents are supported, but if you do not see your preferred agent, you can use the `Other` option to install skills for any coding agent. Refer to your coding agent's documentation for instructions on how to configure the skills.
 
-  When selecting the package manager, Adobe recommends using `npm` for consistency:
+      ```shell-session
+      ? Which coding agent would you like to install skills for?
+      ❯ Cursor
+         Claude Code
+         GithubCopilot
+         Windsurf
+         Gemini CLI
+         OpenAI Codex
+         Cline
+         ...
+      ```
 
-  ```terminal
-  ? Which package manager would you like to use?
-  ❯ npm
-    yarn
-  ```
+   * The installer detects if you have NPM or Yarn installed and makes the appropriate selection automatically. However, if you do not have either installed, you are prompted to select your package manager; Adobe recommends using `npm` for consistency:
+
+      ```shell-session
+      ? Which package manager would you like to use?
+      ❯ npm
+         yarn
+      ```
 
 1. After successfully installing the coding tools, the installation process configures:
 
    * MCP server integration for Adobe Commerce development
-   * Cursor IDE rules for enhanced development experience
+   * [Agent skills](#skills) for enhanced development experience
    * Commerce-specific development tools and workflows
 
-   The following files are added to your workspace:
+   The skills and MCP tools are now installed. If you do not see the skills and MCP tools, restart your coding agent.
 
-   **Cursor**
-
-     * MCP Configuration: `.cursor/mcp.json`
-     * Rules Directory: `.cursor/rules/`
-
-   **Copilot**
-
-     * MCP Configuration: `.vscode/mcp.json`
-     * Rules Directory: `.github/copilot-instructions.md`
+>[!NOTE]
+>
+>Before deploying your project, complete the following configuration tasks:
+>
+>* Log in to [Adobe Developer Console](https://developer.adobe.com/console) using the Adobe I/O CLI.
+>* Create an App Builder project (see [Project setup](https://developer.adobe.com/commerce/extensibility/events/project-setup)).
+>* Set up environment variables in an `.env` file.
+>
+>You can complete these configuration tasks manually or leverage the AI coding tools to guide you through the process. See [Create an integration](https://developer.adobe.com/commerce/extensibility/starter-kit/integration/create-integration) for detailed configuration instructions.
 
 ## Post-installation configuration
+
+### Log in to the Adobe I/O CLI
+
+After installing the [!DNL Adobe I/O CLI], you must log in any time you want to use the MCP server.
+
+```bash
+aio auth login
+```
+
+To verify you are logged in, run the following command:
+
+```bash
+aio where
+```
+
+If you encounter issues, try logging out and logging back in:
+
+```bash
+aio auth logout
+aio auth login
+```
+
+>[!NOTE]
+>
+>Some features of the MCP server work without logging in, but the RAG (Retrieval-Augmented Generation) service does not work. The RAG service provides the AI coding agent with real-time access to the complete Adobe Commerce documentation set, enabling it to answer questions and generate code based on current Commerce development practices, APIs, and architectural patterns.
 
 ### Cursor
 
 1. Restart the Cursor IDE to load the new MCP tools and configuration.
 
-1. Verify the installation by confirming that the rules are present under the `.cursor/rules/` folder.
+1. Verify the installation by confirming that the skills are present under the `.cursor/skills/` folder.
 
 1. Enable the MCP server:
 
@@ -115,9 +211,9 @@ Using the AI coding tools provides the following benefits:
    * Locate **commerce-extensibility MCP Server** in the list
    * Toggle the server **ON** to enable the coding tools
 
-1. Verify the server status - the Commerce extensibility MCP Server should appear as:
+1. Verify the server status - the Commerce extensibility MCP Server appears as:
 
-   ```terminal
+   ```shell-session
    Status: Connected/Active
    Server: commerce-extensibility
    Configuration: Automatically configured via .cursor/mcp.json
@@ -125,9 +221,9 @@ Using the AI coding tools provides the following benefits:
 
 1. Use the following prompt to see if the agent uses the MCP server. If it does not, ask the agent explicitly to use the MCP tools available.
 
-```terminal
-What are the differences between Adobe Commerce PaaS and Adobe Commerce as a Cloud Service when configuring a webhook that activates an App Builder runtime action?
-```
+   ```shell-session
+   What are the differences between Adobe Commerce PaaS and Adobe Commerce as a Cloud Service when configuring a webhook that activates an App Builder runtime action?
+   ```
 
 ### Copilot
 
@@ -137,14 +233,14 @@ What are the differences between Adobe Commerce PaaS and Adobe Commerce as a Clo
 
 1. Enable the MCP server:
 
-   * Open the Extensions Panel by clicking the **Extensions** icon in the Activity Bar on the left sidebar or by using **Cmd+Shift+X** (macOs) or **Ctrl+Shift+X** (Windows and Linux).
-   * Click **MCP SERVERS - INSTALLED**.
-   * Click the gear icon next to **commerce-extensibility MCP Server**  and select **Start Server**, if the server is stopped.
-   * Click the gear icon again, and select **Show Output**.
+   * Open the Extensions Panel by clicking the **Extensions** icon in the Activity Bar on the left sidebar or by using **Cmd+Shift+X** (macOS) or **Ctrl+Shift+X** (Windows and Linux).
+   * Click [!UICONTROL **MCP SERVERS - INSTALLED**].
+   * Click the gear icon next to [!UICONTROL **commerce-extensibility MCP Server**] and select [!UICONTROL **Start Server**], if the server is stopped.
+   * Click the gear icon again, and select [!UICONTROL **Show Output**].
 
-1. Verify the server status. The `MCP:commerce-extensibility` output should match the following:
+1. Verify the server status. The `MCP:commerce-extensibility` output matches the following:
 
-   ```terminal
+   ```shell-session
    2025-11-13 12:58:50.652 [info] Starting server commerce-extensibility
    2025-11-13 12:58:50.652 [info] Connection state: Starting
    2025-11-13 12:58:50.652 [info] Starting server from LocalProcess extension host
@@ -158,16 +254,16 @@ What are the differences between Adobe Commerce PaaS and Adobe Commerce as a Clo
 
 1. Use the following prompt to see if the agent uses the MCP server. If it does not, ask the agent explicitly to use the MCP tools available.
 
-```terminal
-What are the differences between Adobe Commerce PaaS and SaaS when configuring a webhook that activates an App Builder runtime action?
-```
+   ```shell-session
+   What are the differences between Adobe Commerce PaaS and SaaS when configuring a webhook that activates an App Builder runtime action?
+   ```
 
 ## Sample prompt
 
-The following sample prompt creates an extension to send notifications when an order is placed.
+The following sample prompt uses the integration starter kit to create an application to send notifications when an order is placed.
 
-```terminal
-Implement an Adobe Commerce SaaS extension that will send an ERP notification when a customer places an order. The ERP notification must be sent as a POST HTTP call to <ERP URL> with the following details in the request JSON body:
+```shell-session
+Implement an Adobe Commerce SaaS application that will send an ERP notification when a customer places an order. The ERP notification must be sent as a POST HTTP call to <ERP URL> with the following details in the request JSON body:
 
 Order ID -> orderID
 Order Total -> total
@@ -175,9 +271,52 @@ Customer Email ID -> emailID
 Payment Type -> pType
 ```
 
+The following sample prompt uses the checkout starter kit to create an application that provides custom shipping methods.
+
+```shell-session
+Implement an Adobe Commerce SaaS application that provides custom shipping methods.
+The extension should:
+1. Return shipping options based on the destination postal code
+2. If postal code is in California, add an "Express California" option for $15
+3. If postal code is outside US, add an "International Standard" option for $25
+4. The carrier code should be "MYSHIP"
+```
+
+
+
+## Prompt commands
+
+In addition to prompting, you can use the `/search-commerce-docs` command to search documentation in conversations with your agent. For example:
+
+```shell-session
+/search-commerce-docs "How do I subscribe to Commerce events?"
+```
+
+## Skills
+
+While the skills are automatically invoked when you chat with your coding agent, you can also invoke them manually using the following commands:
+
+* `/architect` - Designs architecture for Adobe Commerce extensions using [!DNL App Builder] and the selected starter kit. Use when planning integrations, selecting events, designing data flows, or making architectural decisions.
+* `/developer` - Implements Adobe Commerce extensions following [!DNL App Builder] patterns and the file structure. Use when generating code, updating configuration files, or implementing runtime actions.
+* `/devops-engineer` - Deploys and operates [!DNL App Builder] extensions. Use when deploying applications, configuring environments, troubleshooting deployment issues, setting up CI/CD, or resolving onboarding errors.
+* `/product-manager` - Gathers and documents requirements for Adobe Commerce extensions. Use when starting a new project, defining acceptance criteria, clarifying business objectives, or creating `REQUIREMENTS.md` documentation.
+* `/technical-writer` - Creates comprehensive documentation for [!DNL App Builder] applications. Use when writing `README.md`, user guides, API documentation, changelogs, or ensuring documentation completeness.
+* `/tester` - Creates comprehensive tests for [!DNL App Builder] applications. Use when writing unit tests, integration tests, validating security, or ensuring code quality and coverage.
+* `/tutor` (experimental) - Teaches [!DNL Adobe Commerce] application development concepts with clear explanations and examples. Use when learning [!DNL App Builder], understanding events, or needing guidance on development patterns.
+
 ## Best Practices
 
-Adobe recommends following the following best practices when using the AI coding tools:
+Adobe recommends the following best practices when using the AI coding tools:
+
+### Plan mode
+
+When chatting with your coding agent, select **Plan** mode to create a detailed implementation plan for your project.
+
+The method for selecting **Plan** mode varies depending on the agent you are using. Refer to your agent's documentation for instructions. For example:
+
+* [Cursor](https://cursor.com/docs/agent/plan-mode)
+* [Claude Code](https://code.claude.com/docs/en/common-workflows#when-to-use-plan-mode)
+* [Gemini CLI](https://geminicli.com/docs/cli/plan-mode/)
 
 ### Checklist
 
@@ -208,22 +347,23 @@ When starting new chat:
 
 ### Workflow
 
-When developing with the AI coding tools, start with sample code or scaffolded projects. This approach ensures you are building on a solid foundation rather than starting from nothing, while also optimizing your AI development workflow.
+When developing with the AI coding tools, start with sample code or scaffolded projects. This approach ensures you are building on an established foundation rather than starting from nothing, while also optimizing your AI development workflow.
 
 This also allows you to leverage Adobe's templates and build upon proven patterns and architectures, while keeping established directory structures and conventions.
 
 Consult the following resources to get started:
 
 * [Integration starter kit](https://developer.adobe.com/commerce/extensibility/starter-kit/integration/create-integration)
+* [Checkout starter kit](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/)
 * [Adobe Commerce starter kit templates](https://github.com/adobe/adobe-commerce-samples/tree/main/starter-kit)
-* [Adobe I/O Events starter templates](https://experienceleague.adobe.com/en/docs/commerce-learn/tutorials/adobe-developer-app-builder/io-events/getting-started-io-events)
-* [App Builder sample applications](https://developer.adobe.com/app-builder/docs/resources/sample_apps)
+* [Adobe I/O Events starter templates](https://experienceleague.adobe.com/en/docs/commerce-learn/tutorials/extensibility/adobe-developer-app-builder/io-events/getting-started-io-events)
+* [App Builder sample applications](https://developer.adobe.com/app-builder/docs/resources/sample_apps/)
 
-#### Why you should use these resources
+#### Why use these resources
 
 * **Proven patterns**: Starter kits embody Adobe's best practices and architectural decisions
 * **Faster development**: Reduces time spent on boilerplate and configuration
-* **Consistency**: Ensures your extension follows established conventions
+* **Consistency**: Ensures your application follows established conventions
 * **Maintainability**: Easier to maintain and update when following standard patterns
 * **Documentation**: Starter kits come with examples and documentation
 * **Community support**: Easier to get help when using standard approaches
@@ -232,7 +372,7 @@ Consult the following resources to get started:
 
 ### Protocol
 
-The following four-phase protocol is automatically enforced by the rules system. The tools should follow this protocol automatically when developing extensions:
+The installed skills automatically enforce the following four-phase protocol. The tools follow this protocol automatically when developing applications:
 
 * Phase 1: Requirements analysis and clarification
   * When asked clarifying questions, provide complete answers.
@@ -245,11 +385,11 @@ The following four-phase protocol is automatically enforced by the rules system.
 
 For complex development involving multiple runtime actions, touchpoints, or integrations, explicitly request that the AI tools create a detailed implementation plan. When you see a high-level plan in [Phase 2](#protocol) that involves multiple components, ask for a detailed implementation plan to break it down into manageable tasks:
 
-```terminal
+```shell-session
 Create a detailed implementation plan for this complex development.
 ```
 
-Complex Adobe Commerce extensions often involve:
+Complex Adobe Commerce applications often involve:
 
 * Multiple runtime actions
 * Event configuration across multiple touchpoints
@@ -259,11 +399,15 @@ Complex Adobe Commerce extensions often involve:
 
 ### Use MCP tools
 
-The tooling defaults to MCP tools, but in certain circumstances, it can use CLI commands instead. If you want to ensure MCP tool usage, explicitly request them in your prompt.
+>[!NOTE]
+>
+>Before using MCP tools, ensure you are [logged in to the Adobe I/O CLI](#log-in-to-the-adobe-io-cli).
+
+The tooling defaults to MCP tools, but in certain circumstances it can use CLI commands instead. To ensure MCP tool usage, explicitly request them in your prompt.
 
 If you see CLI commands being used and want to use MCP tools instead, use the following prompt:
 
-```terminal
+```shell-session
 Use only MCP tools and not CLI commands
 ```
 
@@ -279,11 +423,11 @@ CLI commands can be used for the following scenarios:
 
 ### Development
 
-It is important to question unnecessary complexity created by the AI tools.
+Question unnecessary complexity created by the AI tools.
 
 When unnecessary files are added (`validator.js`, `transformer.js`, `sender.js`) for simple read-only endpoints, use the following prompts:
 
-```terminal
+```shell-session
 Why do we need these files for a simple read-only endpoint?
 Perform a root cause analysis before adding complexity
 Verify if simpler solutions exist
@@ -298,7 +442,7 @@ Use the following best practices when testing:
 After completing development of a feature in your implementation plan, test it immediately. Early testing prevents compound issues and makes debugging easier.
 
 * Do not wait until all features are complete
-* Test incrementally to catch issues early
+* To catch issues early, test incrementally.
 * Validate functionality before moving to the next feature
 
 #### Test locally first
@@ -339,53 +483,53 @@ Ask for help with testing. The tools can help with debugging, log analysis, and 
 
 **Test runtime actions**:
 
-```terminal
+```shell-session
 Help me test the customer-created runtime action running locally
 ```
 
 **Debug failures**:
 
-```terminal
+```shell-session
 Why did the subscription-updated runtime action activation fail?
 ```
 
 **Check logs**:
 
-```terminal
+```shell-session
 Help me check the logs for the last stock-monitoring runtime action invocation
 ```
 
 **Create test payloads**:
 
-```terminal
+```shell-session
 Generate test data for this Commerce event
 ```
 
-```terminal
+```shell-session
 Create a test payload for the customer_save_after event
 ```
 
 **Find runtime endpoints**:
 
-```terminal
+```shell-session
 What's the URL for this deployed action?
 ```
 
 **Handle authentication**:
 
-```terminal
+```shell-session
 How do I authenticate with this external API?
 ```
 
 **Troubleshoot**:
 
-```terminal
+```shell-session
 Help me debug why this action is returning 500 errors
 ```
 
 ### Debugging
 
-Stop and assess when things go wrong. If you encounter issues:
+Stop and assess when errors occur. If you encounter issues:
 
 * Stop and assess - Do not continue in a broken state
 * Check logs - Use activation logs to identify issues
@@ -399,7 +543,7 @@ Use the following best practices when deploying:
 
 #### Deploy incrementally
 
-Deploy only modified actions to speed up development. This will reduce the risk of breaking existing functionality and provide quicker feedback on changes. It also reduces the risk of breaking existing functionality.
+Deploy only modified actions to speed up development. This approach reduces the risk of breaking existing functionality and provides quicker feedback on changes.
 
 * Use MCP tools to deploy specific actions
 
@@ -412,21 +556,21 @@ Deploy only modified actions to speed up development. This will reduce the risk 
 
 #### Runtime cleanup
 
-After major changes, leverage the tools to clean up orphaned actions. Let the AI tooling handle the cleanup process systematically, it can efficiently identify orphaned actions, verify their status, and safely remove them without manual intervention.
+After major changes, leverage the tools to clean up orphaned actions. Let the AI tooling handle the cleanup process systematically. It can efficiently identify orphaned actions, verify their status, and safely remove them without manual intervention.
 
-```terminal
+```shell-session
 Help me identify and clean up orphaned runtime actions
 ```
 
 Request the AI tooling to list deployed actions and identify unused ones
 
-```terminal
+```shell-session
 List all deployed actions and identify which ones are no longer needed
 ```
 
 Have the AI tools remove orphaned actions using appropriate commands
 
-```terminal
+```shell-session
 Remove the orphaned actions that are no longer part of the current implementation
 ```
 
@@ -453,10 +597,38 @@ Track token usage patterns:
 
 ## What to avoid
 
-You should avoid the following anti-patterns when using the AI coding tools:
+Avoid the following anti-patterns when using the AI coding tools:
 
 * **Do not skip the clarification phase** - Always ensure Phase 1 is completed before implementation.
 * **Do not skip testing after each feature** - Test incrementally, don't wait until everything is complete.
 * **Do not add complexity without root cause analysis** - Question unnecessary file additions and request proper investigation.
 * **Do not declare success without real data testing** - Always test with actual data, not just edge cases.
 * **Do not forget runtime cleanup** - Always clean up orphaned actions after major changes.
+
+## Providing feedback
+
+Developers who are interested in providing feedback on the AI coding tools can use the `/feedback` command.
+
+This command allows you to provide text feedback and send logs to Adobe. Any logs you send are sanitized to remove private or personal information.
+
+>[!TIP]
+>
+>The user experience varies slightly depending on the IDE you are using. The following process describes the experience in Cursor.
+
+1. In your agent, type `/feedback` and select the `commerce-extensibility/feedback` command.
+
+1. Provide your feedback for the tooling in the **Feedback** field that appears at the top of the IDE and press the **Enter** key.
+
+   ![Cursor feedback command input field](../assets/feedback-response.png){width="600" zoomable="yes"}
+
+1. In the **Save Locally** field, type either `yes` or `no` and press **Enter** to indicate if you want to save a local copy of your logs.
+
+   ![Cursor feedback command save locally field](../assets/feedback-save.png){width="600" zoomable="yes"}
+
+   If you selected **Yes**, you can review the logs in your `chats` folder after sending your feedback.
+
+1. The `commerce-extensibility/feedback` command appears in your agent's chat input field. Press **Enter** or click **Send** to send your feedback to Adobe.
+
+>[!NOTE]
+>
+>If you do not see the `/feedback` command, [update to the latest version](#updating-to-the-latest-version).

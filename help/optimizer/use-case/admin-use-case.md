@@ -3,8 +3,40 @@ title: Storefront and Catalog Administrator End-to-End Use Case
 description: Learn how to use [!DNL Adobe Commerce Optimizer] to manage your catalog using catalog views and policies and how to set up your storefront based on your catalog configuration.
 role: Admin, Developer
 feature: Personalization, Integration
-badgeSaas: label="SaaS only" type="Positive" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service and Adobe Commerce Optimizer projects only (Adobe-managed SaaS infrastructure)."
+badgeSaas: label="SaaS only" type="Positive" url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service and [!DNL Adobe Commerce Optimizer] projects only (Adobe-managed SaaS infrastructure)."
 exl-id: d11663f8-607e-4f1d-b68f-466a69bcbd91
+TQID: 'https://experienceleague.adobe.com/sqz0syCSh3ls8F-WIbuzPyqeRguyXdsPw-7OerOnDes'
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+feature_v2:
+  - id: c18ed297-2187-4aec-affb-9d9654eca6fc
+    internal-label: Catalog management
+  - id: d1e21356-0064-4f48-9089-16e3f0dbd2a6
+    internal-label: Storefront
+  - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
+    internal-label: Configuration
+  - id: f37757d8-3174-5335-b977-1161792f965d
+    internal-label: Personalization
+  - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
+    internal-label: Integration
+subfeature_v2:
+  - id: ae62cf09-5996-4921-bda8-fbe67b62e470
+    internal-label: Storefront configuration
+  - id: e91a50b1-0b31-436e-9033-00e4776e94cb
+    internal-label: Categories
+role_v2:
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+topic_v2:
+  - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
+    internal-label: Customer experience
+  - id: c1579802-ddd4-4214-8a91-97b2066abe11
+    internal-label: Troubleshooting
+  - id: e0eb8757-182f-49f3-94a4-1587d16f5094
+    internal-label: Personalization
 ---
 # Storefront and Catalog Administrator End-to-End Use Case
 
@@ -20,7 +52,7 @@ This use case is designed for administrators and developers who want to learn ho
 
 Before beginning this tutorial, ensure you have the following prerequisites in place:
 
-- **Adobe Commerce Optimizer Instance**
+- **[!DNL Adobe Commerce Optimizer] Instance**
   - Access to a test instance in Cloud Manager
   - See [Get Started](../get-started.md) for setup instructions
 
@@ -47,9 +79,9 @@ In this use case, you are working with the following:
 
 1. Commerce Storefront - Render the storefront using the sample catalog data loaded into your [!DNL Adobe Commerce Optimizer] instance and the Commerce Storefront configuration files, `fstab.yaml` and `config.json`.
 
-  >[!NOTE]
-  >
-  > Learn about storefront configuration files by reviewing the [Explore the boilerplate](https://experienceleague.adobe.com/developer/commerce/storefront/get-started/boilerplate-project/) topic in the Adobe Commerce Storefront documentation.
+   >[!NOTE]
+   >
+   > Learn about storefront configuration files by reviewing the [Explore the boilerplate](https://experienceleague.adobe.com/en/tools/commerce-storefront/get-started/boilerplate-project/) topic in the Adobe Commerce Storefront documentation.
 
 ### ‌Key takeaways
 
@@ -57,7 +89,7 @@ By the end of this article, you will:
 
 - Learn the fundamentals of [!DNL Adobe Commerce Optimizer] with its performant and scalable catalog data model.
 - Learn how the catalog data model integrates with platform-agnostic storefront components built by Adobe.
-- Learn how to use Adobe Commerce Optimizer catalog views and policies to create custom catalog views and data access filters, and send the data to an Adobe Commerce storefront powered by Edge Delivery.
+- Learn how to use [!DNL Adobe Commerce Optimizer] catalog views and policies to create custom catalog views and data access filters, and send the data to an Adobe Commerce storefront powered by Edge Delivery.
 
 ## Business scenario – Carvelo Automobile
 
@@ -104,7 +136,7 @@ Ultimately, Carvelo has two major goals:
 
 ## 1. Access the [!DNL Adobe Commerce Optimizer] instance
 
-Navigate to the URL for the Commerce Optimizer application that is pre-configured with the sample data. You can find the URL in the Commerce Cloud Manager from the instance details for your Commerce Optimizer project, or get it from your system administrator. (See [Access an instance](../get-started.md#access-an-instance).)
+Navigate to the URL for the Commerce Optimizer application that is pre-configured with the sample data. You can find the URL in the Commerce Cloud Manager from the instance details for your Commerce Optimizer project, or get it from your system administrator. (See [Access an instance](../get-started.md#access-the-adobe-commerce-optimizer-application).)
 
 When you launch [!DNL Adobe Commerce Optimizer], you see the following:
 
@@ -120,7 +152,7 @@ In the left navigation, expand the _Store setup_ section and click **[!UICONTROL
 
 >[!NOTE]
 >
->You can ignore the **Global** catalog view for now.
+>You can ignore the **All views** catalog view for now.
 
 Click the info icon to review the catalog view details.
 
@@ -215,7 +247,7 @@ Create a new catalog view for the *Celport* dealer and link the following polici
 
 1. In the left rail, expand the _Store setup_ section and click **[!UICONTROL Catalog views]**.
 
-    Notice the existing catalog views: *Arkbridge*, *Kingsbluff*, and *Global*.
+    Notice the existing catalog views: *Arkbridge*, *Kingsbluff*, and *All views*.
 
     ![Existing Catalog views Page](../assets/existing-channels-list.png)
 
@@ -251,7 +283,7 @@ After you create the Celport catalog view and associated policies, the next step
 
 ## 3. Update your storefront
 
-The final piece of this tutorial involves updating the storefront that [you already created](#prerequisite) to deliver data to the new Celport catalog. In this section, you replace the catalog view ID in your storefront configuration file with the catalog view ID for Celport.
+The final piece of this tutorial involves updating the storefront that [you already created](#prerequisites) to deliver data to the new Celport catalog. In this section, you replace the catalog view ID in your storefront configuration file with the catalog view ID for Celport.
 
 1. In your local development environment, open the folder where you cloned the GitHub repository with your storefront boilerplate configuration files.
 
@@ -276,7 +308,7 @@ The final piece of this tutorial involves updating the storefront that [you alre
             "base-currency-code": "USD",
             "environment": "Production",
             "store-id": 1,
-            "store-name": "ACO Demo",
+            "store-name": "Commerce Optimizer Demo",
             "store-url": "https://www.aemshop.net",
             "store-view-id": 1,
             "store-view-name": "Default Store View",
@@ -287,6 +319,8 @@ The final piece of this tutorial involves updating the storefront that [you alre
       }
    }
    ```
+
+   +++
 
    Notice that the catalog view header includes the following values:
 
@@ -307,14 +341,14 @@ The final piece of this tutorial involves updating the storefront that [you alre
 
 1. Replace the `ac-price-book-id` value with `"east_coast_inc"`.
 
-   After you make these changes, your `config.json` file should look similar to the following, with the `ACO-tenant-id` and `celport-catalog-view-id` placeholders replaced with your values:
+   After you make these changes, your `config.json` file should look similar to the following, with the `commerce-optimizer-tenant-id` and `celport-catalog-view-id` placeholders replaced with your values:
 
    ```json
    {
      "public": {
         "default": {
         "commerce-core-endpoint": "https://www.aemshop.net/graphql",
-        "commerce-endpoint": "https://na1-sandbox.api.commerce.adobe.com/{{ACO-tenant-id}}/graphql",
+        "commerce-endpoint": "https://na1-sandbox.api.commerce.adobe.com/{{commerce-optimizer-tenant-id}}/graphql",
         "headers": {
             "cs": {
                 "ac-view-id": "{{celport-catalog-view-id}}",
@@ -326,7 +360,7 @@ The final piece of this tutorial involves updating the storefront that [you alre
                 "base-currency-code": "USD",
                 "environment": "Production",
                 "store-id": 1,
-                "store-name": "ACO Demo",
+                "store-name": "Commerce Optimizer Demo",
                 "store-url": "https://www.aemshop.net",
                 "store-view-id": 1,
                 "store-view-name": "Default Store View",
@@ -386,7 +420,7 @@ Now that you have updated the storefront configuration to use the Celport catalo
 
       Notice the different part types available and notice the prices assigned to the Kingsbluff catalog view.
 
-    These experiments demonstrate the flexibility of Adobe Commerce Optimizer—you can quickly switch between different catalog views and price books to create customized shopping experiences for different audiences without duplicating your catalog data.
+    These experiments demonstrate the flexibility of [!DNL Adobe Commerce Optimizer]—you can quickly switch between different catalog views and price books to create customized shopping experiences for different audiences without duplicating your catalog data.
 
 ## Troubleshooting
 
@@ -402,7 +436,7 @@ If you encounter issues during this tutorial, try the following solutions:
 
 - **Solution:** Verify that the attribute name exactly matches the SKU attribute in your catalog
 
-### Catalog View Issues
+### Catalog view issues
 
 **Problem:** Catalog view not appearing in the list
 
@@ -416,13 +450,13 @@ If you encounter issues during this tutorial, try the following solutions:
 
 **Problem:** No products displaying
 
-- **Solution:** Verify that the price book ID matches the one available in your Adobe Commerce Optimizer instance
+- **Solution:** Verify that the price book ID matches the one available in your [!DNL Adobe Commerce Optimizer] instance
 
 **Problem:** Search returning no results
 
 - **Solution:** Confirm that the catalog view policies allow the searched product category
 
-For additional help, see the [Adobe Commerce Optimizer documentation](../overview.md) or contact Adobe support.
+For additional help, see the [[!DNL Adobe Commerce Optimizer] documentation](../overview.md) or contact Adobe support.
 
 ## Summary
 
@@ -435,10 +469,10 @@ In this tutorial, you successfully:
 
 ## Next steps
 
-To continue learning about Adobe Commerce Optimizer:
+To continue learning about [!DNL Adobe Commerce Optimizer]:
 
 - Explore [merchandising features](../merchandising/overview.md) to personalize the shopping experience
 - Learn about [advanced policy configurations](../setup/policies.md)
 - Set up [additional catalog views](../setup/catalog-view.md) for other dealerships
 - Review the [API documentation](https://developer.adobe.com/commerce/services/optimizer/) for programmatic catalog management
-- Learn how to configure drop-in components for your Edge Delivery Services storefront to create custom storefront experiences for product discovery, recommendations, and other storefront capabilities. See the [Storefront documentation](https://experienceleague.adobe.com/developer/commerce/storefront/dropins/all/introduction/)
+- Learn how to configure drop-in components for your Edge Delivery Services storefront to create custom storefront experiences for product discovery, recommendations, and other storefront capabilities. See the [Storefront documentation](https://experienceleague.adobe.com/en/tools/commerce-storefront/dropins/all/introduction/)
