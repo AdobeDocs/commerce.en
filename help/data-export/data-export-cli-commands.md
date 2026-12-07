@@ -148,6 +148,17 @@ bin/magento saas:resync --feed products --cleanup-feed
 
 Resumes an interrupted resync operation. Only supported for `products`, `productAttributes`, and `productOverrides` feeds.
 
+The command has no checkpoint. It continues after the highest entity ID already present in the feed table, so it is reliable only in a limited case.
+
+>[!WARNING]
+>
+>- Use it only to resume a resync that was started with `--cleanup-feed`. Without a cleanup, the feed table contains data from earlier runs, and the start position is not the point where the interrupted resync stopped.
+>- Do not use it after an interrupted multi-thread resync (`--thread-count` greater than 1). Threads process batches out of order, so unfinished batches below the highest processed ID are skipped permanently.
+>- Do not combine it with `--cleanup-feed`. The feed table is truncated first, and the resync starts from the beginning.
+>- After an interrupted run, reset the indexer (`bin/magento indexer:reset <indexer_code>`) before continuing; otherwise the command refuses to start.
+>
+>This option is intended for non-production environments. In production, run a full resync again.
+
 **Example:**
 
 ```shell
