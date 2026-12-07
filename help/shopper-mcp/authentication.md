@@ -35,6 +35,10 @@ The flow uses the OAuth 2.0 authorization code grant with PKCE (Proof Key for Co
 
 Shopper MCP adds an **[!UICONTROL Agentic Commerce]** resource at the top level of the role resource tree. To grant it to a custom role, go to **[!UICONTROL System]** > _[!UICONTROL Permissions]_ > **[!UICONTROL User Roles]**, open the role, and select the resources on the **[!UICONTROL Role Resources]** tab. See [User roles](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles).
 
+>[!NOTE]
+>
+>[!BADGE SaaS only]{type=Positive url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service projects only (Adobe-managed SaaS infrastructure)."} The default **[!UICONTROL Developers (Default)]** and **[!UICONTROL Users (Default)]** roles do not include the **[!UICONTROL Agentic Commerce]** resources. You cannot rename or delete these roles, but you can edit their resources in the same way.
+
 | Resource | Grants access to | Resource ID |
 | --- | --- | --- |
 | **[!UICONTROL Agentic Commerce]** > **[!UICONTROL OAuth 2.0 Clients]** | The **[!UICONTROL OAuth 2.0 Clients]** page | `AdobeCommerce_Oauth2Server::clients` |
