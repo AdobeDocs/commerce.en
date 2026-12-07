@@ -57,3 +57,4 @@ nudge: true
    - [Enable Adobe Commerce Optimizer](implementation-guides/enable-aco.md)
    - [Provision sandbox environments](implementation-guides/provision-sandbox.md)
    - [Integrate with Adobe Experience Platform](implementation-guides/integrate-aep.md)
+   - [Stop unwanted traffic with Advanced Security](implementation-guides/advanced-security-overview.md)
