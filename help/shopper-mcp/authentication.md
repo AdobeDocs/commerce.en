@@ -47,7 +47,7 @@ Shopper MCP adds an **[!UICONTROL Agentic Commerce]** resource at the top level 
 
 The **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** and **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** resources control only the Shopper MCP and OAuth2 sections of the Commerce configuration page. To open the configuration page itself (**[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]**), the role also needs the core resource of the same name. Select both in the role resource tree.
 
-Role changes take effect the next time a user signs in. After you change a role, ask its users to sign out and sign in again.
+Role changes take effect the next time a user signs in. After you change a role, ask users with that role to sign out and sign in again.
 
 The pages are in different menus, depending on the Admin UI:
 
