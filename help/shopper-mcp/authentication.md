@@ -42,10 +42,12 @@ Shopper MCP adds an **[!UICONTROL Agentic Commerce]** resource at the top level 
 | Resource | Grants access to | Resource ID |
 | --- | --- | --- |
 | **[!UICONTROL Agentic Commerce]** > **[!UICONTROL OAuth 2.0 Clients]** | The **[!UICONTROL OAuth 2.0 Clients]** page | `AdobeCommerce_Oauth2Server::clients` |
-| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** | The **[!UICONTROL Shopper MCP]** page and **[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL Shopper MCP]** | `AdobeCommerce_ShopperMcpEnablement::shopper_mcp` |
-| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** | **[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** | `AdobeCommerce_Oauth2Server::config` |
+| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** | The **[!UICONTROL Shopper MCP]** page and **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL Shopper MCP]** | `AdobeCommerce_ShopperMcpEnablement::shopper_mcp` |
+| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** | **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** | `AdobeCommerce_Oauth2Server::config` |
 
-To open the configuration pages, the role also needs **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]**. After you change a role, its users must sign out and sign in again.
+The **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** and **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** resources control only the Shopper MCP and OAuth2 sections of the Commerce configuration page. To open the configuration page itself (**[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]**), the role also needs the core resource of the same name. Select both in the role resource tree.
+
+Role changes take effect the next time a user signs in. After you change a role, ask its users to sign out and sign in again.
 
 The pages are in different menus, depending on the Admin UI:
 
@@ -142,7 +144,7 @@ Follow the guide for your storefront:
 
 [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."}
 
-You can set the authorization server’s issuer in **[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** > **[!UICONTROL Issuer]**. If you leave the field blank, the server uses the store view’s secure base URL.
+You can set the authorization server's issuer in **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** > **[!UICONTROL Issuer]**. If you leave the field blank, the server uses the store view's secure base URL.
 
 If [!DNL Fastly] serves both your [!DNL Edge Delivery Services] storefront and [!DNL Adobe Commerce] on the same domain, configure Fastly to route requests for the following paths to [!DNL Adobe Commerce]:
 
