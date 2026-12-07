@@ -2,7 +2,6 @@
 title: Design a Commerce Platform for Shoppers and AI Agents
 description: Learn how to build a commerce platform that serves human shoppers and AI agents from a single source of truth, from catalog design and MCP to telemetry.
 role: Developer, Leader
-recommendations: noCatalog
 autotag-review: '2026-10-20T20:32:40.424Z'
 TQID: 'https://experienceleague.adobe.com/ub4oTxr4IfLGgqqz0S1npY-sn0FZb3mKq-GdjD9eDjI'
 product_v2:
@@ -130,4 +129,6 @@ Ecommerce is no longer confined to storefronts and search results. LLMs and auto
 * [Policies](/help/optimizer/setup/policies.md)
 * [AI coding developer tooling for Adobe Commerce App Builder](/help/cloud-service/migration/coding-tools.md)
 * [Commerce APIs](../../apis/commerce-apis.md)
+* [Connect to Shopper MCP Server](/help/shopper-mcp/connect.md)
+* [[!DNL Adobe Brand Concierge] integration overview](/help/comm-bc-integration/overview.md)
 * [Commerce Developer Agent playlist](https://experienceleague.adobe.com/en/playlists/commerce-developer-agent)—Watch technical videos on setting up and using the Commerce Developer Agent.
