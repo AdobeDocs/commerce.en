@@ -136,7 +136,7 @@ New Admin REST endpoints return a customer's compared products, so a custom Crea
 
 The `createCompareList`, `addProductsToCompareList`, and `assignCompareListToCustomer` GraphQL mutations now record recently compared products for logged-in customers, so these products also appear in Admin Create Order. <!-- ACCS-2333 -->
 
-This feature requires reports to be enabled. Navigate to [!UICONTROL Stores] > [!UICONTROL Configuration] > [!UICONTROL General] > [!UICONTROL Reports] > [!UICONTROL General Options] and check the following settings:
+This feature requires you to [enable reports](https://experienceleague.adobe.com/en/docs/commerce-admin/config/general/reports). Navigate to [!UICONTROL Stores] > [!UICONTROL Configuration] > [!UICONTROL General] > [!UICONTROL Reports] > [!UICONTROL General Options] and check the following settings:
 
 * Set **[!UICONTROL Enable Reports]** to **[!UICONTROL Yes]**
 * Set **[!UICONTROL Enable "Add Product To Compare List" Report]** to **[!UICONTROL Yes]**
