@@ -14,7 +14,9 @@ Merchants on platforms such as [!DNL Salesforce B2C Commerce], [!DNL SAP Commerc
 
 ## How data flows {#data-flow}
 
-![Integration overview](../../assets/abv-integration-overview.png)
+The following image shows how a third-party commerce catalog is sent to [!DNL Adobe Brand Visibility] through [!DNL Adobe Commerce Optimizer].
+
+![Third-party integration overview](../../assets/abv-integration-overview.png)
 
 | Direction | What moves |
 | --- | --- |
