@@ -20,6 +20,9 @@ Your catalog remains the source of truth. You review and approve every suggestio
 >
 >This guide covers the Commerce side of the integration. For general information about [!DNL Adobe Brand Visibility], see the [[!DNL Adobe Brand Visibility] documentation](https://experienceleague.adobe.com/en/docs/brand-visibility/using/home).
 
+
+![Integration overview](./assets/data-flow-overview.png)
+
 ## Who this guide is for {#who-this-is-for}
 
 - **Digital marketers and merchandisers** who want product data to be accurate and consistent in AI-generated answers and need a controlled way to improve catalog copy at scale.
@@ -45,15 +48,6 @@ How approved **catalog** enrichment reaches your catalog depends on where your c
 | [!DNL Adobe Commerce] on cloud infrastructure or on-premises, or [!DNL Adobe Commerce as a Cloud Service] | Applied to product fields in the [!DNL Adobe Commerce] catalog. Admin users can override the enriched values. | [Connect an [!DNL Adobe Commerce] catalog](connect-to-abv/cloud-on-prem.md) |
 | [!DNL Adobe Commerce Optimizer] (including headless) | Stored in [!DNL Adobe Commerce Optimizer] as a catalog layer named [!DNL Adobe Brand Visibility]. The base catalog is unchanged. | [Connect an [!DNL Adobe Commerce Optimizer] catalog](connect-to-abv/optimizer.md) |
 | Third-party commerce platform, such as [!DNL Salesforce B2C Commerce] or [!DNL SAP Commerce] | Stored in [!DNL Adobe Commerce Optimizer] as a layer. Your sync-back integration retrieves the values and writes them to your platform. | [How third-party integration works](connect-to-abv/third-party/overview.md) |
-
-## How data flows {#data-flow}
-
-![Integration overview](./assets/abv-integration-overview.png)
-
-| Direction | What moves |
-| --- | --- |
-| **External catalog to [!DNL Adobe Brand Visibility]** | Your connected catalog provides product and URL data that [!DNL Adobe Brand Visibility] uses to generate opportunities and suggestions. |
-| **[!DNL Adobe Brand Visibility] to catalog and storefront** | Approved catalog enrichment is written as described in [Supported catalog sources](#supported-sources). Approved PDP enrichment is delivered to AI agents at the storefront through Optimize at Edge. |
 
 ## Get started {#get-started}
 
