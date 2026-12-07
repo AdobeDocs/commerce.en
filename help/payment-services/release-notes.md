@@ -275,7 +275,7 @@ _September 18, 2025_
 
 [!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce versions 2.4.4 and newer
 
-![Fixed issue](../assets/fix.svg)<!-- PAY-6164 --> Now, [!DNL Payment Services] uses base currency for the available shipping methods in the [PayPal server-side shipping callback (SSSC)](https://developer.paypal.com/docs/multiparty/checkout/standard/customize/shipping-module/).
+![Fixed issue](../assets/fix.svg)<!-- PAY-6164 --> Now, [!DNL Payment Services] uses base currency for the available shipping methods in the [PayPal server-side shipping callback (SSSC)](https://developer.paypal.com/platforms/checkout/standard/customize/shipping-module).
 
 ![Fixed issue](../assets/fix.svg)<!-- PAY-6267 --> The **Ship To** block is hidden on the checkout page when **In-Store Pickup (ISPU)** is selected.
 
@@ -372,7 +372,7 @@ _December 13, 2024_
 
 ![New](../assets/fix.svg)<!-- PAY-5789 --> [!DNL Payment Services] now supports [3D Secure authentication with Google Pay](security.md#3ds), enhancing security for merchants and customers during payment transactions.
 
-![Fix](../assets/fix.svg)<!-- PAY-5703 --> [!DNL Payment Services] adds the ability for [customers to save cards directly in their **My Account**](vaulting.md#vaulting-without-purchase), improving convenience and simplifying future checkouts. `Vault without purchase functionality might not be 100% compatible with Adobe Commerce 2.4.4 due to a known issue with` [`GraphQL authorization mechanisms`](https://developer.adobe.com/commerce/webapi/graphql/usage/authorization-tokens/).
+![Fix](../assets/fix.svg)<!-- PAY-5703 --> [!DNL Payment Services] adds the ability for [customers to save cards directly in their **My Account**](vaulting.md#vaulting-without-purchase), improving convenience and simplifying future checkouts. `Vault without purchase functionality might not be 100% compatible with Adobe Commerce 2.4.4 due to a known issue with` [`GraphQL authorization mechanisms`](https://developer.adobe.com/commerce/webapi/graphql/usage/authorization-tokens).
 
 ![Fix](../assets/fix.svg)<!-- PAY-5762 --> Fixed an issue where coupon codes were not applied on the order review page when the order was initiated from the product detail page (PDP).
 
@@ -448,7 +448,7 @@ _June 4, 2024_
 
 ![New](../assets/new.svg)<!-- PAY-4877 --> Now, [!DNL Payment Services] supports [L2/L3 pricing capabilities](levels-card-payment-transactions.md#level-2-and-level-3). This feature is only available for [!DNL Payment Services] customers with IC++ pricing enabled. If you want to use L2/L3 processing data for [!DNL Payment Services], contact your [!DNL Payment Services] account manager.
 
-![Fix](../assets/fix.svg)<!-- PAY-5455 -->[!DNL Payment Services] allows you to enable Apple Pay directly from the extension without downloading and hosting the [domain association file](https://developer.paypal.com/docs/checkout/apm/apple-pay/#register-your-live-domain).
+![Fix](../assets/fix.svg)<!-- PAY-5455 -->[!DNL Payment Services] allows you to enable Apple Pay directly from the extension without downloading and hosting the [domain association file](https://developer.paypal.com/v5/apple-pay/integrate#register-your-live-domain-on-paypal).
 
 ## v2.5.0
 

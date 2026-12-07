@@ -44,7 +44,7 @@ The Payment Card Industry (PCI) established a set of requirements for businesses
 
 See [PCI Compliance Guidelines](https://experienceleague.adobe.com/en/docs/commerce-admin/start/compliance/payments/compliance-pci){target="_blank"} for more information.
 
-Merchants can complete a [self-assessment questionnaire (SAQ)](https://www.pcisecuritystandards.org/pci_security/completing_self_assessment){target="_blank"}, which is a self-validation tool to assess security for cardholder data.
+Merchants can complete a [self-assessment questionnaire (SAQ)](https://www.pcisecuritystandards.org/merchants/){target="_blank"}, which is a self-validation tool to assess security for cardholder data.
 
 ### Credit Card Fields
 
@@ -71,7 +71,7 @@ Orders placed for the buyer by the merchant or store personnel are not configure
 >[!MORELIKETHIS]
 >
 > * See [3DS in settings](configure-admin.md#3ds) for more information.
-> * See [test cards](https://developer.paypal.com/docs/checkout/advanced/customize/3d-secure/test/) in the PayPal developer documentation for more information on specific credit cards for 3DS testing.
+> * See [test cards](https://developer.paypal.com/v5/expanded/3d-secure/test-scenarios) in the PayPal developer documentation for more information on specific credit cards for 3DS testing.
 
 ### Card vaulting
 

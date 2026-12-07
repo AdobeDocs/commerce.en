@@ -47,7 +47,7 @@ To use [!DNL Payment Services], you'll need to connect your Commerce instance fi
 
    >[!TIP]
    >
-   > See our [Adobe Commerce Services Connector](https://experienceleague.adobe.com/en/docs/commerce-learn/tutorials/admin/adobe-commerce-services/configure-adobe-commerce-services-connector) tutorial video for additional information.
+   > See our [Adobe Commerce Services Connector](https://experienceleague.adobe.com/en/docs/commerce-learn/tutorials/cloud-infrastructure-and-self-hosted/store-administration/adobe-commerce-services/configure-adobe-commerce-services-connector) tutorial video for additional information.
 
 1. If you have already connected your instance, navigate to the [onboarding](onboard.md) page for next steps.
 

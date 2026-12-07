@@ -145,7 +145,7 @@ bin/magento cache:clean:payment_services_merchant_scopes
 
 >[!WARNING]
 >
-> Integration with Level 2 and Level 3 processing with PayPal is available for US merchants only. See [payment processing](https://developer.paypal.com/docs/checkout/advanced/processing/){target=_blank} in the PayPal Developer documentation for more information.
+> Integration with Level 2 and Level 3 processing with PayPal is available for US merchants only. See [payment processing](https://developer.paypal.com/expanded/level2-level3-processing){target=_blank} in the PayPal Developer documentation for more information.
 
 If you want to use L2/L3 processing data for [!DNL Payment Services], or if you have any questions, please reach out to your [!DNL Payment Services] account manager.
 

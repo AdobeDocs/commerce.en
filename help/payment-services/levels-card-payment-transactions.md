@@ -42,7 +42,7 @@ role_v2:
 
 ![Card details](assets/cards-details-level-processing.png){width="500" zoomable="yes"}
 
-See [payment processing](https://developer.paypal.com/docs/checkout/advanced/processing/){target=_blank} in the PayPal Developer documentation for more information.
+See [payment processing](https://developer.paypal.com/expanded/level2-level3-processing){target=_blank} in the PayPal Developer documentation for more information.
 
 ### Level 1
 
