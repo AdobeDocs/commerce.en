@@ -20,6 +20,7 @@ Use these checks to resolve common issues with Shopper MCP Server connections an
 | Recommendations tool missing | Confirm that [!DNL Product Recommendations] is enabled for the tenant. |
 | Wrong products or store data | Check the environment ID and the website, store, and store view codes. |
 | Cart or checkout call fails | Confirm that your deployment supports the tool, that required cart or address values are present, and, where applicable, that `X-Magento-Admin-Endpoint` is set. |
+| **[!UICONTROL OAuth 2.0 Clients]** or **[!UICONTROL Shopper MCP]** missing from the Admin menu | Grant the **[!UICONTROL Agentic Commerce]** resources to the user's role. Custom roles do not receive them automatically. See [Admin permissions](authentication.md#admin-permissions). |
 | Custom tools missing from `tools/list` | Run `php bin/onboard-custom-tools get` to confirm the registration, and `refresh` after you deploy tool changes. See [Register custom tools](custom-tools/register.md). |
 
 For the full list of headers, see [Connect to Shopper MCP Server](connect.md#headers).
