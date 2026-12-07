@@ -53,7 +53,7 @@ These release notes describe all releases for the [!DNL Adobe Commerce Optimizer
 
 _December 4, 2026_
 
-![Fix](../assets/fix.svg) Improve API Request URL Validation. <!--MDEE-1495-->
+![Fix](../assets/fix.svg) **Improved the URL validation for API requests.** This fix reduces the risk of credentials being exposed to unintended destinations. <!--MDEE-1495-->
 
 ### 1.2.1 Release
 
