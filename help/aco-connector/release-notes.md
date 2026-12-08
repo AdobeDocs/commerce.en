@@ -16,6 +16,8 @@ feature_v2:
     internal-label: Commerce ecosystem
   - id: e7dae43f-215c-4cdf-90d3-c5a461a6e669
     internal-label: Admin tools and workspace
+  - id: adedf70c-c1e1-5734-acdc-c5c43b114964
+    internal-label: Release Notes
 subfeature_v2:
   - id: dad884f1-e840-49a1-970e-2f965bdbc410
     internal-label: Extensions
@@ -47,12 +49,51 @@ These release notes describe all releases for the [!DNL Adobe Commerce Optimizer
 
 ## 2026 Releases
 
+### 1.2.2 Release
+
+_December 4, 2026_
+
+![Fix](../assets/fix.svg) **Improved the URL validation for API requests.** This fix reduces the risk of credentials being exposed to unintended destinations. <!--MDEE-1495-->
+
+### 1.2.1 Release
+
+_October 19, 2026_
+
+![Fix](../assets/fix.svg) **Preserved category synchronization behavior**–The Adobe Commerce Optimizer Connector retains URL path and store view code as category feed identifiers, maintaining correct synchronization. When categories move within a category tree, new paths are synchronized, and previous paths are removed.<!--MDEE-1473-->
+
+### 1.2.0 Release
+
+_October 13, 2026_
+
+![Fix](../assets/fix.svg) Enable stores feed for Payment service. <!--MDEE-1459-->
+![Fix](../assets/fix.svg) Product videos now sync to [!DNL Adobe Commerce Optimizer], preserving their configured sort order. <!--DATA-7320-->
+
+### 1.1.1 Release
+
+_September 30, 2026_
+
+![Fix](../assets/fix.svg) Product image order is preserved in commerce experiences—The [!DNL Adobe Commerce Optimizer Connector] now syncs each product image's sort order to Adobe Commerce Optimizer, so product images display in the intended sequence.<!--MDEE-1468-->
+
+### 1.1.0 Release
+
+_September 2, 2026_
+
+![New](../assets/new.svg) **Category attributes now included in catalog sync**–The [!DNL Adobe Commerce Optimizer Connector] now syncs category attributes and their metadata to [!DNL Adobe Commerce Optimizer], so custom category attributes are available for merchandising. <!--MDEE-1373-->
+
+### 1.0.17 Release
+
+_September 1, 2026_
+
+![Fix](../assets/fix.svg) **Faster catalog sync for stores with multiple store views**–The [!DNL Adobe Commerce Optimizer Connector] now filters products and categories by store view before extracting feed data, instead of extracting every store view and discarding the irrelevant results afterward. This update significantly reduces sync and resync time for catalogs with many store views. <!--MDEE-1441-->
+
 ### 1.0.16 Release
 
 _August 7, 2026_
 
 ![Fix](../assets/fix.svg) **Catalog sync no longer stalls on invalid configuration**–Fixed an issue where catalog synchronization could run indefinitely if the [!DNL Adobe Commerce Optimizer Connector] configuration was missing or invalid. Sync now completes and logs a warning instead of continuing to run. <!--MDEE-1413-->
+
 ![Fix](../assets/fix.svg) **More reliable [!DNL Adobe Commerce Optimizer] Admin requests**–Fixed an issue where the [!DNL Adobe Commerce Optimizer Connector] could use an incorrect URL for [!DNL Adobe Commerce Optimizer] admin requests, which could cause those requests to fail. <!--COMOPT-2288-->
+
 ![Fix](../assets/fix.svg) **More reliable refresh and patch operations**–Fixed an issue where refresh and patch operations could target the wrong environment, which could cause the requests to fail. <!--COMOPT-2288-->
 
 ### 1.0.15 Release

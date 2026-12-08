@@ -3,7 +3,7 @@ title: AEM Assets Integration for Commerce
 description: Learn how to integrate Adobe Experience Manager Assets with your [!DNL Commerce] instance to create and manage the media files for your Commerce storefront.
 feature: CMS, Media, Configuration, Integration
 exl-id: f450752a-bef1-419e-ad14-ff8879ab204b
-TQID: https://experienceleague.adobe.com/CTDmM7Ox2rQ-55F1BVTg-C8DPBEuEpzFxXGtWpnjXKs
+TQID: 'https://experienceleague.adobe.com/CTDmM7Ox2rQ-55F1BVTg-C8DPBEuEpzFxXGtWpnjXKs'
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
@@ -14,6 +14,12 @@ feature_v2:
     internal-label: Storefront
   - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
     internal-label: Configuration
+  - id: ddbd0f6e-b569-5a04-8a70-55058777c373
+    internal-label: CMS
+  - id: 4ca54350-01cb-5b22-8966-5f2873dc6d90
+    internal-label: Media
+  - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
+    internal-label: Integration
 subfeature_v2:
   - id: e91a50b1-0b31-436e-9033-00e4776e94cb
     internal-label: Categories
@@ -47,6 +53,16 @@ The AEM Assets Integration addresses this challenge by automating asset manageme
 * **Dynamic Asset Updates** – Product images and marketing assets automatically reflect the latest changes in AEM Assets, keeping storefronts accurate and relevant.
 
 * **Streamlined Catalog Management** – Automates asset refresh and cleanup, minimizing manual effort and ensuring a consistent, well-maintained product catalog.
+
+* **Localized image alt text** – Merchandisers can author alt text for each Commerce store view. The integration synchronizes the value to Commerce's standard image **[!UICONTROL Label]** field.
+
+* **Custom image roles** – With AEM Assets Integration extension version 1.4.6 or later, custom image roles configured in AEM Assets are retained during synchronization, in addition to the four standard roles. See [Custom automatic matching](synchronize/custom-match.md).
+
+* **Extension update notifications** – With AEM Assets Integration extension version 1.4.6 or later, Commerce checks for new extension versions and notifies administrators in the Admin. See [Check for extension updates](get-started/check-for-updates.md).
+
+Alt-text localization does not change product-image assignment or gallery mapping. Store-view asset availability is a separate capability and is not covered by the alt-text workflow.
+
+Product Visuals powered by AEM Assets supports Commerce-focused asset-management use cases in Adobe Commerce as a Cloud Service and Adobe Commerce Optimizer. For supported capabilities, capacity limits, and capabilities that require AEM Assets Ultimate, see [Product Visuals limits](../optimizer/boundaries-limits.md#product-visuals-limits).
 
 ## Requirements to use the integration
 
@@ -82,7 +98,7 @@ The Adobe Commerce user configuring the integration must have access to the [IMS
 
 ![check](assets/icon-check.png) **Adobe Managed Support Model** – Adobe handles assistance and troubleshooting directly, providing reliable support and streamlined issue resolution.
 
-![check](assets/icon-check.png) **Adobe Storefront Builder capabilities** – The digital asset management (DAM) solution allows the use of assets like images, videos, and other media on the [Storefront Builder](https://experienceleague.adobe.com/developer/commerce/storefront/merchants/storefront-builder/#userlabs-commerce-genai-product-visuals).
+![check](assets/icon-check.png) **Adobe Storefront Builder capabilities** – The digital asset management (DAM) solution allows the use of assets like images, videos, and other media on the [Storefront Builder](https://experienceleague.adobe.com/en/tools/commerce-storefront/merchants/storefront-builder/#userlabs-commerce-genai-product-visuals).
 
 >[!ENDSHADEBOX]
 
@@ -112,6 +128,8 @@ The process to install and configure the AEM Assets integration depends on your 
 
 To understand the namespace, metadata schema, and **[!UICONTROL Commerce]** tab that the integration adds to your AEM Assets environment, review [Commerce metadata in AEM Assets](metadata.md) before you begin.
 
+For localized image alt text, see [Localized alt text in AEM Assets metadata](metadata.md#localized-alt-text-in-aem-assets-metadata). For setup and synchronization instructions, see [Configure the AEM Assets project](get-started/configure-aem.md) and [Configure the integration](get-started/setup-synchronization.md).
+
 Select your deployment to follow the required steps in order:
 
 >[!BEGINTABS]
@@ -122,7 +140,7 @@ Select your deployment to follow the required steps in order:
 
 1. To support Commerce metadata, [configure the AEM Assets project](get-started/configure-aem.md). On AEM release `2026.5.26309` and later, use the [self-service onboarding](get-started/configure-aem.md#enable-aem-commerce-self-service); on earlier releases, install the `assets-commerce` package manually.
 
-1. [Configure IMS user permissions](get-started/permissions.md) so the Asset Selector and the auto-populated **[!UICONTROL Program ID]** and **[!UICONTROL Environment ID]** fields are available.
+1. [Configure IMS user permissions](get-started/permissions.md) for the Asset Selector and AEM environment and domain selection.
 
 1. [Configure the integration in the Commerce Admin](get-started/setup-synchronization.md).
 
@@ -136,29 +154,17 @@ Select your deployment to follow the required steps in order:
 
 1. [Install Adobe Commerce packages](get-started/configure-commerce.md) to add the extension and generate the required credentials and connections.
 
-1. [Configure IMS user permissions](get-started/permissions.md) so the Asset Selector and the auto-populated **[!UICONTROL Program ID]** and **[!UICONTROL Environment ID]** fields are available.
+1. [Configure IMS user permissions](get-started/permissions.md) for the Asset Selector and AEM environment and domain selection.
 
 1. [Configure the integration in the Commerce Admin](get-started/setup-synchronization.md).
 
 1. Optional. [Enable product-image display](get-started/configure-storefront.md#enable-product-images) so a storefront powered by Edge Delivery Services renders AEM-managed product images.
 
->[!TAB Adobe Commerce Optimizer]
-
-[!BADGE SaaS only]{type=Positive tooltip="Applies to Adobe Commerce Optimizer projects only."}
-
-[!DNL Adobe Commerce Optimizer] It has no Admin configuration UI. Adobe Support configures the integration from your onboarding ticket, so prepare AEM Assets first.
-
-1. To support Commerce metadata, [configure the AEM Assets project](get-started/configure-aem.md). On AEM release `2026.5.26309` and later, use the [self-service onboarding](get-started/configure-aem.md#enable-aem-commerce-self-service); on earlier releases, install the `assets-commerce` package manually.
-
-1. [Submit the onboarding support ticket](get-started/configure-aco.md#onboarding) with your tenant ID, AEM Program ID, AEM Environment ID, matching rule, layer, and locale.
-
-1. [Configure your catalog view](get-started/configure-aco.md#onboarding) with the same locale and layer that you registered in the ticket.
-
-1. Optional. [Enable product-image display](get-started/configure-storefront.md#enable-product-images) so a storefront powered by Edge Delivery Services renders AEM-managed product images.
-
-   For the full procedure, limitations, and layer guidance, see [Configure AEM Assets for Commerce Optimizer](get-started/configure-aco.md).
-
 >[!ENDTABS]
+
+After completing setup, [verify the integration](get-started/setup-synchronization.md#verify-the-integration) from an eligible, approved asset through product association and synchronization to storefront display. For Adobe Commerce Optimizer, follow the [Optimizer verification workflow](get-started/configure-aco.md#match-by-sku-workflow-example); Sync Status is not available.
+
+For category-image assignment and verification, see [Manage category images](manage-assets.md#category-images).
 
 ## Support
 

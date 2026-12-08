@@ -17,9 +17,21 @@ feature_v2:
     internal-label: Security
   - id: e8818fe6-9c8b-4bc0-9ef8-377a10b7bc75
     internal-label: Architecture
+  - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
+    internal-label: Integration
+  - id: d3b92bef-63fa-5031-a925-d04d9362d616
+    internal-label: Saas
+  - id: cc250cf1-34eb-4863-80d0-d170d45ea067
+    internal-label: Developer tools
+  - id: c32adafa-ed01-4b31-997e-2413013911b0
+    internal-label: Integrations
 subfeature_v2:
   - id: f8ddfd3b-6194-46e8-a176-0e918039be56
     internal-label: Cloud architecture
+  - id: a743e5dc-8f37-4b5d-a848-03c32ca30598
+    internal-label: App Builder
+  - id: e396cff5-f586-484c-89f0-7f1da3308f92
+    internal-label: GraphQL
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
@@ -77,12 +89,15 @@ The following table describes the features and replacement solutions available i
         <tr>
             <td>Content management</td>
             <td><a href="https://experienceleague.adobe.com/en/docs/commerce-admin/content-design/guide-overview">Content Management System (CMS)</a>, <a href="https://experienceleague.adobe.com/en/docs/commerce-admin/page-builder/guide-overview">Page Builder</a>, <a href="https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/seo/url-rewrites/url-rewrite">URL rewrites</a></td>
-            <td><a href="https://experienceleague.adobe.com/developer/commerce/storefront/merchants/get-started/">Storefront Builder</a></td>
+            <td><a href="https://experienceleague.adobe.com/en/tools/commerce-storefront/merchants/get-started/">Storefront Builder</a></td>
         </tr>
         <tr>
             <td>Catalog merchandising</td>
             <td><a href="https://experienceleague.adobe.com/en/docs/commerce-admin/content-design/staging/content-staging">Content staging</a>, <a href="https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/merchandising/visual-merch/visual-merchandiser">Visual Merchandiser</a></td>
-            <td><a href="../catalog-service/overview.md">Catalog Service</a></td>
+            <td>
+                <p><strong>Composable Catalog Data Model (CCDM):</strong> <a href="../optimizer/setup/catalog-view.md">Merchandising Services</a> uses catalog views, policies, catalog sources, and price books to define storefront catalog context.</p>
+                <p><strong>Original catalog-services model:</strong> <a href="../catalog-service/guide-overview.md">Catalog Service</a> provides catalog data alongside Live Search and Product Recommendations.</p>
+            </td>
         </tr>
         <tr>
             <td>Payments</td>
@@ -198,8 +213,8 @@ The following table compares platform capabilities and extensibility features to
         </tr>
         <tr>
             <td>App marketplace</td>
-            <td>[Magento Marketplace](https://marketplace.magento.com/) (PHP extensions) and [Exchange Marketplace](https://commercemarketplace.adobe.com) for [!DNL App Builder] apps (Recommended)</td>
-            <td>[!DNL App Builder] apps from [[!DNL Exchange Marketplace]](https://commercemarketplace.adobe.com)</td>
+            <td><a href="https://marketplace.magento.com/">Magento Marketplace</a> (PHP extensions) and <a href="https://commercemarketplace.adobe.com">Exchange Marketplace</a> for [!DNL App Builder] apps (Recommended)</td>
+            <td>[!DNL App Builder] apps from <a href="https://commercemarketplace.adobe.com">[!DNL Exchange Marketplace]</a></td>
         </tr>
         <tr>
             <td colspan="3" style="background:lightgray;"><strong>Data & storage</strong></td>
@@ -240,4 +255,3 @@ The following table compares platform capabilities and extensibility features to
 >- Consider [!DNL API Mesh] for extending API functionality.
 >- Monitor Adobe's ongoing platform evolution and new capability releases.
 >- Evaluate industry-specific data model requirements against available extensibility options.
-

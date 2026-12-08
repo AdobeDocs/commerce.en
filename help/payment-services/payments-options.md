@@ -5,6 +5,34 @@ role: Admin, User
 level: Intermediate
 exl-id: 95e648e6-6cb8-4226-b5ea-e1857212f20a
 feature: Payments, Checkout, Configuration, Paas, Saas
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
+feature_v2:
+  - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
+    internal-label: Payments
+  - id: 8cd50456-5eb0-5364-922a-f14161feb828
+    internal-label: Checkout
+  - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
+    internal-label: Configuration
+  - id: 00451af3-7b97-5414-9992-3a6c269e413f
+    internal-label: Paas
+  - id: d3b92bef-63fa-5031-a925-d04d9362d616
+    internal-label: Saas
+role_v2:
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
+level_v2:
+  - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
+    internal-label: Intermediate
 ---
 # Payment Options
 
@@ -15,7 +43,7 @@ You can configure these payment options in [Home settings](payments-home.md) or 
 There are different behaviors for each payment method depending on where you are in the checkout process:
 
 * Product page---The product page for an item
-* Mini cart---Available upon click of the cart icon when a product has been added to the carts
+* Mini cart---Available upon click of the cart icon when a product has been added to the cart
 * Shopping cart---Available upon click of _View and edit cart_ from the mini-cart
 * Checkout view---Available upon click of _Proceed to Checkout_ from mini-cart or shopping cart
 
@@ -23,19 +51,19 @@ There are different behaviors for each payment method depending on where you are
 >
 >[!DNL Payment Services] onboarding must be completed before payments can be processed.
 
-## Standard vs. Advanced Payments Experience
+## Standard versus Advanced Payments Experience
 
 [!DNL Payment Services] provides **Advanced** (fully supported) and **Standard** (Express Checkout) payment options and onboarding flows, depending on the country in which you operate.
 
-* **Advanced** - All available [payments options](../payment-services/payments-options.md) are available for current [fully supported countries](compatibility.md#standard-vs-advanced-payment-services-experience). During onboarding to enable live payments, select the [Advanced onboarding option](../payment-services/production.md#advanced-onboarding).
+* **Advanced** - All available [payment options](../payment-services/payments-options.md) are available for current [fully supported countries](compatibility.md#standard-vs-advanced-payment-services-experience). During onboarding to enable live payments, select the [Advanced onboarding option](../payment-services/production.md#advanced-onboarding).
 
-* **Standard** - A subset of payments options (Express Checkout)---PayPal credit and debit cards---is available for other available supported countries. [Credit card fields](#credit-card-fields) and [Apple Pay](#apple-pay-button) are not available for this onboarding option. During onboarding to enable live payments, select the [Standard onboarding option](../payment-services/production.md#standard-onboarding).
+* **Standard** - A subset of payment options (Express Checkout)---PayPal credit and debit cards---is available for other available supported countries. [Credit card fields](#credit-card-fields) and [Apple Pay](#apple-pay-button) are not available for this onboarding option. During onboarding to enable live payments, select the [Standard onboarding option](../payment-services/production.md#standard-onboarding).
 
 See [Enable [!DNL Payment Services] for production](../payment-services/production.md#complete-merchant-onboarding) for information about completing Advanced and Standard onboarding.
 
 ## [!UICONTROL Credit Card Fields]
 
-[!UICONTROL Credit Card Fields] provide a simple and secure checkout for credit card or debit card payment methods. When a shopper checks out using credit card fields, they enter their name, billing address, and credit or debit card information to place their order. Their customer information is securely used during the purchase session to seamlessly guide them through the checkout flow.
+[!UICONTROL Credit Card Fields] provide a simple and secure checkout for credit card or debit card payment methods. When a shopper checks out using credit card fields, they enter their name, billing address, and credit or debit card information to place their order. Their customer information is securely used during the purchase session to guide them seamlessly through the checkout flow.
 
 ![Credit card fields in checkout](assets/credit-card-fields.png){width="500" zoomable="yes"}
 
@@ -45,11 +73,15 @@ See [Enable [!DNL Payment Services] for production](../payment-services/producti
 
 [!DNL Fastlane] offers a quick, secure, and hassle-free way to pay online. During a **Guest checkout**, you can securely store your card and shipping details for even faster purchases in the future.
 
+>[!NOTE]
+>
+> The [Hyvä Themes](hyva-themes.md#availability-and-limitations) or [Hyvä Checkout](hyva-checkout.md#availability-and-limitations) compatibility modules do not support Fastlane.
+
 * **Instant access for verified shoppers**: Recognize millions of returning customers and enable seamless payments in seconds.
 * **Boost revenue**: Enhance conversion and authorization rates with more completed purchases.
-* **Accelerate checkout**: Reduce friction with a secure, passwordless login experience.
+* **Accelerate checkout**: Simplify the checkout process with a secure, passwordless login experience.
 
-When [!DNL Fastlane] is enabled, the [!UICONTROL Credit Card Fields] option is disabled by default.
+When [!DNL Fastlane] is enabled, the system disables the [!UICONTROL Credit Card Fields] option by default.
 
 >[!NOTE]
 >
@@ -74,7 +106,9 @@ Customers can **apply or remove a single cart price rule (coupon) code** during 
 
 >[!NOTE]
 >
-> The Apple Pay domain verification certificate is already included in the [!DNL Payment Services] code. Verify that the path `/.well-known/apple-developer-merchantid-domain-association` returns a 200 response code. See [PayPal developer documentation about Integrating with Apple Pay](https://developer.paypal.com/docs/checkout/apm/apple-pay/#download-and-host-sandbox-domain-association-file) for more information about the **Apple Pay Domain verification** certificate.
+> The Apple Pay domain verification certificate is already included in the [!DNL Payment Services] code. Verify that the path `/.well-known/apple-developer-merchantid-domain-association` returns a 200 response code. See the [PayPal developer documentation for integrating with Apple Pay](https://developer.paypal.com/v5/apple-pay/integrate#download-and-host-sandbox-domain-association-file).
+
+for more information about the **Apple Pay Domain verification** certificate.
 
 See [Settings](configure-admin.md#apple-pay) for more information.
 
@@ -96,7 +130,7 @@ See [Settings](configure-admin.md#apple-pay) for more information.
 
 By integrating [!DNL Google Pay] into your checkout experience, merchants can collect saved payment, contact, and shipping information from the shopper's Google Account, offering a convenient, streamlined checkout across supported browsers and apps.
 
-[!DNL Google Pay] is only available in certain countries or regions and on certain devices. See [[!DNL Google Pay] documentation](https://developer.paypal.com/docs/checkout/apm/google-pay/#link-googlepayintegration) for more information.
+[!DNL Google Pay] is only available in certain countries or regions and on certain devices. See [[!DNL Google Pay] documentation](https://developer.paypal.com/v5/google-pay/integrate#link-googlepayintegration) for more information.
 
 ![Google Pay button in the checkout](assets/google-pay-button.png){width="500" zoomable="yes"}
 
@@ -127,25 +161,34 @@ When enabled, the [!DNL Google Pay] button is visible from the product page, min
 
 ### [!DNL PayPal Payment Buttons]
 
-[!DNL PayPal payment buttons], which use PayPal to complete a purchase, stores your shopper's shipping address, billing addresses, and payment details for later use. Shoppers can use any payment method previously stored or offered by PayPal.
+With [!DNL PayPal payment buttons], shoppers can check out using a saved payment method or another option PayPal offers. PayPal can save their shipping and billing addresses and payment details for future purchases.
 
 ![PayPal button](assets/paypal-button.png){width="350" zoomable="yes"}
 
 You can configure [!UICONTROL PayPal payment buttons] in the store configuration or the [!DNL Payment Services] Home.
 
-Learn about availability of payment methods by country in PayPal's [Payment methods documentation](https://developer.paypal.com/docs/checkout/payment-methods/).
+Learn about availability of payment methods by country in PayPal's [Payment methods documentation](https://developer.paypal.com/payment-methods).
 
 #### [!DNL PayPal] button
 
-Customers can check out with ease and confidence using the PayPal button.
+Customers can use the PayPal button to check out with ease and confidence
 
 The [!DNL PayPal] button is visible from the product page, mini-cart, shopping cart, and checkout views.
 
+#### PayPal Express review page
+
+In [!DNL Payment Services] 2.17.0 or later, merchants can configure an optional merchant review page for PayPal Express Checkout. This page is separate from the PayPal payment modal and lets shoppers review the final order total and applicable terms and conditions before placing an order.
+
+To control this step, use **[!UICONTROL Skip Review]** in [PayPal payment buttons configuration](configure-admin.md#paypal-payment-buttons):
+
+* `No`---The shopper returns to the merchant review page after completing the PayPal payment modal and confirms the order before it is placed.
+* `Yes`---The merchant review page is skipped.
+
+The review-page setting does not replace the merchant's responsibility to meet applicable regulatory requirements. The existing [Google Pay review-page setting](configure-admin.md#google-pay) is configured separately.
+
 #### [!DNL Venmo] button
 
-Customers can check out using the [Venmo](https://venmo.com/) button.
-
-The [!DNL Venmo] button is visible from the product page, mini-cart, shopping cart, and checkout views.
+Customers can check out using the [Venmo](https://venmo.com/) button, which is visible from the product page, mini-cart, shopping cart, and checkout views.
 
 #### PayPal Debit or Credit card button
 
@@ -161,7 +204,7 @@ Offer your customers short-term, interest-free payments, and other financing opt
 
 The [!DNL Pay Later] button is visible from the product page, mini-cart, shopping cart, and checkout views.
 
-See information about the [Pay Later offers](https://developer.paypal.com/docs/checkout/pay-later/us/) in the PayPal Developer documentation. Use the **Country or region** dropdown to select a region of interest.
+See information about the [Pay Later offers](https://developer.paypal.com/pay-later/overview#us) in the PayPal Developer documentation. Use the **Country or region** dropdown to select a region of interest.
 
 Learn how to disable or enable the [!DNL Pay Later] messaging by updating the [Settings](configure-admin.md#paypal-payment-buttons) configuration.
 
@@ -173,9 +216,9 @@ Learn how to disable or enable the [!DNL Pay Later] messaging by updating the [S
 
 ### Server-side shipping callbacks for PayPal payment buttons
 
-PayPal, Pay Later, and Venmo payment methods use a [server-side shipping callback](https://developer.paypal.com/docs/multiparty/checkout/standard/customize/shipping-module/) that enables PayPal to communicate directly with your Commerce instance to retrieve shipping options and calculate totals in real time.
+PayPal, Pay Later, and Venmo payment methods use a [server-side shipping callback](https://developer.paypal.com/platforms/checkout/standard/customize/shipping-module) that enables PayPal to communicate directly with your Commerce instance to retrieve shipping options and calculate totals in real time.
 
-This server-side approach allows [!DNL Payment Services] to skip the order confirmation pop-up, providing a faster, streamlined purchase experience. Because shipping costs and taxes are calculated dynamically through callbacks, the buyer sees accurate totals directly in the PayPal or Venmo review page.
+Because shipping costs and taxes are calculated dynamically through callbacks, the shopper sees updated shipping options and totals directly in the PayPal or Venmo payment modal. For PayPal Express Checkout, the optional [merchant review page](#paypal-express-review-page) is a separate step after the PayPal payment modal, controlled by **[!UICONTROL Skip Review]**.
 
 >[!NOTE]
 >
@@ -183,11 +226,11 @@ This server-side approach allows [!DNL Payment Services] to skip the order confi
 
 ### Use only PayPal payment buttons
 
-To quickly get your store into production mode, you can configure _only_ PayPal payment buttons (Venmo, PayPal, and so on.)---instead of also using the PayPal credit card payment option.
+To get your store into production mode quickly, you can configure _only_ PayPal payment buttons (Venmo, PayPal, and so on.)---instead of also using the PayPal credit card payment option.
 
 This allows you to:
 
-* Provide various payment options for your customers, including Venmo and PayPal payment buttons, with the option to turn off PayPal hosted card fields and use an existing credit card provider.
+* Provide various payment options, including Venmo and PayPal buttons, with the option to disable PayPal hosted card fields and use an existing credit card provider.
 * Use your existing credit card provider for credit card payments, while also using PayPal's other payment options.
 * Use PayPal's payment buttons in regions where PayPal does not support credit cards as a payment option.
 
@@ -239,28 +282,28 @@ To enable express checkout buttons, configure each payment method individually:
 
 >[!NOTE]
 >
->Payment method availability depends on the buyer's location. For sandbox testing, use [Buyer's country](sandbox.md#buyers-country) configuration to simulate different regions. For example, Venmo is available only in the US. Pay Later is available in the US and UK.
+>Payment method availability depends on the buyer's location. To simulate different regions for sandbox testing, use [Buyer's country](sandbox.md#buyers-country) configuration. For example, Venmo is available only in the US. Pay Later is available in the US and UK.
 
 ## Checkout Options
 
-With [!DNL Payment Services], you can configure the checkout experience for Adobe Commerce to best suit your shoppers' preferences and behaviors. Features such as credit card [vaulting](vaulting.md) and order auto-voiding ensure a seamless, hassle-free transaction for your customers.
+To match how your shoppers prefer to pay, configure the Adobe Commerce checkout experience with [!DNL Payment Services]. Features such as credit card [vaulting](vaulting.md) and order auto-voiding ensure a seamless, hassle-free transaction for your customers.
 
 With Adobe Commerce and Magento Open Source [!DNL Payment Services], you have multiple checkout experiences available to you. There are different behaviors for each payment method depending on where you are in the checkout process:
 
-* Product page—--The product page for an item
+* Product page—The product page for an item
 
-* Mini cart—--Available upon click of the cart icon when a product has been added to the carts
+* Mini cart—Available upon click of the cart icon when a product has been added to the cart
 
-* Shopping cart--—Available upon click of View and edit cart from the mini-cart
+* Shopping cart—Available upon click of View and edit cart from the mini-cart
 
-* Checkout view—--Available upon click of Proceed to Checkout from mini-cart or shopping cart
+* Checkout view—Available upon click of Proceed to Checkout from mini-cart or shopping cart
 
 ### Order recalculation
 
-When a customer enters the checkout flow from the mini-cart, shopping cart, or product page, they are directed to an order review page where they can see the selected shipping address in a PayPal popup window. After the customer selects the shipping method, the order amount is recalculated appropriately and the customer can see shipping costs and taxes.
+When a customer enters the PayPal checkout flow from the mini-cart, shopping cart, or product page, they can review the selected shipping address in the PayPal payment modal. After the customer selects the shipping method, the order amount is recalculated and the customer can see shipping costs and taxes. For PayPal Express Checkout, the optional [merchant review page](#paypal-express-review-page) lets the customer review the final total and applicable terms and conditions before placing the order.
 
 When a customer enters the checkout flow from the checkout page, the system is already aware of the shipping address and final calculated amount, and totals are appropriately represented.
 
-Tax holidays, shipping costs, and sales tax can vary widely from location to location. After [!DNL Payment Services] receives the shipping address and rate, it quickly recalculates all applicable costs and display them appropriately during the last stages of checkout.
+Tax holidays, shipping costs, and sales tax can vary widely from location to location. After [!DNL Payment Services] receives the shipping address and rate, it quickly recalculates all applicable costs and displays them appropriately during the last stages of checkout.
 
-Learn about availability of payment methods by country in [PayPal's Payment methods](https://developer.paypal.com/docs/checkout/payment-methods/){target=_blank} documentation.
+Learn about availability of payment methods by country in [PayPal's Payment methods](https://developer.paypal.com/payment-methods){target=_blank} documentation.

@@ -28,6 +28,8 @@ feature_v2:
     internal-label: Configuration
   - id: e8818fe6-9c8b-4bc0-9ef8-377a10b7bc75
     internal-label: Architecture
+  - id: 5a951749-fac9-5bc7-9a98-ebe4ff066437
+    internal-label: Cloud
 subfeature_v2:
   - id: e91a50b1-0b31-436e-9033-00e4776e94cb
     internal-label: Categories
@@ -82,21 +84,17 @@ This shared workflow consolidates discovery, aligns engineering and delivery tea
 
 ![migration flow diagram](../assets/migration-flow.png)
 
-### PaaS and SaaS comparison
+### SaaS and PaaS comparison
 
-[!DNL Adobe Commerce on Cloud] or on-premises (PaaS) and [!DNL Adobe Commerce as a Cloud Service] (SaaS) differ in how they are managed and how merchants interact with the platform.
+Adobe Commerce is available in different deployment models. The primary differences are the level of infrastructure management, application control, customization, and upgrade responsibility.
 
-**Key differences**
+[!DNL Adobe Commerce as a Cloud Service], [!DNL Adobe Commerce on Cloud], and [!DNL Adobe Commerce on-premises] differ in how they are managed and how merchants interact with the platform.
 
-- [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."}
-- **[!DNL Adobe Commerce on Cloud Infrastructure]**: Merchant manages application code, upgrades, patching, and infrastructure configuration.
-- **[!DNL Adobe Commerce] on-premises**: Merchant manages application code, upgrades, patching, infrastructure configuration within Adobe's hosted environment.
-
-  >[!NOTE]
-  >
-  >[Shared responsibility model](https://experienceleague.adobe.com/en/docs/commerce-operations/security-and-compliance/shared-responsibility) for services (MySQL, Elasticsearch, and others).
-
-- [!BADGE SaaS only]{type=Positive url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service and Adobe Commerce Optimizer projects only (Adobe-managed SaaS infrastructure)."} **SaaS (New — [!DNL Adobe Commerce as a Cloud Service])**: Adobe fully manages the core application, infrastructure, and updates. Merchants focus on customization through extensibility points (APIs, App Builder, UI SDKs). Core application code is locked.
+| Adobe Commerce offering | Hosting model | Responsibility for services and updates |
+|---|---|---|
+| **[!DNL Adobe Commerce as a Cloud Service]** | SaaS — Adobe-hosted | Adobe manages the core Commerce application, infrastructure, and updates. Merchants extend the platform through supported APIs and extensibility services (APIs, [!DNL Adobe Developer App Builder], UI SDKs). Merchants cannot modify core application code. |
+| **[!DNL Adobe Commerce on Cloud Infrastructure]** | PaaS — Adobe-managed | [Shared responsibility](https://experienceleague.adobe.com/en/docs/commerce-operations/security-and-compliance/shared-responsibility): Adobe manages the hosted platform. The merchant manages application-level patches, custom code, configuration, and updates extensions and platform services to supported versions, including: the database, cache, search, PHP runtime, web server, and message queue. |
+| **[!DNL Adobe Commerce on-premises]** | Hosted by the merchant or hosting provider | [Merchant responsibility](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/overview#merchant-responsibilities): The merchant or its hosting provider manages the infrastructure and all platform services. |
 
 **Architectural implications**
 
@@ -109,7 +107,7 @@ This shared workflow consolidates discovery, aligns engineering and delivery tea
 
 - [Adobe Developer App Builder](https://developer.adobe.com/app-builder/) and [API Mesh for Adobe Developer App Builder](https://developer.adobe.com/graphql-mesh-gateway/)
 - [Commerce Optimizer](../../optimizer/overview.md)
-- [Edge Delivery Services](https://experienceleague.adobe.com/developer/commerce/storefront/)
+- [Edge Delivery Services](https://experienceleague.adobe.com/en/tools/commerce-storefront/)
 - Self-service provisioning with the [Commerce Cloud Manager](../getting-started.md#create-an-instance)
 
 ### The migration journey
@@ -130,13 +128,13 @@ Each of the following workflows has its own tool. Use them together to complete 
 | Workflow | Tool | Description |
 | --- | --- | --- |
 | [Assessment](#migration-assessment-tool) | **Migration Assessment Tool** | AI-driven assessment of the existing implementation that inventories custom modules, third-party extensions, integrations, storefront observations, database schema, custom tables, migration recommendations, complexity scoring, and modernization effort estimates. |
-| [Application and storefront modernization](#code-and-storefront-migration-commerce-developer-mcp) | **Commerce Developer MCP** | AI-assisted modernization of the Commerce application, accelerating the migration of customizations to [!DNL App Builder], supporting storefront transformation to Edge Delivery Services (EDS), and guiding developers through the broader application modernization journey with implementation reviewed and validated by engineering teams. |
+| [Application and storefront modernization](#code-and-storefront-migration-commerce-developer-agent) | **Commerce Developer Agent and Commerce Developer MCP** | AI-assisted modernization of the Commerce application, accelerating the migration of customizations to [!DNL App Builder], supporting storefront transformation to Edge Delivery Services (EDS), and guiding developers through the broader application modernization journey with implementation reviewed and validated by engineering teams. |
 | [Data migration](#data-migration-commerce-data-migration-service) | **Commerce Data Migration Service** | Extraction, loading, and integrity verification of catalog, customer, and order data into [!DNL Adobe Commerce as a Cloud Service]. |
 
 These tracks are not standalone. Using them together in the right order minimizes rework.
 
 - **Run the assessment first** - Running the assessment first identifies unsupported customizations, estimates migration effort, exposes data migration considerations, and highlights integration dependencies before implementation begins. The assessment becomes the migration blueprint used by both the application modernization and data migration workflows.
-- **Application modernization** - The Commerce Developer MCP uses the migration assessment to determine which customizations to modernize and how. Then the MCP generates the corresponding [!DNL App Builder] applications and storefront components.
+- **Application modernization** - The Commerce Developer Agent and Commerce Developer MCP use the migration assessment to determine which customizations to modernize and how. Then the Commerce Developer Agent or Commerce Developer MCP generates the corresponding [!DNL App Builder] applications and storefront components.
 - **Data migration** - The data migration scoping questionnaire captures the scope, volumes, and custom tables that were surfaced by the assessment.
 - **Custom and third-party data** - Data held in custom tables by third-party extensions is identified during assessment, but it is not handled by the standard data migration and requires an [!DNL App Builder] customization.
 
@@ -201,21 +199,54 @@ You can also rerun assessments as your applications evolve. This allows your tea
 
 Every [!DNL Adobe Commerce as a Cloud Service] migration begins with an assessment. It is a cost-effective way to establish scope, reduce uncertainty, and create a shared migration blueprint before implementation begins.
 
-For more information on assessment tooling and downstream developer workflow, see [Adobe Commerce Developer MCP](https://developer.adobe.com/commerce/extensibility/developer-agent/).
+For more information on assessment tooling and downstream developer workflow, see [Adobe Commerce Developer MCP](https://developer.adobe.com/commerce/extensibility/developer-agent/coding-tools).
 
-## Code and storefront migration (Commerce Developer MCP)
+For more information on the Commerce Developer Agent, which is integrated with the Migration Assessment Tool, see [Commerce Developer Agent](https://developer.adobe.com/commerce/extensibility/developer-agent/)
+
+## Code and storefront migration (Commerce Developer Agent)
 
 In [!DNL Adobe Commerce on Cloud] or on-premises customizations can use in-process PHP—modules, plugins, and event observers that run inside the application. [!DNL Adobe Commerce as a Cloud Service] is a versionless SaaS platform and that model no longer applies. Customizations run as out-of-process [!DNL Adobe Developer App Builder] applications that integrate with Commerce through events and APIs. Modernizing a store's customizations for this architecture is typically the most significant engineering effort in an [!DNL Adobe Commerce as a Cloud Service] migration.
 
+Adobe provides two AI-assisted paths for this work:
+
+- **Commerce Developer Agent** - A guided, browser-based experience and the recommended starting point for most migrations.
+- **Commerce Developer MCP** - A conversational IDE experience for teams who want to work in their existing development environment or who need storefront modernization on Edge Delivery Services (EDS).
+
 ### Code migration overview
 
-Starting from the migration assessment, the Commerce Developer MCP provides a conversational IDE experience for modernizing legacy PHP customizations into [!DNL App Builder] applications. It also provides assistance for rebuilding storefronts on Edge Delivery Services (EDS). By consuming the Migration Assessment Tool findings directly, the Commerce Developer MCP keeps implementation aligned with the approved migration roadmap by reducing manual interpretation, maintaining traceability, and ensuring consistency throughout the process.
+Starting from the migration assessment, the Commerce Developer Agent provides a conversational agentic experience for modernizing legacy PHP customizations into [!DNL App Builder] applications. By consuming the Migration Assessment Tool findings directly, the Commerce Developer Agent keeps implementation aligned with the approved migration roadmap by reducing manual interpretation, maintaining traceability, and ensuring consistency throughout the process.
 
-While migration is the primary use case, the Commerce Developer MCP is designed as a comprehensive AI development agent for [!DNL Adobe Commerce]. The MCP supports modernization, new development, operational workflows, and all updates to [!DNL Adobe Commerce as a Cloud Service]. This level of flexibility allows teams to continue building and extending Commerce applications long after migration.
+While migration is the primary use case, the Commerce Developer Agent is designed as a comprehensive AI development agent for [!DNL Adobe Commerce]. The Commerce Developer Agent supports modernization, new development, operational workflows, and all updates to [!DNL App Builder]. This level of flexibility allows teams to continue building and extending Commerce applications long after migration.
 
-### Commerce Developer MCP
+### Commerce Developer Agent
 
-Using the findings from the [migration assessment](#migration-assessment-tool), the Commerce Developer MCP transforms identified customizations into [!DNL App Builder] applications through an iterative development workflow. Consider the following guidelines when developing using these tools:
+Using the findings from the [migration assessment](#migration-assessment-tool), the Commerce Developer Agent transforms identified customizations into [!DNL App Builder] applications through an iterative development workflow. Consider the following guidelines when developing using these tools:
+
+- **Start with the blueprint:** The Commerce Developer Agent consumes the migration assessment and produces a structured Blueprint. This is a phased migration plan that flags risks and maps dependencies for you to review.
+
+- **Review and approve:** Nothing is generated automatically. The Blueprint requires your explicit approval before any code generation begins, and you can refine it conversationally across multiple versions.
+
+- **Generate App Builder scaffolding:** Once approved, the agent generates scaffolded [!DNL App Builder] Commerce extensions including:
+
+  - Event and webhook infrastructure
+  - Merchant-configurable settings
+  - Persistence patterns
+
+  After generating the scaffolding, the agent runs validation checks on the output.
+
+- **Refine and export or deploy directly to [!DNL App Builder]:** You can request follow-up changes in the Develop stage and download a ZIP of the generated extension code, or you can deploy directly to [!DNL App Builder] from the Commerce Developer Agent. Project context and decisions persist across sessions.
+
+For more information, see [Commerce Developer Agent](https://developer.adobe.com/commerce/extensibility/developer-agent/) and [Getting started](https://developer.adobe.com/commerce/extensibility/developer-agent/getting-started).
+
+### Commerce Developer MCP (local development)
+
+>[!NOTE]
+>
+>The Commerce Developer MCP is designed to work within your IDE.
+
+Teams that prefer to work in their existing IDE or that need to modernize a storefront on Edge Delivery Services (EDS) can use the Commerce Developer MCP. Like the Commerce Developer Agent, it consumes the migration assessment directly, keeping implementation aligned with the approved migration roadmap and reducing manual interpretation.
+
+Consider the following guidelines when developing using these tools:
 
 - **Start with the blueprint** - The Commerce Developer MCP consumes the migration assessment, using its identified customizations, recommendations, and migration priorities as the foundation for implementation planning.
 
@@ -231,7 +262,7 @@ Using the findings from the [migration assessment](#migration-assessment-tool), 
 
 ### Storefront modernization
 
-On the frontend, the Commerce Developer MCP modernizes [storefronts](https://experienceleague.adobe.com/developer/commerce/storefront/) on Edge Delivery Services (EDS) for Commerce using the Adobe Commerce boilerplate, Drop-in Components, and EDS blocks.
+On the frontend, the Commerce Developer MCP modernizes [storefronts](https://experienceleague.adobe.com/en/tools/commerce-storefront/) on Edge Delivery Services (EDS) for Commerce using the Adobe Commerce boilerplate, Drop-in Components, and EDS blocks.
 
 The Commerce Developer MCP loads existing storefront projects based on the Commerce boilerplate. It modernizes your storefront by:
 
@@ -248,19 +279,19 @@ The MCP also assists with:
 - Experience optimization
 - Alignment with current Edge Delivery Services best practices
 
-### Developer MCP value
+### Commerce Developer Agent and Developer MCP value
 
-Moving from in-process PHP customizations to composable [!DNL App Builder] applications represents a significant architectural shift. The Commerce Developer MCP closes that gap by embedding [!DNL Adobe Commerce] knowledge, [!DNL App Builder] implementation patterns, and product best practices directly into the development workflow.
+Moving from in-process PHP customizations to composable [!DNL App Builder] applications represents a significant architectural shift. The Commerce Developer Agent and Developer MCP close that gap by embedding [!DNL Adobe Commerce] knowledge, [!DNL App Builder] implementation patterns, and product best practices directly into the development workflow.
 
 The inclusion of this context provides improved consistency in both delivery speed and engineering quality. Teams can modernize applications faster while producing implementations that follow a consistent architectural guidance.
 
-By embedding recommended implementation patterns, the Commerce Developer MCP reduces reliance on individual expertise and helps organizations scale modernization efforts consistently across projects.
+By embedding recommended implementation patterns, the Commerce Developer Agent and Developer MCP reduce reliance on individual expertise and helps organizations scale modernization efforts consistently across projects.
 
 The migration process is also an opportunity to improve the existing implementation. Teams can simplify legacy customizations, retire obsolete functionality, adopt SaaS capabilities, and modernize application architecture rather than carrying historical technical debt forward.
 
-Because the Commerce Developer MCP consumes the migration assessment directly, every modernization effort maintains traceability back to the original assessment, ensuring implementation remains aligned with the approved migration roadmap.
+Because the Commerce Developer Agent consumes the migration assessment directly, every modernization effort maintains traceability back to the original assessment, ensuring implementation remains aligned with the approved migration roadmap.
 
-The Commerce Developer MCP also promotes composable application design by encouraging modular [!DNL App Builder] applications that can evolve independently as business requirements change.
+The Commerce Developer Agent and the Developer MCP also promote composable application design by encouraging modular [!DNL App Builder] applications that can evolve independently as business requirements change.
 
 ### Developer MCP scope
 
@@ -274,7 +305,9 @@ The MCP does not handle data migration. Business data is migrated through the [C
 
 Code and storefront modernization begin once the Migration Assessment Tool roadmap has established migration scope and priorities.
 
-For more information on how to install and use the MCP, see the [Commerce Developer MCP](https://developer.adobe.com/commerce/extensibility/developer-agent/) documentation.
+For more information on the Commerce Developer Agent, which is integrated with the Migration Assessment Tool, see [Commerce Developer Agent](https://developer.adobe.com/commerce/extensibility/developer-agent/)
+
+For more information on how to install and use the MCP, see the [Commerce Developer MCP](https://developer.adobe.com/commerce/extensibility/developer-agent/coding-tools) documentation.
 
 ## Data migration (Commerce Data Migration Service)
 

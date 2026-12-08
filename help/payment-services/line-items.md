@@ -4,6 +4,25 @@ description: Learn about line items for [!DNL Payment Services] and how to view 
 feature: Payments, Paas, Saas
 role: User
 exl-id: f690ff94-f83d-4525-9d52-1dea25a71060
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
+feature_v2:
+  - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
+    internal-label: Payments
+  - id: 00451af3-7b97-5414-9992-3a6c269e413f
+    internal-label: Paas
+  - id: d3b92bef-63fa-5031-a925-d04d9362d616
+    internal-label: Saas
+role_v2:
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
 ---
 # Line items for [!DNL Payment Services]
 
@@ -12,12 +31,12 @@ Line items for [!DNL Payment Services] are the items included in an order. These
 * Product details
 * Quantity
 * Price (including taxes, discounts, and other relevant information)
- 
+
 This information is useful for customer service, order management, and proper billing.
 
 ## Configure line items
 
-Line items are enabled by default for [!DNL Payment Services]. To configure:
+[!DNL Payment Services] enables line items by default. Follow these steps to configure their settings:
 
 1. On the _Admin_ sidebar, navigate to **[!UICONTROL Stores]** > _[!UICONTROL Settings]_ > **[!UICONTROL Configuration]**.
 
@@ -71,7 +90,7 @@ The `unit_amount` object contains the following attributes:
 
 | Attribute |  Data Type | Description |
 | --- | --- | --- |
-| `currency_code` | String! | The [three-character ISO-4217 currency code](https://developer.paypal.com/api/rest/reference/currency-codes/) that identifies the currency. |
+| `currency_code` | String! | The [three-character ISO-4217 currency code](https://developer.paypal.com/api/codes/currency) that identifies the currency. |
 | `value` | String! | Indicates the value of the item. The `currency_code` determines the required number of decimal places, if any. |
 
 ### `tax` attributes
@@ -80,7 +99,7 @@ The `tax` object contains the following attributes:
 
 | Attribute |  Data Type | Description |
 | --- | --- | --- |
-| `currency_code` | String! | The [three-character ISO-4217 currency code](https://developer.paypal.com/api/rest/reference/currency-codes/) that identifies the currency. |
+| `currency_code` | String! | The [three-character ISO-4217 currency code](https://developer.paypal.com/api/codes/currency) that identifies the currency. |
 | `value` | String! | Indicates the value of the item. Depends on each `currency_code` for the required number of decimal places. |
 
 ### `upc` attributes
@@ -139,7 +158,7 @@ The `upc` object contains the following attributes:
 
 +++
 
-See [PayPal developer documentation about line items](https://developer.paypal.com/docs/api/orders/v2/#definition-line_item){target=_blank} for more information about these fields and their limitations.
+See [PayPal developer documentation about line items](https://developer.paypal.com/api/orders/v2/definitions/line_item){target=_blank} for more information about these fields and their limitations.
 
 ## Manage line items
 
@@ -151,9 +170,9 @@ Adobe Commerce [calculates tax based on the total amount for each row](https://e
 
 +++How Adobe Commerce calculates a rounding issue in line items
 
-Line items for [!DNL Payment Services] balances this rounding issue so that the the `unit_amount` or `unit_tax` value corresponds with the total amount for the order. An item may be split into two lines to resolve this rounding issue:
+Line items for [!DNL Payment Services] resolves this rounding issue so that the `unit_amount` or `unit_tax` value corresponds with the total amount for the order. An item may be split into two lines to resolve this rounding issue:
 
-* When the rounding issue appears on the `unit_amount`, merchant should see a difference on the price on this additional line.
+* When the rounding issue appears on the `unit_amount`, the merchant sees a price difference on this additional line.
 * When the rounding issue appears on the `unit_tax`, no difference will be seen on the individual line items because the `tax` is not displayed in the grid, but only as a total at the bottom.
 
 +++

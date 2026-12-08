@@ -5,13 +5,17 @@ feature: Paas, Saas
 recommendations: noDisplay, noCatalog
 hide: true
 exl-id: 5ba1fa65-391f-4af7-8c40-d8314ec9d3e5
-TQID: https://experienceleague.adobe.com/oZhTlFfL9a27vwbBhbSVS2NYptl13DDkYJZcuV0cM5U
+TQID: 'https://experienceleague.adobe.com/oZhTlFfL9a27vwbBhbSVS2NYptl13DDkYJZcuV0cM5U'
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
 feature_v2:
   - id: ba9e5be9-7de1-4f71-a5d2-baead0e425ee
     internal-label: Security
+  - id: 00451af3-7b97-5414-9992-3a6c269e413f
+    internal-label: Paas
+  - id: d3b92bef-63fa-5031-a925-d04d9362d616
+    internal-label: Saas
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
@@ -33,11 +37,11 @@ Adobe offers several solutions to meet the requirements of your ecommerce busine
 
 ## Badges
 
-Badges help you quickly identify whether the Commerce documentation that you find through conventional site navigation or internet search is relevant to the Commerce product solutions that you use. This is particularly important when content applies to one solution only.
+Badges help you quickly identify the relevance of Commerce documentation to your specific product solution. This badge system is especially helpful when the content applies to only one solution.
 
 If a badge is displayed, it means that the content applies to the specified solution only. If no badges are displayed, it means that the content applies to all Adobe Commerce solutions.
 
-For example, if you're using Adobe Commerce as a Cloud Service, you should ignore content about [installing](../product-recommendations/install-configure.md#install-product-recommendations) the Product Recommendations extension and [configuring](../product-recommendations/install-configure.md#configure-product-recommendations) the Commerce Services Connnector. Adobe automatically completes these steps when you create an instance.
+For example, if you're using Adobe Commerce as a Cloud Service, you should ignore content about [installing](../product-recommendations/install-configure.md#install-product-recommendations) the Product Recommendations extension and [configuring](../product-recommendations/install-configure.md#configure-product-recommendations) the Commerce Services Connector. Adobe automatically completes these steps when you create an instance.
 
 ### Definitions
 
@@ -51,7 +55,7 @@ The following table defines the badges that display across Adobe Commerce docume
 
 #### [!BADGE SaaS only]{type=Positive tooltip="Applies to Adobe Commerce as a Cloud Service and Adobe Commerce Optimizer projects only (Adobe-managed SaaS infrastructure)."}
 
-This badge identifies documentation for [Adobe Commerce as a Cloud Service](../cloud-service/overview.md) and [Adobe Commerce Optimizer](../optimizer/overview.md) projects only. These projects are hosted on a cloud‑native, fully managed software-as-a-service (SaaS) solution where Adobe is responsible for most operational aspects—such as continuous updates, security monitoring, and scalability—so that customers can focus on commerce rather than infrastructure.
+This badge identifies documentation for [Adobe Commerce as a Cloud Service](../cloud-service/overview.md) and [Adobe Commerce Optimizer](../optimizer/overview.md) projects only. These projects run on a fully managed SaaS platform, with Adobe handling updates, security, and scalability so customers can focus on their business.
 
 #### [!BADGE PaaS only]{type=Informative tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."}
 
@@ -59,17 +63,21 @@ This badge identifies documentation related to [Adobe Commerce on Cloud](https:/
 
 >[!NOTE]
 >
->Unless otherwise noted, this also includes self-hosted projects based on the Magento Open Source code base.
+>Unless otherwise noted, this definition also includes self-hosted projects based on the Magento Open Source code base.
+
+#### [!BADGE Roadmap]{type=Neutral tooltip="Coming soon"}
+
+This badge identifies documentation for features that are planned for future release. These features are currently in development or planning stages and are not yet available for general use. The roadmap badge helps customers understand what capabilities are coming and plan accordingly for future implementations.
 
 ### Rules
 
 Use these rules to understand what content applies to each Adobe Commerce solution:
 
-- **Page-level badges**: Displayed at the top of a page (above the page title). Indicates that _all_ content on the page applies to the specified solution only.
+- **Page-level badges**: These badges are displayed at the top of a page (above the page title). They indicate that _all_ content on the page applies to the specified solution only.
 
-- **Section-level badges**: Displayed immediately below all other headings on a page (except page title). Indicates that the content in that section applies to the specified solution only.
+- **Section-level badges**: These badges are displayed immediately below all other headings on a page (except the page title). They indicate that the content in that section applies only to the specified solution.
 
-- **Inline badges**: Displayed within all non-heading page elements, such as tables, paragraphs, and lists. Indicates that the content in that element applies to the specified solution only.
+- **Inline badges**: These badges are displayed within all non-heading page elements, such as tables, paragraphs, and lists. They indicate that the content in that element applies to the specified solution only.
 
 >[!NOTE]
 >

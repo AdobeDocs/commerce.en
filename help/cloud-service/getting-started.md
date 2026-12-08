@@ -28,6 +28,10 @@ feature_v2:
     internal-label: Configuration
   - id: e8818fe6-9c8b-4bc0-9ef8-377a10b7bc75
     internal-label: Architecture
+  - id: 5a951749-fac9-5bc7-9a98-ebe4ff066437
+    internal-label: Cloud
+  - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
+    internal-label: Integration
 subfeature_v2:
   - id: f8ddfd3b-6194-46e8-a176-0e918039be56
     internal-label: Cloud architecture
@@ -117,7 +121,7 @@ As a system administrator, you are responsible for setting up the organization a
 | Understand the platform | Learn about Adobe Commerce as a Cloud Service architecture and benefits | [Overview](overview.md) |
 | Compare features | Understand the differences between Cloud Service and other Adobe Commerce offerings | [Feature comparison](feature-comparison.md) |
 | Create an instance | Provision sandbox and production environments | [Create an instance](#create-an-instance) |
-| Set up user management | Add users, assign roles, and manage permissions | [User Management](user-management.md) |
+| Set up user management |Add users and manage access through Adobe Admin Console, and configure roles and permissions in Commerce Admin. | [User Management](user-management.md) |
 | Set up [!DNL AEM Assets] and [!DNL Product Visuals] (optional) | Add users, assign roles, and manage permissions | [User Management](user-management.md#add-a-user-to-aem-assets-or-product-visuals) |
 
 >[!TAB Merchant]
@@ -254,4 +258,4 @@ Now that you have created an instance, you are ready to [set up your storefront]
 
 * [Release notes](release-notes.md)
 * [Migration guide](migration/overview.md)
-* [Commerce Storefront documentation](https://experienceleague.adobe.com/developer/commerce/storefront/)
+* [Commerce Storefront documentation](https://experienceleague.adobe.com/en/tools/commerce-storefront/)

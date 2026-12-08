@@ -18,6 +18,10 @@ feature_v2:
     internal-label: Accounts
   - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
     internal-label: Configuration
+  - id: 5a951749-fac9-5bc7-9a98-ebe4ff066437
+    internal-label: Cloud
+  - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
+    internal-label: Integration
 subfeature_v2:
   - id: d9ced453-36f4-4eb5-b2f3-1d593e32476b
     internal-label: Account management
@@ -45,7 +49,9 @@ This process requires an IMS organization with access to [!DNL Adobe Commerce as
 
 ## Understanding roles
 
-The following roles are available for [!DNL Adobe Commerce as a Cloud Service]. To view or edit these roles, in the Commerce Admin navigate to [!UICONTROL **System**] > [!UICONTROL **Permissions**] > [!UICONTROL **User Roles**].
+The following roles are available for [!DNL Adobe Commerce as a Cloud Service]. To view or edit these roles, in the Commerce Admin navigate to [!UICONTROL **System**] > [!UICONTROL **User Roles**].
+
+You can create custom roles in Commerce Admin to provide users with more granular permissions than the standard Adobe Admin Console roles. Custom Commerce roles and assignments are preserved when users subsequently sign in through Adobe IMS. Users must still have access to the Adobe Commerce as a Cloud Service instance through the Adobe Admin Console. To create custom roles, [define roles in the Commerce Admin](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles#define-a-role).
 
 * **Users** - Users have Admin access to the Commerce Admin but cannot manage product-level access in the Admin Console. Users can also use credits to [create instances](./getting-started.md#create-an-instance) in the [!DNL Commerce Cloud Manager].
 
@@ -127,6 +133,8 @@ For detailed information on the permissions granted to each role inside Adobe Co
 
 The following instructions provide information on how to add users to the [!DNL Commerce Cloud Manager] and the Commerce Admin. The [!DNL Commerce Cloud Manager] interface allows you to create and manage your Commerce Instances. This process is required for all users, including developers and admins.
 
+To create custom roles, instead of using the broader roles defined in the Adobe Admin Console, you can [define roles in the Commerce Admin](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles#define-a-role).
+
 >[!NOTE]
 >
 >Only product admins and system admins can add users and developers to the Adobe Commerce as a Cloud Service product.
@@ -189,9 +197,17 @@ To add developers and product profile admins, repeat the [add users](#add-users)
 
 ![Developers and Admins tab options in Admin Console](./assets/tab-select.png){width="600" zoomable="yes"}
 
+### Troubleshooting roles
+
+If you log into the Adobe Commerce Admin and see only the [!UICONTROL **Catalog**] section, then you are likely assigned the **User** role. If you need access to other areas of the Admin, you need to [add yourself as a **Developer**](#add-developers-and-product-profile-admins) in the Admin Console.
+
+If you do not have access to the Admin Console, contact your organization's Product Profile Admin or System Admin and request that they provide you with appropriate permissions.
+
+Review [role resources](#role-resources) for information on the permissions granted to each role.
+
 ## Role resources
 
-The following list describes the resources that default roles have permission to access inside the [!DNL Adobe Commerce] Admin. To edit the default permissions for each role, navigate to [!UICONTROL **System**] > [!UICONTROL **Permissions**] > [!UICONTROL **User Roles**] in the Commerce Admin.
+The following list describes the resources that default roles have permission to access inside the [!DNL Adobe Commerce] Admin. To edit the default permissions for each role, navigate to [!UICONTROL **System**] > [!UICONTROL **User Roles**] in the Commerce Admin.
 
 **Users**
 

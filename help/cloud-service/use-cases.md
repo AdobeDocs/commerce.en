@@ -20,6 +20,10 @@ feature_v2:
     internal-label: Storefront
   - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
     internal-label: Configuration
+  - id: 5a951749-fac9-5bc7-9a98-ebe4ff066437
+    internal-label: Cloud
+  - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
+    internal-label: Integration
 subfeature_v2:
   - id: ae62cf09-5996-4921-bda8-fbe67b62e470
     internal-label: Storefront configuration
@@ -63,7 +67,7 @@ This workflow demonstrates the checkout process for a customer purchasing a prod
 
 ### Enable payment services
 
-1. In the Commerce Admin, navigate to [!UICONTROL **Stores**] > [!UICONTROL Settings] > [!UICONTROL **Configuration**] > [!UICONTROL **Payment Methods**].
+1. In the Commerce Admin, navigate to [!UICONTROL **Stores**] > [!UICONTROL **Payment Methods**].
 
 1. In the [!UICONTROL **General Configuration**] section, enter your `Payment Services Sandbox ID` and `Payment Services Sandbox Key`. You can get these IDs by following the steps described in [Sandbox onboarding](../payment-services/sandbox.md#sandbox-onboarding){target="_blank"}
 
@@ -290,7 +294,7 @@ Consider a scenario where you want to modify the background of a product image q
 
 ### Generate content and images
 
-1. Open [[!DNL Generate Variations]](/en/docs/experience-manager-cloud-service/content/ai-in-aem/generate-variations/generate-variations)
+1. Open [[!DNL Generate Variations]](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/generate-variations/generate-variations).
 
 1. Select the [!UICONTROL **Hero Banner**] template.
 

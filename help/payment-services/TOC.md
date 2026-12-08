@@ -20,6 +20,9 @@ nudge: true
   - [Install the [!DNL Payment Services] extension](install.md)
   - [Connect your instance](connect.md)
   - [Set up testing sandbox](sandbox.md)
+  - Hyvä implementation {#hyva-implementation}
+    - [Hyvä Themes](hyva-themes.md)
+    - [Hyvä Checkout](hyva-checkout.md)
   - [Enable for production](production.md)
 - Configure [!DNL Payment Services] {#configure}
   - [[!DNL Payment Services] Home](payments-home.md)
@@ -33,6 +36,7 @@ nudge: true
   - [Checkout in [!DNL Payment Services]](checkout.md)
   - Manage payments {#manage}
     - [Line items for [!DNL Payment Services]](line-items.md)
+    - [Overcapture](over-capture.md)
     - [Refunds](refunds.md)
     - [Voids](voids.md)
   - [Create an order in the Admin](create-order.md)

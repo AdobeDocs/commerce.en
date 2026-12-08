@@ -17,6 +17,10 @@ feature_v2:
     internal-label: Storefront
   - id: e8818fe6-9c8b-4bc0-9ef8-377a10b7bc75
     internal-label: Architecture
+  - id: 5a951749-fac9-5bc7-9a98-ebe4ff066437
+    internal-label: Cloud
+  - id: cc250cf1-34eb-4863-80d0-d170d45ea067
+    internal-label: Developer tools
 subfeature_v2:
   - id: a743e5dc-8f37-4b5d-a848-03c32ca30598
     internal-label: App Builder
@@ -319,7 +323,7 @@ Use the agent to integrate the ratings API into the storefront product detail pa
    You should see the following changes in your development environment and browser:
 
    * A product rating component is automatically created.
-   * The component is integrated into the PDP using [drop-in slots](https://experienceleague.adobe.com/developer/commerce/storefront/dropins/customize/slots/) or as a standalone block, depending on the chosen architecture.
+   * The component is integrated into the PDP using [drop-in slots](https://experienceleague.adobe.com/en/tools/commerce-storefront/dropins/customize/slots/) or as a standalone block, depending on the chosen architecture.
    * Stars display with proper fill proportions based on the rating values from your API.
 
    ![Product detail page showing star ratings integrated below the product title](../assets/product-ratings-implementation.png){width="600" zoomable="yes"}

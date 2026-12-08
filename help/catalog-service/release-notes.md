@@ -1,15 +1,21 @@
 ---
-title: "[!DNL Commerce Storefront Catalog Service Release Notes]"
+title: '[!DNL Commerce Storefront Catalog Service Release Notes]'
 description: The latest release information for [!DNL Catalog Service] for Adobe Commerce.
 feature: Services, Catalog Service, Release Notes
 exl-id: 74f2e46a-5592-4857-a6d7-b95b85d8b4cc
-TQID: https://experienceleague.adobe.com/-yxW4sTuk7LPjGy5YsQ65phtkBLiByg8SmBaQPHMevM
+TQID: 'https://experienceleague.adobe.com/-yxW4sTuk7LPjGy5YsQ65phtkBLiByg8SmBaQPHMevM'
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
 feature_v2:
   - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
     internal-label: Configuration
+  - id: da76473c-f99b-5ad0-9b14-896aed473f8a
+    internal-label: Services
+  - id: 4273989f-0bf2-5361-a17a-6909488d18ab
+    internal-label: Catalog Service
+  - id: adedf70c-c1e1-5734-acdc-c5c43b114964
+    internal-label: Release Notes
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
@@ -342,7 +348,7 @@ Applies to:
 
 Major release: [composable catalog data model](https://developer.adobe.com/commerce/services/optimizer/) for headless storefronts, header management, and product data handling.
 
-![New](../assets/new.svg) **Composable Catalog Data Model (CCDM)**—Supports customers using the composable catalog for headless storefronts. New endpoints accept Catalog View and Policy IDs (backward compatible). Configurable product details and prices with built-in pagination.<!--DATA-6018, DATA-6288-->
+![New](../assets/new.svg) **composable catalog data model (CCDM)**—Supports customers using the composable catalog for headless storefronts. New endpoints accept Catalog View and Policy IDs (backward compatible). Configurable product details and prices with built-in pagination.<!--DATA-6018, DATA-6288-->
 
 ![New](../assets/new.svg) **Header Management**–`AC-Locale` renamed to `AC-Scope-Locale` for composable catalog API operations; header mapping and default values specified.<!--DATA-6303, DATA-6078-->
 
@@ -623,6 +629,16 @@ Updates to the Catalog Service PHP metapackage (`magento/catalog-service`).
 - For Adobe Commerce as a Cloud Service customers, the latest version is installed in your environment.
 
 - For Adobe Commerce on cloud or on premises, Adobe recommends using Composer to upgrade the Catalog Service metapackage in your cloud environments the latest release.
+
+### v3.6.0 release
+
+**Release date**: August 31, 2026
+
+[!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce versions 2.4.4 and newer
+
+![New](../assets/new.svg) **Customizable options export**—Updated the Catalog Service metapackage dependencies to include the Customizable Options Data Exporter module (`magento/module-customizable-options-data-exporter`). This module exports a product's Adobe Commerce customizable options—both selectable options (drop-down, radio button, checkbox, multiple select) and shopper-input options (text field, text area, file, date, date and time, time)—so they propagate to the SaaS catalog consumed by Catalog Service. <!--DATA-7366-->
+
+![New](../assets/new.svg) Updated dependencies to maintain compatibility between the Catalog Service and your Commerce stack.
 
 ### v3.5.0 release
 
