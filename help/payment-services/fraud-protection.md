@@ -8,6 +8,12 @@ exl-id: 440296bb-a6ff-408b-8195-3027916e4f84
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -36,23 +42,23 @@ You can enable automated fraud protection for [!DNL Payment Services] with the [
 
 Adobe Commerce supports Signifyd versions 5.4.0 and newer. [!DNL Payment Services] supports pre-auth and post-auth Signifyd flows.
 
-The Signifyd/[!DNL Payment Services] integration provides coverage for credit cards, debit cards, vaulted cards, checkout through the Admin, and PayPal and Apple Pay payment methods. While some details of the transactions are not shared between Payment Services and Signifyd, Signifyd provides comprehensive risk coverage for all payment methods, ensuring the utmost in protection.
+The Signifyd/[!DNL Payment Services] integration provides coverage for credit cards, debit cards, vaulted cards, checkout through the Admin, and PayPal and Apple Pay payment methods. While some details of the transactions are not shared between Payment Services and Signifyd, Signifyd provides comprehensive risk coverage for all payment methods, ensuring high-level protection.
 
 >[!CAUTION]
 >
 > [Fastlane](payments-options.md#fastlane-button) is not compatible with Signifyd.
 
-See [Signifyd documentation](https://community.signifyd.com/support/s/article/magento-2-extension-install-guide?language=en_US#downloadandinstallingmagento2extension) to learn about installing and configuring the extension.
+To learn about installing and configuring the extension, see [Signifyd documentation](https://community.signifyd.com/support/s/article/magento-2-extension-install-guide?language=en_US#downloadandinstallingmagento2extension).
 
 ## Onboarding
 
-You must communicate directly with Signifyd to onboard the extension for use with [!DNL Payment Services]---there is no [!DNL Payment Services] configuration needed. You can configure the Signifyd extension in the Admin once installed. Any support related to this extension will be managed by Signifyd.
+Communicate directly with Signifyd to onboard the extension for use with [!DNL Payment Services]---there is no [!DNL Payment Services] configuration needed. You can configure the Signifyd extension in the Admin once installed. Signifyd manages any support related to this extension.
 
 When onboarding with Signifyd you must:
 
 1. Contact Signifyd to set up a new account.
-1. By default, Signifyd is [allowlisted](https://github.com/signifyd/magento2/blob/main/docs/RESTRICT-PAYMENTS.md) to ensure Signifyd does not trigger for other payment options it does not currently support. If you want to ban a particular payment method, you must make changes.
-1. Confirm with Signifyd that PayPal will not reject orders, via the merchant's fraud protection setting in Paypal, that could be approved by Signifyd.
+1. By default, Signifyd is [allowlisted](https://github.com/signifyd/magento2/blob/main/docs/RESTRICT-PAYMENTS.md) to ensure Signifyd does not trigger for other payment options it does not currently support. If you want to restrict a particular payment method, you must make changes.
+1. Confirm with Signifyd that PayPal will not reject orders, via the merchant's fraud protection setting in PayPal, that could be approved by Signifyd.
 1. Enable the Signifyd extension to be compatible with [!DNL Payment Services]:
      * When using [!DNL Payment Services] in _Live_ mode, Signifyd must be in Production mode.
      * When using [!DNL Payment Services] in _Sandbox_ mode, Signifyd must be in Test mode.
@@ -65,7 +71,7 @@ These configuration options are not compatible with Payment Services and the Sig
 
 * When [!DNL Payment Services] is configured with the `Authorize` payment action _and_ Signifyd is in `PostAuth` mode with the _[!UICONTROL Decline Guarantees]_ option set to **Create credit memo**.
 
-   Reason: [!DNL Payment Services] creates an authorization transaction that Signify then attempts to refund.
+   Reason: [!DNL Payment Services] creates an authorization transaction that Signifyd then attempts to refund.
 
 
 * [!DNL Payment Services] is configured with the `Authorize and Capture` payment action _and_ Signifyd is in `PostAuth` mode with the _[!UICONTROL Decline Guarantees]_ option set to **Cancel order**.

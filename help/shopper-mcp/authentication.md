@@ -29,12 +29,38 @@ The flow uses the OAuth 2.0 authorization code grant with PKCE (Proof Key for Co
 - Verify that your deployment meets the [prerequisites](prerequisites.md).
 - Make sure that your storefront and your [!DNL Adobe Commerce] instance are served over HTTPS.
 - [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."} [Install the Shopper MCP Authentication enablement module](authentication/install-module.md).
+- Make sure that your Admin role can access the Shopper MCP pages. Roles with access to all resources, such as **[!UICONTROL Administrators]**, already have access. Custom roles do not receive the new resources automatically. See [Admin permissions](#admin-permissions).
+
+## Admin permissions {#admin-permissions}
+
+Shopper MCP adds an **[!UICONTROL Agentic Commerce]** resource at the top level of the role resource tree. To grant it to a custom role, go to **[!UICONTROL System]** > _[!UICONTROL Permissions]_ > **[!UICONTROL User Roles]**, open the role, and select the resources on the **[!UICONTROL Role Resources]** tab. See [User roles](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles).
+
+>[!NOTE]
+>
+>[!BADGE SaaS only]{type=Positive url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service projects only (Adobe-managed SaaS infrastructure)."} Each instance includes default roles. **[!UICONTROL Administrators (Default)]** and **[!UICONTROL Integrations (Default)]** have access to all resources, including **[!UICONTROL Agentic Commerce]**. **[!UICONTROL Developers (Default)]** and **[!UICONTROL Users (Default)]** do not include the **[!UICONTROL Agentic Commerce]** resources. You cannot rename or delete the default roles, but you can edit their resources in the same way. Before you click **[!UICONTROL Save Role]**, open the **[!UICONTROL Role Info]** tab and click **[!UICONTROL Confirm Identity]** next to **[!UICONTROL Verify Identity with Adobe IMS]**. The role is not saved until your Adobe identity is verified.
+
+| Resource | Grants access to | Resource ID |
+| --- | --- | --- |
+| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL OAuth 2.0 Clients]** | The **[!UICONTROL OAuth 2.0 Clients]** page | `AdobeCommerce_Oauth2Server::clients` |
+| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** | The **[!UICONTROL Shopper MCP]** page and **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL Shopper MCP]** | `AdobeCommerce_ShopperMcpEnablement::shopper_mcp` |
+| **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** | **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** | `AdobeCommerce_Oauth2Server::config` |
+
+The **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** and **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Configuration]** resources show the Shopper MCP and OAuth2 sections on the Commerce configuration page, but they don't grant access to the page itself. To open the configuration page (**[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]**), the role also needs the core resource of the same name. Select both in the role resource tree.
+
+Role changes take effect the next time a user signs in. After you change a role, ask users with that role to sign out and sign in again.
+
+The pages are in different menus, depending on the Admin UI:
+
+| Admin UI | OAuth 2.0 Clients | Shopper MCP |
+| --- | --- | --- |
+| Unified Shell UI [!BADGE SaaS only]{type=Positive tooltip="Applies to Adobe Commerce as a Cloud Service and Adobe Commerce Optimizer projects only (Adobe-managed SaaS infrastructure)."} | **[!UICONTROL System]** > **[!UICONTROL OAuth 2.0 Clients]** | **[!UICONTROL System]** > **[!UICONTROL Shopper MCP]** |
+| Classic UI | **[!UICONTROL System]** > **[!UICONTROL Agentic Commerce]** > **[!UICONTROL OAuth 2.0 Clients]** | **[!UICONTROL System]** > **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]** |
 
 ## Step 1: Register an OAuth 2.0 client {#register-client}
 
 An OAuth 2.0 client identifies the application that requests access for the shopper.
 
-1. In the Commerce Admin, go to **[!UICONTROL System]** > **[!UICONTROL Agentic Commerce]** > **[!UICONTROL OAuth 2.0 Clients]**.
+1. In the Commerce Admin, open the **[!UICONTROL OAuth 2.0 Clients]** page. See [Admin permissions](#admin-permissions) for the menu path.
 
 1. Click **[!UICONTROL New Client]**.
 
@@ -118,7 +144,7 @@ Follow the guide for your storefront:
 
 [!BADGE PaaS only]{type=Informative url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce on Cloud projects (Adobe-managed PaaS infrastructure) and on-premises projects only."}
 
-You can set the authorization server’s issuer in **[!UICONTROL Stores]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** > **[!UICONTROL Issuer]**. If you leave the field blank, the server uses the store view’s secure base URL.
+You can set the authorization server's issuer in **[!UICONTROL Stores]** > **[!UICONTROL Settings]** > **[!UICONTROL Configuration]** > **[!UICONTROL Adobe Services]** > **[!UICONTROL OAuth2]** > **[!UICONTROL Issuer]**. If you leave the field blank, the server uses the store view's secure base URL.
 
 If [!DNL Fastly] serves both your [!DNL Edge Delivery Services] storefront and [!DNL Adobe Commerce] on the same domain, configure Fastly to route requests for the following paths to [!DNL Adobe Commerce]:
 
@@ -135,7 +161,7 @@ Keep the cache headers that [!DNL Adobe Commerce] sends: token responses are not
 
 Activation registers your store with the Shopper MCP Server, so that AI agents can find your storefronts and sign in your shoppers.
 
-1. In the Commerce Admin, go to **[!UICONTROL System]** > **[!UICONTROL Agentic Commerce]** > **[!UICONTROL Shopper MCP]**.
+1. In the Commerce Admin, open the **[!UICONTROL Shopper MCP]** page. See [Admin permissions](#admin-permissions) for the menu path.
 
 1. Click **[!UICONTROL Activate]**.
 

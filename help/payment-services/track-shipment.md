@@ -6,6 +6,12 @@ exl-id: 17aede1f-56ae-441a-b723-3193e865e469
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -59,4 +65,4 @@ The following instructions will walk you through the process to create a shipmen
 
 ### Compatibility with third parties
 
-Any third-party extension is compatible with the functionality when a shipment entity is created through [Commerce API](https://developer.adobe.com/commerce/webapi/rest/attributes/#ShipmentRepositoryInterface){target=_blank}.
+Any third-party extension is compatible with the functionality when a shipment entity is created through [Commerce API](https://developer.adobe.com/commerce/webapi/rest/attributes#magentosalesapishipmentrepositoryinterface){target=_blank}.

@@ -20,6 +20,9 @@ nudge: true
   - [Install the [!DNL Payment Services] extension](install.md)
   - [Connect your instance](connect.md)
   - [Set up testing sandbox](sandbox.md)
+  - Hyvä implementation {#hyva-implementation}
+    - [Hyvä Themes](hyva-themes.md)
+    - [Hyvä Checkout](hyva-checkout.md)
   - [Enable for production](production.md)
 - Configure [!DNL Payment Services] {#configure}
   - [[!DNL Payment Services] Home](payments-home.md)

@@ -9,6 +9,12 @@ TQID: 'https://experienceleague.adobe.com/0jiNXLUWzekxm4ajhgs0VLUCmVDMdn6OE1m07T
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: c1256247-af4b-46d8-9dca-0c654ecfa157
     internal-label: Order Management System
@@ -36,7 +42,7 @@ topic_v2:
 
 [!DNL Payment Services] for Adobe Commerce and Magento Open Source is your turnkey self-service solution, including sandbox testing and a simple setup, for providing robust and secure payment processing for your Commerce websites.
 
-Whether you are a small business, mid-market contender, or large enterprise, this payments solution helps you reduce operational overhead, increase revenue, and give you useful tools to improve the entire shopper experience. [!DNL Payment Services] is available out-of-the-box with [!DNL Adobe Commerce] since version 2.4.7.
+This payments solution helps businesses of all sizes reduce operational overhead, increase revenue, and improve the shopper experience. [!DNL Payment Services] is available pre-installed with [!DNL Adobe Commerce] 2.4.7 and later.
 
 >[!BEGINSHADEBOX]
 
@@ -56,15 +62,17 @@ Payment Services is:
 
 ## Features
 
-The demand is high for a quality Commerce experience, and an integrated payments process is integral to achieving it. [!DNL Payment Services] is your one-stop-shop for online checkout, covering everything from settlement and refunds to getting paid. It provides powerful tools to give you the insight and control needed to create the best journey for your buyers.
+The demand is high for a quality Commerce experience, and an integrated payments process is integral to achieving it. [!DNL Payment Services] is your comprehensive solution for online checkout, covering everything from settlement and refunds to getting paid. It provides powerful tools to give you the insight and control needed to create the best journey for your buyers.
 
 [!DNL Payment Services] offers:
 
-1. **[Payment options](payments-options.md)**---Multiple payment options, such as debit card and credit card fields, digital wallets and PayPal products and services to customize the methods available for your store (or multistore) customers.
+1. **[Payment options](payments-options.md)**---Multiple payment options, including debit and credit cards, digital wallets, and PayPal, to customize the payment methods available to your customers.
 
 1. **Efficient checkout experience**---Remove any barriers to a fast and simple checkout, and create loyal customers with [card vaulting](vaulting.md).
 
 1. **Customized checkout flows**---Offer checkout options at various stages of the commerce journey to reduce friction during the purchase process and increase conversion rates.
+
+1. **Hyvä compatibility**---Use [!DNL Payment Services] with [Hyvä Themes](hyva-themes.md) and [Hyvä Checkout](hyva-checkout.md) through dedicated compatibility modules.
 
 1. **[Headless compatibility with GraphQL](https://developer.adobe.com/commerce/webapi/graphql/payment-services-extension/)**---Merchants have alternatives to REST and SOAP web APIs for frontend development.
 
@@ -72,4 +80,4 @@ The demand is high for a quality Commerce experience, and an integrated payments
 
 >[!NOTE]
 >
-> Some of the features mentioned here may not yet be available in your market. See [Compatibility](compatibility.md#standard-vs-advanced-payment-services-experience) for more information.
+> Some features mentioned here may not yet be available in your market. See [Compatibility](compatibility.md#standard-vs-advanced-payment-services-experience) for more information.
