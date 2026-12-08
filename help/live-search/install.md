@@ -1,6 +1,6 @@
 ---
-title: Get Started with [!DNL Live Search]
-description: Learn the system requirements and installation steps for [!DNL Live Search] from Adobe Commerce.
+title: Install or Update [!DNL Live Search]
+description: Learn the system requirements and steps to install or update [!DNL Live Search] from Adobe Commerce.
 autotag-review: '2026-06-17T15:08:59.000Z'
 role: Admin, Developer
 exl-id: 45b985f1-9afb-4a07-93e8-f2fe231c5400
@@ -42,11 +42,11 @@ topic_v2:
     internal-label: Privacy
 last-update: 2026-09-16
 ---
-# Set up for success with [!DNL Live Search]
+# Install or update [!DNL Live Search]
 
 Adobe Commerce [!DNL Live Search] and [[!DNL Catalog Service]](../catalog-service/guide-overview.md) work together to provide a performant, relevant, and intuitive search solution. This solution allows your customers to find exactly what they need, quickly. Specifically, [!DNL Catalog Service] surfaces your catalog data for SaaS services, such as [!DNL Live Search] to use.
 
-This article provides step-by-step instructions for implementing [!DNL Live Search] with the [!DNL Catalog Service].
+This article provides step-by-step instructions for implementing [!DNL Live Search] with the [!DNL Catalog Service]. To update an existing installation, see [Updating Live Search](#updating-live-search).
 
 ## Audience
 
@@ -344,7 +344,7 @@ In this scenario, you can customize the JavaScript for your own needs and then h
 - [PLP widget repo](https://github.com/adobe/storefront-product-listing-page)
 - [Search bar repo](https://github.com/adobe/storefront-search-as-you-type)
 
-## Updating [!DNL Live Search]
+## Updating [!DNL Live Search] {#updating-live-search}
 
 Before updating [!DNL Live Search], check the version of [!DNL Live Search] that is installed using Composer.
 
