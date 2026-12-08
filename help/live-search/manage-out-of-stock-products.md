@@ -36,17 +36,23 @@ The Adobe Commerce stock attribute `quantity_and_stock_status` is not supported 
 
 Use one of the following approaches to hide out-of-stock products.
 
-### Commerce configuration
+### Commerce configuration {#commerce-configuration}
 
-1.From the *Admin*, go to **[!UICONTROL Stores]** > _[!UICONTROL Settings]_ > **[!UICONTROL Configuration]** > **[!UICONTROL Catalog]** > **[!UICONTROL Inventory]**.
+Use the inventory configuration to hide out-of-stock products from storefront queries that go through the PLP widget.
 
-1.Set **[!UICONTROL Display Out of Stock Products]** to **[!UICONTROL No]**.
+>[!IMPORTANT]
+>
+>The **[!UICONTROL Display Out of Stock Products]** setting is available only in [!DNL Adobe Commerce] on cloud infrastructure and on-premises. It is not available in the [!DNL Adobe Commerce as a Cloud Service] Admin. For [!DNL Adobe Commerce as a Cloud Service], use the [API filter](#api-filter) instead.
+
+1. From the *Admin*, go to **[!UICONTROL Stores]** > _[!UICONTROL Settings]_ > **[!UICONTROL Configuration]** > **[!UICONTROL Catalog]** > **[!UICONTROL Inventory]**.
+
+1. Set **[!UICONTROL Display Out of Stock Products]** to **[!UICONTROL No]**.
 
 1. Click **[!UICONTROL Save Config]**.
 
-When **[!UICONTROL Display Out of Stock Products]** is set to `No`, [!DNL Live Search] adds `inStock = 'no` to storefront queries through the PLP widget, so out-of-stock products are not returned.
+When **[!UICONTROL Display Out of Stock Products]** is set to `No`, [!DNL Live Search] adds an `inStock` = `true` filter to storefront queries through the PLP widget, so out-of-stock products are not returned.
 
-### API filter
+### API filter {#api-filter}
 
 When you call the [!DNL Live Search] API directly (GraphQL or REST), filter out-of-stock products explicitly, for example:
 
