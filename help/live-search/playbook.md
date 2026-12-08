@@ -1,6 +1,6 @@
 ---
 title: Troubleshoot [!DNL Live Search]
-description: Troubleshoot common [!DNL Live Search] issues, including ranking, duplicate results, error codes, facets, and sync timing, with step-by-step fixes.
+description: Troubleshoot common [!DNL Live Search] issues, including ranking, duplicate results, error codes, facets, and sync timing.
 role: Admin, Developer
 feature: Services, Search
 mini-toc-levels: 3
