@@ -61,7 +61,7 @@ Updates include:
 
 _December 4, 2026_
 
-![Fix](../assets/fix.svg) Improve API Request URL Validation. <!--MDEE-1495-->
+![Fix](../assets/fix.svg) **Improved the URL validation for API requests.** This fix reduces the risk of credentials being exposed to unintended destinations. <!--MDEE-1495-->
 
 ### 103.6.1 Release
 
