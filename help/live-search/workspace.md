@@ -33,6 +33,8 @@ To ensure that each functional area on the workspace contains the correct data, 
 1. Luma - Data collection is available by default.
 1. Headless - Data collection must be configured manually, depending on storefront implementation.
 
+For an introduction to the linked developer resources, see [Adobe Commerce Storefront Events Guide](./developer-documentation.md) in the Adobe Developer documentation. This guide explains storefront events, event collection, and configuration.
+
 To get more information about the required events that you need to add for a headless storefront, refer to the following documentation:
 
 - [Required events](https://developer.adobe.com/commerce/services/shared-services/storefront-events/#live-search) for Live Search dashboard.
