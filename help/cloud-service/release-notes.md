@@ -110,12 +110,6 @@ The out-of-process totals collector and tax collection webhooks now use the cart
 * In item price and discount responses, refer to an unsaved item by its `line_key`. Use `line_key` instead of `item_id` in a `price_updates` entry, or list line keys in `discount_item_id_array`.
 * Cart items in the out-of-process totals collector webhook payloads now include `is_virtual`, which includes items that are not saved. <!-- ACCS-2383 -->
 
-### List a customer's order-edit chains
-
-The new GraphQL [`Customer.order_chains`](https://developer.adobe.com/commerce/webapi/graphql/schema/customer/queries/customer#list-the-customers-order-edit-chains) object lists a customer's order-edit chains, an original order, and every order edited from it, for the current store view. Chains with the most recent activity are listed first. <!-- ACCS-2226, ACCS-2248 -->
-
-To enable this feature, contact your Adobe Commerce Customer Success Manager or create a support ticket.
-
 ### Mark shipping rates as unavailable
 
 A `plugin.magento.out_of_process_shipping_methods.api.shipping_rate_repository.get_rates` webhook response can now include an `error_message` for a rate. The storefront shows the carrier with the message and `available: false`. The carrier's other rates remain available. To hide a rate without a message, continue to use `remove: true`. <!-- ACCS-2359 -->
