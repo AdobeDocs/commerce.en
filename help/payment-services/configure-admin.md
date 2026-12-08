@@ -1,13 +1,19 @@
 ---
-title: '[!DNL Payment Services] Configuration'
+title: 'Configure [!DNL Payment Services]'
 description: After installation, you can configure [!DNL Payment Services] in the Admin at the store configuration.
 role: Admin, User
 level: Intermediate
 exl-id: e1a3269d-bdf9-4b0f-972f-e8a0ef469503
-feature: Payments, Checkout, Configuration, Paas, Saas
+feature: Payments, Checkout, Configuration
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -28,41 +34,61 @@ level_v2:
   - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
     internal-label: Intermediate
 ---
-# [!DNL Payment Services] Configuration
+# Configure [!DNL Payment Services]
 
 You can customize [!DNL Payment Services] to your needs with helpful configuration options in the Admin.
 
-When you configure [!DNL Payment Services] for [!DNL Adobe Commerce] and [!DNL Magento Open Source] in the Admin, those configurations apply only to the environment that is set in the _[!UICONTROL Method]_ field of _[!UICONTROL General Configuration]_. Any changes you make in the configuration fields are independent of switching the _[!UICONTROL Method]_ selection---if you switch the method, your selections do not reset.
+When you configure [!DNL Payment Services] for [!DNL Adobe Commerce] and [!DNL Magento Open Source] in the Admin, those configurations apply to the environment set in the _[!UICONTROL Method]_ field of _[!UICONTROL General Configuration]_. Any changes you make in the configuration fields are independent of switching the _[!UICONTROL Method]_ selection---if you switch the method, your selections do not reset.
 
-If you run a single Commerce instance with **multiple websites** (and store views), you may need a **different PayPal merchant account** for some websites. [!DNL Payment Services] lets you complete **website-scoped** PayPal onboarding in the Admin after the instance is set up and onboarded at the **global** (default) scope. See [Connect a different PayPal account for a website](connect-website-account.md) for prerequisites and complete steps to onboard a website-scoped PayPal account.
+If you run a single Commerce instance with multiple websites (and store views), you may need a different PayPal merchant account for some websites. [!DNL Payment Services] supports website-scoped PayPal onboarding in the Admin after the instance is set up and onboarded at the global (default) scope. See [Connect a different PayPal account for a website](connect-website-account.md) for prerequisites and complete steps to onboard a website-scoped PayPal account.
+
+For stores using Hyvä, see the [Hyvä Themes](hyva-themes.md#configure-payment-methods) and [Hyvä Checkout](hyva-checkout.md#configure-payment-methods) configuration instructions and limitations.
 
 ## General configuration
 
-You can enable [!DNL Payment Services] for your store and your  _[!UICONTROL Merchant Location]_, and enable either sandbox testing or live payments in the _[!UICONTROL General Configuration]_ section.
+In the _[!UICONTROL General Configuration]_ section, configure the merchant country, enable Payment Services, and choose sandbox testing or production payments.
 
 1. On the _Admin_ sidebar, go to **[!UICONTROL Stores]** > _[!UICONTROL Settings]_ > **[!UICONTROL Configuration]**.
+
 1. In the left panel, expand **[!UICONTROL Sales]** and choose **[!UICONTROL Payment Methods]**.
+
 1. Set the _[!UICONTROL Merchant Country]_ field in the _[!UICONTROL Merchant Location]_. If a _[!UICONTROL Merchant Country]_ is not specified, the _[!UICONTROL Default Country]_ from the general configuration is used.
-1. Expand the _[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_ section to access the _[!UICONTROL [!DNL Payment Services]]_ section.
-1. In the _[!UICONTROL [!DNL Payment Services]]_ section, expand the _[!UICONTROL General Configuration]_ section.
-1. For **Enable**, set it to `Yes` to enable [!DNL Payment Services] for your store.
+
+1. To access the _[!UICONTROL Payment Services]_ section, expand the _[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_ section.
+
+1. In the _[!UICONTROL Payment Services]_ section, expand the _[!UICONTROL General Configuration]_ section.
+
+1. To enable [!DNL Payment Services] for your store, set **Enable** to `Yes`.
+
 1. For **Method**, set it to `Sandbox` if you are still testing [!DNL Payment Services] for your store or `Production` if you are ready to enable live payments.
-1. Your **[!UICONTROL Payment Services Sandbox ID]** and **[!UICONTROL Payment Services Production ID]** values are automatically populated once you setup the [Commerce Services Connector](../landing/saas.md){target=_blank} and visit the [!DNL Payment Services] dashboard for the first time. Do this to finish the onboarding for your sandbox and/or production environments. These values associate your SaaS ID to [!DNL Payment Services].
+
+1. Verify that the [!UICONTROL Payment Services Sandbox ID] and [!UICONTROL Payment Services Production ID] fields contain values.
+
+    [!DNL Payment Services] populates these fields automatically after you set up the [Commerce Services Connector](../landing/saas.md){target=_blank} and open the [!DNL Payment Services] dashboard for the first time. These IDs link your Commerce Services data space to [!DNL Payment Services].
 
     >[!WARNING]
     >
     > If you need to change your dataspace ID in the Commerce Services Connector, you need to reset your [!DNL Payment Services] ID. Click **Reset Payment Services ID** to reset your Sandbox ID. If you reset your [!DNL Payment Services] Sandbox ID, you must onboard again.
 
-1. Your **[!UICONTROL PayPal Merchant ID]** and **[!UICONTROL PayPal Merchant Status]** values are automatically provided by PayPal once you visit the [!DNL Payment Services] dashboard for the first time.
-1. For **Soft Descriptor** (custom values which show on customer transaction bank statements to delineate between stores/brands/catalogs), add your custom text (up to 22 characters) in the text field, replacing `Soft descriptor` or the existing value.
-1. For eligible merchants using [!DNL Payment Services] 2.17.0 or later, set **[!UICONTROL Over Capture Enabled]** to `Yes` to enable [overcapture](over-capture.md). A PayPal overcapture agreement is required, and the payment method's **[!UICONTROL Payment Action]** must be set to `Authorize`.
-1. Click **[!UICONTROL Save Config]** to save your changes.
-1. Navigate to **[!UICONTROL System]** > **[!UICONTROL Cache Management]**, and then click **[!UICONTROL Flush Cache]** to refresh all invalid caches.
+1. Verify that the [!UICONTROL PayPal Merchant ID] and [!UICONTROL PayPal Merchant Status] fields contain values.
+
+    PayPal provides these values automatically when you open the [!DNL Payment Services] dashboard for the first time.
+
+1. In **[!UICONTROL Soft Descriptor]**, enter your custom text (up to 22 characters), replacing `Soft descriptor` or the existing value.
+
+    This text appears on customer bank statements to help distinguish transactions from different stores, brands, or catalogs.
+
+1. Set **[!UICONTROL Over Capture Enabled]** to `Yes` to enable [overcapture](over-capture.md) if you are an eligible merchant using [!DNL Payment Services] 2.17.0 or later.
+
+    This option requires a PayPal overcapture agreement and a [!UICONTROL Payment Action] value of `Authorize` for the payment method.
+
+1. Click **[!UICONTROL Save Config]**.
+1. Go to **[!UICONTROL System]** > **[!UICONTROL Cache Management]** and click **[!UICONTROL Flush Cache]** to refresh all invalid caches.
 
 ### Configuration options
 
 | Field | Scope | Description |
-|---|---|---|
+| --- | --- | --- |
 | [!UICONTROL Enable] | website | Enable or disable [!DNL Payment Services] for your website. Options: `[!UICONTROL Yes]` / `[!UICONTROL No]` |
 | [!UICONTROL Over Capture Enabled] | website | Enable or disable [overcapture](over-capture.md) for eligible merchants with a PayPal overcapture agreement. Requires [!DNL Payment Services] 2.17.0 or later and a payment action of `Authorize`. Options: `[!UICONTROL Yes]` / `[!UICONTROL No]`. Default: `[!UICONTROL No]`. |
 | [!UICONTROL Method] | store view | Set the method, or environment, for your store. Options: [!UICONTROL Sandbox] / [!UICONTROL Production] |
@@ -88,15 +114,15 @@ The **[!UICONTROL Connect different account]** control is only available and ena
 
 1. **[!UICONTROL Payment Services Sandbox ID]** and **[!UICONTROL Payment Services Production ID]** are populated in [General configuration](#general-configuration).
 
-1. A **global** PayPal merchant account is **connected** and you have **finished PayPal onboarding** for that default scope (the **[!UICONTROL PayPal Merchant ID]** and related fields are populated for global scope as described in [General configuration](#general-configuration)).
+1. A global PayPal merchant account is connected and you have finished PayPal onboarding for that default scope (the **[!UICONTROL PayPal Merchant ID]** and related fields are populated for global scope as described in [General configuration](#general-configuration)).
 
-    If global onboarding is not complete, switch the configuration scope to a **[!UICONTROL Website]**, open **[!UICONTROL Payment Services]** in **[!UICONTROL Payment Methods]**, and the **[!UICONTROL Connect different account]** button is **disabled**; complete connector setup and **global** PayPal onboarding first.
+   If global onboarding is incomplete, the [!UICONTROL Connect different account] button is disabled in [!UICONTROL Payment Methods] > [!UICONTROL Payment Services] at the [!UICONTROL Website] scope. Complete Commerce Services Connector setup and PayPal onboarding at the global (default) scope before connecting a different account.
 
 ## [!UICONTROL Credit Card Fields]
 
 The [!UICONTROL Credit Card Fields] payment options provide a simple and secure checkout for credit card or debit card payment methods.
 
-See [Payments options](payments-options.md#paypal-payment-buttons) for more information.
+See [Payments options](payments-options.md#credit-card-fields) for more information.
 
 1. On the _Admin_ sidebar, go to **[!UICONTROL Stores]** > _[!UICONTROL Settings]_ > **[!UICONTROL Configuration]**.
 1. In the left panel, expand **[!UICONTROL Sales]** and choose **[!UICONTROL Payment Methods]**.
@@ -128,7 +154,7 @@ See [Payments options](payments-options.md#paypal-payment-buttons) for more info
 
 ## [!UICONTROL Fastlane]
 
-[[!DNL Fastlane by PayPal]](https://www.paypal.com/us/cshelp/article/what-is-fastlane-by-paypal-help1096) is a fast and easy way to pay securely online. During a **Guest checkout**, you can securely store your card and shipping details for even faster purchases in the future. 
+[[!DNL Fastlane by PayPal]](https://www.paypal.com/us/cshelp/article/what-is-fastlane-by-paypal-help1096) lets customers save their card and shipping details during guest checkout for faster future purchases.
 
 See [Payment options](payments-options.md#fastlane-button) for more information.
 
@@ -208,18 +234,18 @@ These optional settings apply to the customer input fields of your [!UICONTROL F
 
 ## [!UICONTROL Apple Pay]
 
-With [!DNL Apple Pay], merchants can offer a secure, fast, and seamless checkout experience—supporting up to 99 domains per merchant account. In **Safari** (macOS and iOS), the [!DNL Apple Pay] button automatically populates payment, contact, and shipping information from the customer's device, both at the start of checkout (express) and on the final checkout page. In **Chrome, Firefox, or Microsoft Edge**, [!DNL Apple Pay] is available both during **express checkout** and at the **final checkout step**; on desktop, a QR code and an **iPhone** (iOS 18 or later) allow the shopper to finish payment in the Apple Pay sheet. Ensure **[!UICONTROL Show Apple Pay on product detail page]** or other placements are enabled where you want express checkout.
+With [!DNL Apple Pay], merchants can offer a secure, fast, and seamless checkout experience—supporting up to 99 domains per merchant account. In **Safari** (macOS and iOS), the [!DNL Apple Pay] button automatically populates payment, contact, and shipping information from the customer's device, both at the start of checkout (express) and on the final checkout page. In **Chrome, Firefox, or Microsoft Edge**, [!DNL Apple Pay] is available during **express checkout** and the **final checkout step**. On the desktop, a QR code and an **iPhone** (iOS 18 or later) allow the shopper to finish payment in the Apple Pay sheet. Ensure **[!UICONTROL Show Apple Pay on product detail page]** or other placements are enabled where you want express checkout.
 
 >[!IMPORTANT]
 >
-> Apple rejects payments from unverified domains. Merchants must verify any domains where Apple Pay buttons are used. Country restrictions apply. See the [Apple Pay documentation](https://developer.apple.com/documentation/apple_pay_on_the_web) for more information about domain verification requirements.
+> Apple rejects payments from unverified domains. Merchants must verify any domains where Apple Pay buttons are used. Country restrictions apply. See the [Apple Pay documentation](https://developer.apple.com/documentation/applepayontheweb/) for more information about domain verification requirements.
 
 See [Payments options](payments-options.md#apple-pay-button) for more information.
 
 1. On the _Admin_ sidebar, go to **[!UICONTROL Stores]** > _[!UICONTROL Settings]_ > **[!UICONTROL Configuration]**.
 1. In the left panel, expand **[!UICONTROL Sales]** and choose **[!UICONTROL Payment Methods]**.
 1. Expand the _[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_ section.
-1. In the _[!UICONTROL [!DNL Payment Services]]_ section, expand the _[!UICONTROL Apple Pay]_ section.
+1. In the _[!UICONTROL Payment Services]_ section, expand the _[!UICONTROL Apple Pay]_ section.
 1. For **[!UICONTROL Title]**, enter text (if needed) to change the name of the payment method as shown during checkout.
 1. To [set the payment action](production.md#set-payment-services-as-payment-method), select **[!UICONTROL Authorize]** or **[!UICONTROL Authorize and Capture]**.
 1. Specify where the [!DNL Apple Pay] option is enabled in Adobe Commerce by selecting `Yes` in the following options as needed:
@@ -255,7 +281,7 @@ See [Payments options](payments-options.md#google-pay-button) for more informati
 1. On the _Admin_ sidebar, go to **[!UICONTROL Stores]** > _[!UICONTROL Settings]_ > **[!UICONTROL Configuration]**.
 1. In the left panel, expand **[!UICONTROL Sales]** and choose **[!UICONTROL Payment Methods]**.
 1. Expand the _[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_ section.
-1. In the _[!UICONTROL [!DNL Payment Services]]_ section, expand the _[!UICONTROL Google Pay]_ section.
+1. In the _[!UICONTROL Payment Services]_ section, expand the _[!UICONTROL Google Pay]_ section.
 1. (Optional) Change the name of the payment method shown during checkout by entering the new name in the **[!UICONTROL Title]** field.
 1. [Set the payment action](production.md#set-payment-services-as-payment-method) by selecting **[!UICONTROL Authorize]** or **[!UICONTROL Authorize and Capture]**.
 1. Specify where the [!DNL Google Pay] option is enabled in Adobe Commerce by selecting `Yes` in the following options as needed:
@@ -302,7 +328,7 @@ Configure [!DNL PayPal payment buttons]
 
 You can enable and configure the PayPal payment buttons payment options within the Admin:
 
-In [!DNL Payment Services] 2.17.0 or later, **[!UICONTROL Skip Review]** controls whether PayPal Express checkout includes a merchant review page after the shopper leaves the PayPal payment modal. This review page is separate from the PayPal payment modal. See [PayPal Express review page](payments-options.md#paypal-express-review-page) for more information.
+In [!DNL Payment Services] 2.17.0 or later, **[!UICONTROL Skip Review]** controls whether PayPal Express Checkout includes a merchant review page after the shopper leaves the PayPal payment modal. This review page is separate from the PayPal payment modal. See [PayPal Express review page](payments-options.md#paypal-express-review-page) for more information.
 
 1. On the _Admin_ sidebar, go to **[!UICONTROL Stores]** > _[!UICONTROL Settings]_ > **[!UICONTROL Configuration]**.
 1. In the left panel, expand **[!UICONTROL Sales]** and choose **[!UICONTROL Payment Methods]**.
@@ -310,7 +336,7 @@ In [!DNL Payment Services] 2.17.0 or later, **[!UICONTROL Skip Review]** control
 1. In the _[!UICONTROL Payment Services]_ section, expand the _[!UICONTROL PayPal payment buttons]_ section.
 1. To change the name of the payment method as shown during checkout, edit the _[!UICONTROL Title]_ field.
 1. To [set the payment action](production.md#set-payment-services-as-payment-method), select **[!UICONTROL Authorize]** or **[!UICONTROL Authorize and Capture]**.
-1. For PayPal Express checkout, set **[!UICONTROL Skip Review]** to `No` to show the merchant review page before the shopper places the order, or `Yes` to skip it.
+1. For PayPal Express Checkout, set **[!UICONTROL Skip Review]** to `No` to show the merchant review page before the shopper places the order, or `Yes` to skip it.
 1. To prioritize a payment method on the checkout page, provide a `Numeric Only` value in the **[!UICONTROL Sort order]** field.
 1. To enable/disable the [Pay Later messaging](payments-options.md#pay-later-button), select `Yes`/`No` for **[!UICONTROL Display Pay Later Message]**.
 
@@ -381,7 +407,7 @@ Local Payment Methods (LPMs) provide support for region-specific and local payme
 
 ## Line Items
 
-Line items send detailed order information to PayPal, including product details, quantities, and prices. This feature is enabled by default. See [Line Items](line-items.md) for more information.
+Line items send detailed order information to PayPal, including product details, quantities, and prices. The system enables this feature by default. See [Line Items](line-items.md) for more information.
 
 ### Configuration options
 
@@ -396,7 +422,7 @@ You can also configure the _[!UICONTROL Button style]_ options of the payment bu
 1. On the _Admin_ sidebar, go to **[!UICONTROL Stores]** > _[!UICONTROL Settings]_ > **[!UICONTROL Configuration]**.
 1. In the left panel, expand **[!UICONTROL Sales]** and choose **[!UICONTROL Payment Methods]**.
 1. Expand the _[!UICONTROL FEATURED ADOBE PAYMENT SOLUTION]_ section.
-1. In the _[!UICONTROL [!DNL Payment Services]]_ section, expand the _[!UICONTROL PayPal Smart Button Styling]_ section.
+1. In the _[!UICONTROL Payment Services]_ section, expand the _[!UICONTROL PayPal Smart Button Styling]_ section.
 1. To set the layout, select `Vertical` or `Horizontal` for **[!UICONTROL Layout]**
 1. To set the color, select from the available colors in **[!UICONTROL Color]**.
 1. To set the shape, select `Rectangular` or `Pill` for **[!UICONTROL Shape]**.
@@ -420,7 +446,7 @@ You can also configure the _[!UICONTROL Button style]_ options of the payment bu
 
 ## Flush the cache
 
- If you change the configuration in _Settings_, for example toggling the Apple Pay, Venmo, or PayPal PayLater buttons, manually flush the cache so that your store shows the latest configurations.
+ If you change the configuration in _Settings_, manually flush the cache so that your store shows the latest configurations.
 
  1. On the _Admin_ sidebar, go to **[!UICONTROL System]** > **[!UICONTROL Cache Management]**.
  1. Click **[!UICONTROL Flush Cache]** to refresh all invalid caches.
@@ -433,20 +459,20 @@ To ensure that your store is showing the correct configuration, periodically [fl
 
 To ensure that Admin users can create and manage orders in the Commerce Admin, enable [!DNL Payment Services]-specific resources to user roles.
 
-See [User roles](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles) to learn how to manage roles.
+To learn how to manage roles, see [User roles](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles).
 
 When assigning resources to the role, you must select:
 
-* **Pay with [!DNL Payment Services]**---This resource ensures that when you create an order in the Admin, [!DNL Payment Services] credit cards are available as a payment method. If you select the **Actions** parent resource, this resource will also be selected.
+* **Pay with [!DNL Payment Services]**—This resource ensures that when you create an order in the Admin, [!DNL Payment Services] credit cards are available as a payment method. If you select the **Actions** parent resource, this resource will also be selected.
 
-* **[!DNL Payment Services]**---This resource includes the **Dashboard** and **SaaS Services Proxy** resources, which must also be selected. They ensure that [!DNL Payment Services] appears in the _Sales_ menu.
+* **[!DNL Payment Services]**—This resource includes the **Dashboard** and **SaaS Services Proxy** resources, which must also be selected. They ensure that [!DNL Payment Services] appears in the _Sales_ menu.
 
    ![Payment Services resources](assets/roles-payments.png){width="400" zoomable="yes"}
 
 
 ## Card vaulting
 
-You can enable functionality that allows your customers to vault---or "save"---their credit card information in their My Account to use for future purchases.
+You can enable functionality that allows your customers to save their credit card information in their My Account to use for future purchases.
 
 You can also use card vaulting in the Admin to complete subsequent orders for existing customers.
 
@@ -464,7 +490,7 @@ See [3DS in Security](security.md#3ds) for more information.
 
 ## Use multiple PayPal accounts
 
-In [!UICONTROL Payment Services], you can use multiple PayPal accounts within **one** merchant account on the website level. For instance, if you are operating your store(s) in multiple countries (which use different [currencies](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/site-store/currency/currency)) or want to use Adobe Commerce for some parts of your business but not _all_, you can set up your merchant account to use multiple PayPal accounts.
+In [!UICONTROL Payment Services], you can use multiple PayPal accounts within **one** merchant account on the website level. For example, if you are operating stores in multiple countries (which use different [currencies](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/site-store/currency/currency)) or want to use Adobe Commerce for some parts of your business but not _all_, you can set up your merchant account to use multiple PayPal accounts.
 
 See [Site, Store, and View Scope](https://experienceleague.adobe.com/en/docs/commerce-admin/start/setup/websites-stores-views) for more information about the hierarchy of websites, stores, and store views.
 

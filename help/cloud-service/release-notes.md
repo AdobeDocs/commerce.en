@@ -78,17 +78,266 @@ Each Admin experience has its own URL. Instance links in Commerce Cloud Manager 
 
 Learn more in [Commerce Admin in Adobe Unified Experience](https://experienceleague.adobe.com/en/docs/commerce-admin/start/admin/admin-unified-experience).
 
-## November 2026 - release #1 {#latest}
+## December 2026 - release #2 {#latest}
 
 [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."}
 
 <!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
 
-The following items will be released to Production environments in November 10, 2026.
+The following items will be released to Production environments on December 8, 2026.
 
 >[!BEGINSHADEBOX]
 
-<!-- ACCS-1980 not included: storefront-router-service#410 (router schema sync) is still open -->
+### Attach PDF files to custom emails
+
+The [`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/) REST endpoint now accepts an optional `attachments` array, which allows you to send files, such as a return label, with an email. <!-- ACCS-2224 -->
+
+1. Upload the file with the [presigned upload endpoints](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/s3-uploads), setting `mediaResourceType` to `CUSTOM_EMAIL_ATTACHMENT`.
+1. Send the `key` returned by the upload in the `attachments` array, with an optional `filename` to show to the recipient.
+
+### Cancel selected order items
+
+The new `POST /V1/orders/:orderId/cancel-items` REST endpoint cancels selected order items without affecting the rest of the order.<!-- ACCS-2379, ACCS-2380 -->
+
+Canceling selected items does not void payments or trigger whole-order cancellation webhooks.
+
+### Identify unsaved cart items in webhooks
+
+The out-of-process totals collector and tax collection webhooks now use the cart line keys added in [Adobe Commerce Webhooks 1.23.0](https://developer.adobe.com/commerce/extensibility/webhooks/release-notes), so apps can work with cart items before they are saved:
+
+* The totals collector webhook payloads (discounts, custom fees, and item prices) include the `line_key` and `parent_line_key` of each cart item.
+* Product lines in `oopQuote.items` of the tax collection webhook payload include the `line_key` of the matching cart item. <!-- CEXT-7102, ACCS-2275 -->
+* In item price and discount responses, refer to an unsaved item by its `line_key`. Use `line_key` instead of `item_id` in a `price_updates` entry, or list line keys in `discount_item_id_array`.
+* Cart items in the out-of-process totals collector webhook payloads now include `is_virtual`, which includes items that are not saved. <!-- ACCS-2383 -->
+
+### List a customer's order-edit chains
+
+The new GraphQL `Customer.order_chains` object lists a customer's order-edit chains, an original order, and every order edited from it, for the current store view. Chains with the most recent activity are listed first. <!-- ACCS-2226, ACCS-2248 -->
+
+To enable this feature, contact your Adobe Commerce Customer Success Manager or create a support ticket.
+
+### Mark shipping rates as unavailable
+
+A `plugin.magento.out_of_process_shipping_methods.api.shipping_rate_repository.get_rates` webhook response can now include an `error_message` for a rate. The storefront shows the carrier with the message and `available: false`. The carrier's other rates remain available. To hide a rate without a message, continue to use `remove: true`. <!-- ACCS-2359 -->
+
+### Refund out-of-process payments online
+
+Out-of-process payment methods can now show the **[!UICONTROL Refund Online]** button when you create a credit memo from an invoice. To show it for a payment method, add `{"key": "allow_online_refunds", "value": "true"}` to the payment method's `custom_config`. <!-- ACCS-2200 -->
+
+The new synchronous `plugin.magento.out_of_process_payment_methods.api.refund_request.execute` webhook sends refund details to your payment app before Commerce saves the credit memo, including whether the refund is online or offline. Your app can reject the refund, or return a `comment` that Commerce adds to the credit memo as an internal comment. See [Out-of-process payment refunds](https://developer.adobe.com/commerce/extensibility/webhooks/use-cases/oope-refunds).
+
+### Retrieve compared products for Admin order creation
+
+New Admin REST endpoints return a customer's compared products, so a custom Create Order page built with the [!DNL Admin UI SDK] can add them to the cart.
+
+* `GET /V1/customers/:customerId/compare-list/items` returns the products in the customer's comparison list. <!-- ACCS-2331 -->
+
+* `GET /V1/customers/:customerId/recently-compared/items` returns the customer's recently compared products. <!-- ACCS-2332 -->
+
+The `createCompareList`, `addProductsToCompareList`, and `assignCompareListToCustomer` GraphQL mutations now record recently compared products for logged-in customers, so these products also appear in Admin Create Order. <!-- ACCS-2333 -->
+
+This feature requires you to [enable reports](https://experienceleague.adobe.com/en/docs/commerce-admin/config/general/reports). Navigate to [!UICONTROL Stores] > [!UICONTROL Configuration] > [!UICONTROL General] > [!UICONTROL Reports] > [!UICONTROL General Options] and check the following settings:
+
+* Set **[!UICONTROL Enable Reports]** to **[!UICONTROL Yes]**
+* Set **[!UICONTROL Enable "Add Product To Compare List" Report]** to **[!UICONTROL Yes]**
+
+### Set expiration dates for individual coupons
+
+Cart price rules that use a specific coupon can now set an expiration date for each coupon code. <!-- CCSAAS-5883 -->
+
+To use coupon expiration dates, turn on **[!UICONTROL Use individual coupon expiration dates]** in the cart price rule. This option is available for [!UICONTROL Specific Coupon] rules that do not auto-generate coupon codes. 
+
+### Enhancements and bug fixes
+
+The following selected enhancements, optimizations, and bug fixes are included in this release:
+
+* The Company Address REST API now returns `is_default` in `GET` responses and accepts it when you create or update an address. <!-- USF-4552 -->
+
+* The `addProductsToRequisitionList` GraphQL mutation now confirms that the requisition list belongs to the customer before adding products. <!-- CCSAAS-5854 -->
+
+* Fixed an issue where the B2B company REST API truncated company names and street addresses while returning a successful response. Company names now support up to 255 characters. <!-- CCSAAS-5581 -->
+
+* Fixed an issue where moving a category through the REST API returned success but did not place the category in the correct position. <!-- ACCS-2203 -->
+
+* Fixed an issue where address validation errors, including errors returned by address validation webhooks, were replaced with a generic "The address failed to save" message. <!-- CEXT-7068 -->
+
+* Fixed an issue where `company.addresses.items.custom_attributes` returned an empty array in GraphQL responses. <!-- USF-4541 -->
+
+* Fixed an issue where the Default User role for newly created companies did not include permission to view company addresses. <!-- USF-4556 -->
+
+* Fixed an issue where customers could not sign in after an Admin user ended a seller-assisted purchasing session. <!-- USF-4160 -->
+
+* Fixed an issue where product links in back-in-stock and price alert emails could use the wrong URL. <!-- ACCS-2347 -->
+
+* Fixed an issue where editing or deleting a webhook in the [!DNL Commerce Admin] could fail. <!-- CEXT-6965 -->
+
+{{accs-release}}
+
+>[!ENDSHADEBOX]
+
+## December 2026 - release #1
+
+<!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
+
+[!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."}
+
+The following items were released to Production environments on December 2, 2026.
+
+>[!BEGINSHADEBOX]
+
+### Send copies of custom emails
+
+The [`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/) REST endpoint now accepts optional `ccEmails` and `bccEmails` arrays to send copies of an email to additional recipients. <!-- ACCS-2225 -->
+
+### Nominate inventory sources through REST
+
+The following new admin REST endpoints provide [source nomination](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/inventory-source-nomination) and availability features: <!-- ACCS-1884 -->
+
+* `GET /V1/carts/:cartId/nominated-sources` and `PUT /V1/carts/:cartId/nominated-sources` read and set the inventory source nominated for each cart item.
+* `GET /V1/inventory/source-availability` returns per-source availability for a store.
+* `GET /V1/inventory/stock-availability` returns the stock-level salable quantity for a store.
+
+### Reset custom cart item prices
+
+You can now remove a [custom price](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/cart-custom-price) from a cart item without deleting and re-adding the item. Set the `reset_custom_price` extension attribute to `true` in a `PUT /V1/carts/:cartId/items/:itemId` request. <!-- ACCS-2189 -->
+
+```json
+{
+  "cartItem": {
+    "item_id": 8,
+    "quote_id": "17",
+    "sku": "hat",
+    "qty": 1,
+    "extension_attributes": { "reset_custom_price": true }
+  }
+}
+```
+
+### Exclude cart items from discounts
+
+You can now exclude individual cart items from cart price rule discounts by setting the `apply_discounts` extension attribute to `false` in `POST /V1/carts/:quoteId/items` and `PUT /V1/carts/:cartId/items/:itemId` requests. <!-- ACCS-2190 -->
+
+### Retrieve customer wish lists
+
+The following new REST endpoints let you retrieve [customer wish lists](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/customer-wishlists): <!-- ACCS-2330 -->
+
+* `GET /V1/customers/:customerId/wishlists` returns the customer's wish lists.
+* `GET /V1/customers/:customerId/wishlists/:wishlistId/items` returns the items in a wish list with their saved product options.
+
+### Tax custom fees
+
+Custom fees returned by the `plugin.magento.out_of_process_totals_collector.api.get_total_modifications.custom_fees` webhook are now sent to the `plugin.magento.out_of_process_tax_management.api.oop_tax_collection.collect_taxes` webhook as items with the code `oope_custom_fee_<fee code>`, for taxation purposes. <!-- ACCS-2274 -->
+
+### Search events and webhooks in the Admin
+
+The **[!UICONTROL Events List]** ([!UICONTROL System] > [!UICONTROL Events] > [!UICONTROL Events List]) and **[!UICONTROL Webhooks List]** ([!UICONTROL System] > [!UICONTROL Webhooks] > [!UICONTROL Webhooks List]) pages in the [!DNL Commerce Admin] have a redesigned, searchable layout. You can search by module, event, or webhook name, select an item to view its payload schema (field names and types) in a pane next to the list, and copy the schema as JSON. <!-- CEXT-6999 -->
+
+### Apply company address book settings during storefront registration
+
+The [`createCompany` GraphQL mutation](https://developer.adobe.com/commerce/webapi/graphql/schema/b2b/company/mutations/create#create-a-company-with-address-book-settings) now accepts an optional `config` input that applies company address book settings (`address_book_enabled` and `custom_shipping_address_enabled`) when the company is created. <!-- USF-4527 -->
+
+This option is disabled by default. To enable it, navigate to [!UICONTROL Stores] > [!UICONTROL Settings] > [!UICONTROL Configuration] > [!UICONTROL Customers] > [!UICONTROL Company Configuration] > [!UICONTROL General] and set **[!UICONTROL Allow Company Configuration on Storefront Registration]** to **Yes**. This field appears only when **[!UICONTROL Allow Company Registration from the Storefront]** is set to **Yes**.
+
+### Enhancements and bug fixes
+
+The following selected enhancements, optimizations, and bug fixes are included in this release:
+
+* An optional setting is available to reduce repeated calls to the `collect_taxes` webhook. Contact your Adobe Commerce Customer Success Manager to enable it.
+
+* The `collect_taxes` webhook payload now includes `is_virtual` for each item and a `parent_code` for child items of dynamic-price bundles. <!-- CEXT-7035, CEXT-7049 -->
+
+* Fixed an issue where the `addProductsToCart` GraphQL mutation could return the original price for new items instead of the item prices returned by the webhook. <!-- CEXT-7019 -->
+
+* Fixed an issue where the `plugin.magento.out_of_process_shipping_methods.api.shipping_rate_repository.get_rates` webhook did not remove rates provided by out-of-process shipping carriers. <!-- ACCS-2251 -->
+
+* Fixed an issue where changes the `observer.rma_save_before` webhook made were not saved through REST when using custom attributes. <!-- CCSAAS-5728 -->
+
+* Fixed an issue where the Admin returned a 404 error after creating a negotiable quote. <!-- CCSAAS-5864 -->
+
+{{accs-release}}
+
+>[!ENDSHADEBOX]
+
+## November 2026 - release #2
+
+<!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
+
+[!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."}
+
+The following items were released to Production environments on November 18, 2026.
+
+>[!BEGINSHADEBOX]
+
+### Product reviews
+
+[Product reviews](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/merchandising/product-reviews/product-reviews) are now available for [!DNL Adobe Commerce as a Cloud Service]. <!-- ACCS-2277, ACCS-432 -->
+
+Product reviews are disabled by default. To enable reviews, navigate to [!UICONTROL Stores] > [!UICONTROL Configuration] > [!UICONTROL Catalog] > [!UICONTROL Catalog] > [!UICONTROL Product Reviews], clear the [!UICONTROL Use System Value] checkbox and set [!UICONTROL Enabled] to **Yes**.
+
+Use the [`reviews`](https://developer.adobe.com/commerce/webapi/graphql/schema/products/queries/reviews) GraphQL query to retrieve reviews and the [`createProductReview`](https://developer.adobe.com/commerce/webapi/graphql/schema/products/mutations/create-review) mutation to create reviews.
+
+### Custom attributes
+
+This release introduces several new REST and GraphQL capabilities for handling custom attributes:
+
+* **Credit memos**
+  * The `GET /V1/creditmemos` REST endpoint can now filter credit memos by custom attribute values. Use the `custom_attributes.<code>` field name in the search criteria, such as `searchCriteria[filter_groups][0][filters][0][field]=custom_attributes.is_appeasement`. <!-- ACCS-2158, ACCS-1915, ACCS-2159, ACCS-2221 -->
+
+  >[!IMPORTANT]
+  >
+  >This feature is disabled by default. To enable it, contact your Adobe Commerce Customer Success Manager or create a support ticket.
+
+* **Orders**
+  * The new `POST /V1/orders/:orderId/customAttributes` REST endpoint adds or updates custom attributes on an existing order. <!-- ACCS-2137 -->
+* **Returns**
+  * Return Merchandise Authorizations (RMAs) now support custom attributes on the return itself, in addition to return items. <!-- CEXT-6925 -->
+    * The `/V1/returns` REST endpoints save and return `custom_attributes` on the return.
+    * The GraphQL `Return` type includes a `custom_attributes` field.
+  * When a return has a `return_address` custom attribute, Commerce uses that address instead of the configured return address. You can set this attribute through the `/V1/returns` REST endpoints or the `observer.rma_save_before` webhook. <!-- ACCS-2184 -->
+
+### Enhancements and bug fixes
+
+The following selected enhancements, optimizations, and bug fixes are included in this release:
+
+* Fixed an issue where saving [!DNL AEM Assets] integration settings through the `PUT /V1/system/config` REST endpoint did not sync product images. <!-- ACCS-2282 -->
+
+* Fixed an issue where the gift SKU selector in a Free Gift cart price rule did not open when multiple inventory sources were enabled. <!-- ACCS-2208 -->
+
+* Fixed an issue where B2B buyers could not return shipped items on the storefront when the products were removed from their company's shared catalog. <!-- ACCS-2283, AC-19727 -->
+
+* Fixed an issue where customers received an additional "You've been linked to a company" email. <!-- ACCS-2292, ACCS-856 -->
+
+* Negotiable quotes and quote templates now include a `created_by` GraphQL field that includes the seller's name and the buyer's name. <!-- USF-4511 -->
+
+* Fixed an issue where the `POST /V1/customers` REST endpoint returned a 400 error. <!-- CCSAAS-5786 -->
+
+* Saving a customer no longer re-saves unchanged addresses. <!-- CCSAAS-5599 -->
+
+* Fixed an issue where simultaneous orders for the same product with [!UICONTROL Manage Stock] turned off could fail. <!-- CCSAAS-5778, ACP2E-5457 -->
+
+* Fixed an issue where the `POST /V1/invoice/:invoiceId/refund` REST endpoint returned an error when you refunded the full remaining invoiced quantity. <!-- CCSAAS-5794, AC-16056 -->
+
+* Improved the performance of the `GET /V1/products` REST endpoint. <!-- CCSAAS-4664 -->
+
+* Product CSV imports now support image URLs that do not end with a filename extension. <!-- CCSAAS-5605 -->
+
+{{accs-release}}
+
+>[!ENDSHADEBOX]
+
+## November 2026 - release #1
+
+<!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
+
+[!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."}
+
+The following items were released to Production environments on November 10, 2026.
+
+>[!BEGINSHADEBOX]
+
+### Apply custom attributes when adding products to the cart
+
+You can now apply custom attributes to cart items with the [`addProductsToCart` mutation](https://developer.adobe.com/commerce/webapi/graphql/schema/cart/mutations/add-products) by specifying an array of key/value pairs in the `CartItemInput.custom_attributes` field. <!-- ACCS-1980 -->
 
 ### Change return item attributes
 
@@ -97,9 +346,13 @@ The new `observer.rma_save_before` [webhook](https://developer.adobe.com/commerc
 * The payload includes return items when the save creates or edits items, such as when a return is created in the [!DNL Commerce Admin], through REST, or through the `requestReturn` GraphQL mutation.
 * The webhook runs as part of saving the return. If a required webhook fails, the return is not saved.
 
+### Exclude items from shipments
+
+The new `plugin.magento.out_of_process_shipping_methods.api.shipment_item_filter.filter` [webhook](https://developer.adobe.com/commerce/extensibility/webhooks/) allows you to exclude order items from new shipments, such as items that a third party fulfills. <!-- ACCS-2088 -->
+
 ### Include shipping addresses
 
-New non-virtual orders created through the `POST /V1/orders` and `PUT /V1/orders/create` REST endpoints now require a shipping address. Requests without a shipping address return an HTTP 400 error. This change prevents orders without shipping information from causing order email failures. <!-- CCSAAS-5351 -->
+New non-virtual orders created through the `POST /V1/orders` and `PUT /V1/orders/create` REST endpoints now require a [shipping address](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/order-management#shipping-address-requirement-for-new-orders). Requests without a shipping address return an HTTP 400 error. This change prevents orders without shipping information from causing order email failures. <!-- CCSAAS-5351 -->
 
 To create an order without a shipping address:
 
@@ -108,7 +361,15 @@ To create an order without a shipping address:
 
 ### Retrieve [!DNL AEM Assets] category images
 
-The `CategoryInterface` and `CategoryTree` GraphQL types now include an `asset_role_image` field that returns the category image assigned from [!DNL AEM Assets]. <!-- ACCS-2180 -->
+The `CategoryInterface` and `CategoryTree` GraphQL types now include an [`asset_role_image`](https://developer.adobe.com/commerce/webapi/graphql/schema/products/interfaces/category#aem-assets-category-images) field that returns the category image assigned from [!DNL AEM Assets]. <!-- ACCS-2180 -->
+
+### Retrieve customer store credit balances
+
+The new [`GET /V1/customers/:customerId/balance`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/store-credit#retrieve-a-customers-store-credit-balance) REST endpoint returns a customer's store credit balance. This endpoint requires the [!UICONTROL Manage Store Credit Balances] permission. <!-- CCSAAS-5274 -->
+
+### Retrieve invoice item row totals
+
+The [`InvoiceItemInterface`](https://developer.adobe.com/commerce/webapi/graphql/schema/orders/interfaces/invoice-item#invoice-item-row-totals) GraphQL type now includes a `row_total` field that returns the stored row subtotal for an invoice item. <!-- USF-4460 -->
 
 ### Enhancements and bug fixes
 
@@ -125,6 +386,18 @@ The following selected enhancements, optimizations, and bug fixes are included i
 * Fixed an issue where the `requestReturn` GraphQL mutation failed when an optional return item custom attribute was sent with an empty value. <!-- CCSAAS-5628 -->
 
 * Fixed an issue where inventory processing could stop when products were deleted after an [!UICONTROL Update attributes] mass action. <!-- CCSAAS-5713 -->
+
+* Fixed an issue where abandoned cart reminder emails could send additional reminder emails. <!-- CCSAAS-5707 -->
+
+* Fixed an issue where price and back-in-stock alert emails were not sent. <!-- ACCS-2268 -->
+
+* Fixed an issue where the `plugin.magento.out_of_process_tax_management.api.oop_tax_collection.collect_taxes` webhook could omit `custom_attributes`. <!-- CEXT-6870, CEXT-6959 -->
+
+* Fixed an issue where the `addProductsToCart` GraphQL mutation could return an error when using the out-of-process totals collector. <!-- ACCS-2263, CEXT-6986 -->
+
+* Fixed an issue where GraphQL cart queries and mutations could return an error after a configurable product was deleted from a cart.<!-- CCSAAS-5721 -->
+
+* Fixed an issue where saving or retrieving a customer with many saved addresses could time out. <!-- CCSAAS-5599 -->
 
 {{accs-release}}
 
@@ -143,10 +416,6 @@ The following items were released to Production environments on October 28, 2026
 ### Add custom variables to order comment emails
 
 The `observer.email_order_comment_set_template_vars_before` [webhook](https://developer.adobe.com/commerce/extensibility/webhooks/) is now available. Use it to add or change template variables in the order comment email before the email is rendered. <!-- ACCS-2087 -->
-
-### Export product ratings
-
-When product reviews are enabled, each product's approved review count and average rating are exported to [!DNL Catalog Service] as the `ac_review_count` and `ac_rating_summary` system product attributes. Storefronts can use these attributes to display product ratings. The product feed updates when review summaries change. Product reviews are disabled by default. <!-- ACCS-2196 -->
 
 ### Store credit refund
 

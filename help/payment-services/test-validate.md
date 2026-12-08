@@ -6,6 +6,12 @@ feature: Payments, Checkout, Paas, Saas
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -32,23 +38,27 @@ Before you expose [!DNL Payment Services] for [!DNL Adobe Commerce] and [!DNL Ma
 Testing [!DNL Payment Services] in a sandbox environment is an important validation step, even though it is a simulated environment connected only to the PayPal sandbox, not to real banks and merchants.
 
 1. Complete a successful checkout from your store, either with [Credit Card Fields](payments-options.md#credit-card-fields) or any of the [PayPal payment buttons](payments-options.md#paypal-payment-buttons). See [Testing credentials](#testing-credentials) for more information about using fake credit cards for testing.
-1. Capture (when your payment action is [set to `Authorize and Capture`](production.md#set-payment-services-as-payment-method)), [refund](refunds.md), or [void](voids.md) the just-completed order. You can also simply [create an invoice](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/invoices#create-an-invoice){target="_blank"} for an order, if your payment action is set to `Authorize` instead of `Authorize and Capture`.
+1. Capture (when your payment action is [set to `Authorize and Capture`](production.md#set-payment-services-as-payment-method)), [refund](refunds.md), or [void](voids.md) the completed order.
+
+  You can also [create an invoice](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/invoices#create-an-invoice){target="_blank"} for an order, if your payment action is set to `Authorize` instead of `Authorize and Capture`.
+
 1. Within 24-48 hours, view the transaction and other information in the [Payouts report](payouts.md).
+
 1. See details of the order in the [Order payment status report](order-payment-status.md).
 
 ### Test on local development environments
 
-Testing PayPal, PayLater, and Venmo payment methods on local development environments requires your environment to be accessible from the internet. These payment methods use a [server-side shipping callback](https://developer.paypal.com/docs/multiparty/checkout/standard/customize/shipping-module/) that requires PayPal to communicate with your Commerce instance to retrieve shipping options and calculate totals.
+Testing PayPal, PayLater, and Venmo payment methods on local development environments requires your environment to be accessible from the internet. These payment methods use a [server-side shipping callback](https://developer.paypal.com/platforms/checkout/standard/customize/shipping-module) that requires PayPal to communicate with your Commerce instance to retrieve shipping options and calculate totals.
 
 >[!INFO]
 >
->Without an internet-accessible URL, the shipping callback cannot function, which results in a different checkout flow than production. Always test with an accessible URL to ensure accurate results.
+>To ensure accurate results, always test with an accessible URL. If you do not use an internet-accessible URL, the shipping callback cannot function, which results in a different checkout flow than production.
 
 To expose your local environment:
 
 1. Use a tunneling service like [ngrok](https://ngrok.com/) to create a publicly accessible URL for your local environment.
 
-1. Update your Commerce base URL configuration to match the ngrok URL:
+1. To match the ngrok URL, update your Commerce base URL configuration:
 
    ```bash
    bin/magento config:set web/unsecure/base_url https://your-ngrok-url.ngrok.io/
@@ -60,7 +70,7 @@ To expose your local environment:
 
 1. Restore your original base URL configuration when testing is complete.
 
-If the endpoint's response time is under 5 seconds, PayPal displays an error message in the pop-up.
+If the endpoint's response time is over 5 seconds, PayPal displays an error message in the pop-up.
 
 #### Apple Pay local development
 
@@ -71,18 +81,18 @@ For local development, your environment must meet the following requirements:
 * **Publicly accessible**, Apple must be able to reach your domain from the internet.
 * **HTTPS protocol**, Apple Pay only works on secure connections.
 
-Using a tunneling service like [ngrok](https://ngrok.com/) satisfies both requirements. After setting up ngrok as described above, [register your sandbox domain](https://developer.paypal.com/docs/checkout/apm/apple-pay/#link-registeryoursandboxdomains) with PayPal using the **ngrok** URL.
+Using a tunneling service like [ngrok](https://ngrok.com/) satisfies both requirements. After setting up ngrok as described above, [register your sandbox domain](https://developer.paypal.com/v5/apple-pay/integrate#register-your-sandbox-domains) with PayPal using the **ngrok** URL.
 
 ### Testing credentials
 
 When testing and validating your sandbox you must use fake credit card numbers, so that you are not creating real charges to an existing credit card account.
 
-Use PayPal's Credit Card Generator to [generate random credit card information](https://www.paypal.com/us/smarthelp/article/where-can-i-find-test-credit-card-numbers-ts2157) for testing.
+Use PayPal's Credit Card Generator to [generate random credit card information](https://developer.paypal.com/credit-card-number-generator) for testing.
 
 To test Apple Pay in sandbox mode:
 
 * Create an [Apple sandbox tester account](https://developer.apple.com/apple-pay/sandbox-testing/#create-a-sandbox-tester-account), complete with fake credit card and billing information.
-* [Register your sandbox domains](https://developer.paypal.com/docs/checkout/apm/apple-pay/#link-registeryoursandboxdomains).
+* [Register your sandbox domains](https://developer.paypal.com/v5/apple-pay/integrate#register-your-sandbox-domains).
 
 >[!NOTE]
 >
@@ -90,17 +100,17 @@ To test Apple Pay in sandbox mode:
 
 ## Test in production
 
-It is highly recommended that you test [!DNL Payment Services] in production, with real credit cards and banks, before exposing this functionality to shoppers. Even though testing [!DNL Payment Services] in sandbox is important, testing in production is the most fool-proof method for ensuring [!DNL Payment Services] works as expected.
+It is highly recommended that you test [!DNL Payment Services] in production with real credit cards and banks before exposing this functionality to shoppers. Even though testing [!DNL Payment Services] in sandbox is important, testing in production is the most reliable method for ensuring [!DNL Payment Services] works as expected.
 
-You can test [!DNL Payment Services] in production in one of two ways:
+You can test [!DNL Payment Services] in production using either of the following methods:
 
-* Choose a time when you know that no orders will be placed by shoppers.
+* Choose a time when you know that shoppers are not placing orders.
 * Use a webstore which is temporarily inaccessible to shoppers, but is accessible to you for testing.
 
 Complete your production testing with real credit cards and PayPal accounts, testing the entire lifecycle of a payment, including capture and refund. Completing the entire checkout and payment flow during testing gives you the clearest picture of how your [!DNL Payment Services] functionality will work when live shoppers are using it.
 
-You should also verify the information that appears on the bank statements for the payment methods you use in production testing are correct and expected (including the description of your business).
+Be sure to verify that the information that appears on the bank statements for the payment methods you use in production testing is correct and expected (including the description of your business).
 
 ### Test Apple Pay in production
 
-To test Apple Pay in production mode, you must [register your production domains](https://developer.paypal.com/docs/checkout/apm/apple-pay/#register-your-live-domain).
+To test Apple Pay in production mode, you must [register your production domains](https://developer.paypal.com/v5/apple-pay/integrate#register-your-live-domain-on-paypal).

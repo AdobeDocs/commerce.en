@@ -7,6 +7,12 @@ redirect_from: https://experienceleague.adobe.com/docs/commerce-merchant-service
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -38,7 +44,7 @@ The Payment Card Industry (PCI) established a set of requirements for businesses
 
 See [PCI Compliance Guidelines](https://experienceleague.adobe.com/en/docs/commerce-admin/start/compliance/payments/compliance-pci){target="_blank"} for more information.
 
-Merchants can complete a [self-assessment questionnaire (SAQ)](https://www.pcisecuritystandards.org/pci_security/completing_self_assessment){target="_blank"}, which is a self-validation tool to assess security for cardholder data.
+Merchants can complete a [self-assessment questionnaire (SAQ)](https://www.pcisecuritystandards.org/merchants/){target="_blank"}, which is a self-validation tool to assess security for cardholder data.
 
 ### Credit Card Fields
 
@@ -65,7 +71,7 @@ Orders placed for the buyer by the merchant or store personnel are not configure
 >[!MORELIKETHIS]
 >
 > * See [3DS in settings](configure-admin.md#3ds) for more information.
-> * See [test cards](https://developer.paypal.com/docs/checkout/advanced/customize/3d-secure/test/) in the PayPal developer documentation for more information on specific credit cards for 3DS testing.
+> * See [test cards](https://developer.paypal.com/v5/expanded/3d-secure/test-scenarios) in the PayPal developer documentation for more information on specific credit cards for 3DS testing.
 
 ### Card vaulting
 

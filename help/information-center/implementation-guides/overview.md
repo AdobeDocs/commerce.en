@@ -41,6 +41,9 @@ topic_v2:
 These guides walk through common implementation journeys that span multiple Adobe Commerce products and services. Each guide frames the problem and points to the authoritative documentation for the detailed steps.
 
 - [Build a new storefront](build-new-storefront.md)
+- [Shopper MCP Server overview](shopper-mcp-overview.md)
+- [[!DNL Brand Concierge] integration overview](brand-concierge-integration-overview.md)
+- [[!DNL Adobe Brand Visibility] integration overview](comm-abv-integration-overview.md)
 - [Modernize an existing storefront](modernize-storefront.md)
 - [Configure payments](configure-payments.md)
 - [Set up Commerce services](set-up-commerce-services.md)
@@ -48,3 +51,4 @@ These guides walk through common implementation journeys that span multiple Adob
 - [Enable Adobe Commerce Optimizer](enable-aco.md)
 - [Provision sandbox environments](provision-sandbox.md)
 - [Integrate with Adobe Experience Platform](integrate-aep.md)
+- [Stop unwanted traffic with Advanced Security](advanced-security-overview.md)

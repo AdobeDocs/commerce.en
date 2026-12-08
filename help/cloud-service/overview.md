@@ -85,7 +85,7 @@ The following table highlights the products that power [!DNL Adobe Commerce as a
       <img src="../assets/icon-checkmark-circle-outline.svg" alt="checkmark" align="center"> <strong>Merchandising Services</strong>
     </td>
     <td align="left">
-      Backend services that manage product catalogs, pricing, and inventory
+      Backend services that manage product catalogs and pricing. By default, new organizations use the composable catalog data model (CCDM).
     </td>
   </tr>
   <tr>
@@ -120,53 +120,53 @@ This diagram illustrates the data flow between [!DNL Adobe Commerce as a Cloud S
 
 To create rich experiences in minutes with simple document-based authoring or visual editing with [!DNL Storefront Builder], use Adobe's [[!DNL Commerce Storefront]](https://experienceleague.adobe.com/en/tools/commerce-storefront/) powered by [!DNL Edge Delivery Services].
 
-[!DNL Commerce Storefront] is fully headless with a decoupled architecture that provides all Adobe Merchandising Services and data through a GraphQL API layer. This architecture allows teams to develop their frontends independently from the Commerce Foundation, providing the agility to build and test new touchpoints with emerging technologies.
+[!DNL Commerce Storefront] is fully headless with a decoupled architecture that provides merchandising services and data through a GraphQL API layer. This architecture allows teams to develop their frontends independently from the Commerce Foundation, providing the agility to build and test new touchpoints with emerging technologies.
 
 >[!NOTE]
 >
 >[!DNL Adobe Commerce as a Cloud Service] does not support Luma storefronts. If you are migrating from [!DNL Adobe Commerce on Cloud] or on-premises, see [existing storefronts](https://experienceleague.adobe.com/en/tools/commerce-storefront/discovery/#existing-storefronts) for transition guidance.
 
-## Adobe Merchandising services and payment services
+## Merchandising and payment services
 
-Adobe provides a rich set of intelligent, composable merchandising services to help you support your key business goals. These services also provide APIs that are critical to optimizing performance at scale.
+Merchandising Services supports two catalog data models in [!DNL Adobe Commerce as a Cloud Service]:
 
-- [[!DNL Live Search]](../live-search/overview.md)—Deliver smarter, faster, and relevant results for shoppers with this AI-powered search tool. For setup instructions, see [Setting up [!DNL Live Search]](../live-search/workspace.md).
-- [[!DNL Product Recommendations]](../product-recommendations/overview.md)—Add AI-fueled recommendations based on shopper behavior, popular trends, product similarity, and more. For configuration instructions, see [[!DNL Product Recommendations] Workspace](../product-recommendations/workspace.md).
-- [Catalog Service](../catalog-service/guide-overview.md)—Give your customers an optimized product experience while boosting performance, improving scalability, and increasing conversions.
+- **Catalog-services model**—Uses [!DNL Catalog Service] with [!DNL Live Search] and [!DNL Product Recommendations] to provide catalog data, search, and recommendations to storefronts.
+- [**Composable catalog data model (CCDM)**](merchandising-services.md)—Uses catalog views, policies, catalog sources, and price books to define the products and prices available to storefronts. CCDM is also the catalog foundation for [!DNL Adobe Commerce Optimizer].
 
-  >[!NOTE]
-  >
-  >Catalog Service is included automatically with [!DNL Live Search] and [!DNL Product Recommendations].
-
-- [Payment Services](../payment-services/guide-overview.md)—Drive customer satisfaction by offering various payment methods, including interest-free installments, and a single view into processing, orders, and invoices. For configuration instructions, see [Payment Services Home](../payment-services/payments-home.md).
+[Payment Services](../payment-services/guide-overview.md) supports payment methods and provides a view of payment processing, orders, and invoices. For configuration instructions, see [Payment Services Home](../payment-services/payments-home.md).
 
 ## [!DNL Product Visuals powered by AEM Assets]
 
-Product Visuals helps simplify asset management using a digital asset management (DAM) system that integrates with Adobe Experience Manager for managing rich media content.
+Product Visuals supports Commerce-focused digital asset management (DAM), including managing product assets, Commerce metadata, and asset delivery, powered by Adobe Experience Manager Assets.
 
 The integration ensures that digital assets, such as product images or marketing content, dynamically link to the appropriate merchandising entities, including products and categories in Adobe Commerce, based on SKU or other key attributes.
 
-[!DNL Product Visuals] is available natively with [!DNL Adobe Commerce as a Cloud Service], providing some of the capabilities from [!DNL AEM Assets].
+[!DNL Product Visuals] is included with [!DNL Adobe Commerce as a Cloud Service]. It bundles [AEM Assets Prime](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/assets-prime), a lightweight DAM, with Dynamic Media with OpenAPI capabilities for asset delivery.
 
 Alternatively, the native capabilities within [!DNL Adobe Commerce as a Cloud Service] provide basic asset management tools for storing and managing digital assets.
 
 Check the [AEM Assets integration](../aem-assets-integration/overview.md) guide to learn more about how to integrate [!DNL Product Visuals powered by AEM Assets] with [!DNL Adobe Commerce as a Cloud Service].
 
-### [!DNL Product Visuals] or [!DNL AEM Assets]
+### [!DNL Product Visuals] or [!DNL AEM Assets Ultimate]
 
-The following comparison helps you select the best option for your content supply chain needs:
+The following comparison helps you select the best option for your content supply chain needs. Product Visuals supports Commerce-focused asset management. [AEM Assets Ultimate](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/assets-ultimate-overview) supports broader enterprise DAM and complex content supply chains, including UI extensibility, API-driven automation, and custom code deployment.
+
+>[!IMPORTANT]
+>
+>AEM Assets Ultimate is not included with Product Visuals. To use Ultimate, purchase an AEM Assets Ultimate add-on SKU. Contact your Adobe account representative to discuss licensing and provisioning.
 
 <table>
   <tr>
     <td align="left">
       <strong>[!DNL Product Visuals powered by AEM Assets]</strong>
       <ul>
+        <li>Included with Adobe Commerce as a Cloud Service</li>
         <li>Integrated, automated product image and video Digital Asset Manager (DAM)</li>
         <li>Resize, crop, and convert images</li>
         <li>High-speed image and video delivery</li>
         <li>Optimize image formats, sizes, and quality based on client browser capabilities</li>
         <li>Access to Adobe Express and Adobe Firefly</li>
-        <li>Usage limits for image/video delivery capacity and user access</li>
+        <li>Usage limits for asset storage, image/video delivery capacity, and user access</li>
         <li>Integrated asset selector</li>
       </ul>
     </td>
@@ -175,13 +175,18 @@ The following comparison helps you select the best option for your content suppl
       <img src="../assets/icon-double-chevron-right.svg" alt="chevron" width="100">
     </td>
     <td align="left">
-      <strong>AEM Assets</strong>
+      <strong>[!DNL AEM Assets Ultimate]</strong>
       <ul>
+        <li>Requires an AEM Assets Ultimate add-on SKU</li>
         <li>All capabilities from Product Visuals</li>
         <li>Full marketing Digital Asset Manager (DAM)</li>
-        <li>Unlimited users (pay per user)</li>
-        <li>Unlimited image and video delivery</li>
-        <li>Advanced asset management functionality:</li>
+        <li>User access based on purchased licenses</li>
+        <li>Image and video delivery based on licensed Dynamic Media capacity</li>
+        <li>AEM Assets Author API access and integrations that use AEM Assets APIs to manage assets or metadata programmatically</li>
+        <li>API-based metadata integrations, including metadata ingress and egress</li>
+        <li>UI extensibility, API-driven automation, and custom code deployment</li>
+        <li>AEM Assets Stage and Development environments</li>
+        <li>Advanced asset management functionality, with Dynamic Media features subject to the applicable add-on license:</li>
         <ul>
           <li>360° spin sets and interactive viewers</li>
           <li>3D model support and immersive content</li>
@@ -200,6 +205,10 @@ The following comparison helps you select the best option for your content suppl
     </td>
   </tr>
 </table>
+
+>[!NOTE]
+>
+>Supported Bulk Upload and Bulk Metadata operations do not, by themselves, require AEM Assets Ultimate. App Builder usage alone does not require Ultimate; the requirement depends on the AEM Assets APIs the application uses. Product Visuals includes Dynamic Media with OpenAPI capabilities for asset delivery. For capability entitlements, capacity, and usage allocations, see [Product Visuals limits](../optimizer/boundaries-limits.md#product-visuals-limits).
 
 ## Developer Platform
 
@@ -234,7 +243,7 @@ Key features include:
 
 ### Simplified onboarding
 
-Launch sandbox and production instances in minutes with the [!UICONTROL Commerce Cloud Manager] self-service provisioning portal. Everything that you need, including merchandising services, a headless Commerce instance, and [!DNL App Builder], is automatically configured and integrated with your instances.
+Launch sandbox and production instances in minutes with the [!UICONTROL Commerce Cloud Manager] self-service provisioning portal. The infrastructure that you need, including merchandising services, a headless Commerce instance, and [!DNL App Builder], is automatically configured and integrated with your instances.
 
 See [Getting started](getting-started.md) to learn how to create and manage Commerce instances.
 
