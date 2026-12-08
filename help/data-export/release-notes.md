@@ -57,6 +57,12 @@ Updates include:
 
 ## 2026 releases {#release-notes-2026}
 
+### 103.6.2 Release
+
+_December 4, 2026_
+
+![Fix](../assets/fix.svg) **Improved the URL validation for API requests.** This fix reduces the risk of credentials being exposed to unintended destinations. <!--MDEE-1495-->
+
 ### 103.6.1 Release
 
 _November 16, 2026_
