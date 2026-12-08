@@ -12,7 +12,6 @@ feature: Services, Search
 - [Setting up Live Search](workspace.md)
 - [Boundaries and Limits](boundaries-limits.md)
 - [Best Practices](best-practice.md)
-- [Playbook](playbook.md)
 - [Release Notes](release-notes.md)
 - Storefront {#live-search-storefront}
    - [Storefront Widgets](storefront-widgets.md)
@@ -44,5 +43,6 @@ feature: Services, Search
    - [GraphQL](graphql.md)
    - [Settings](settings.md)
    - [Semantic search](semantic-search.md)
+- [Troubleshoot [!DNL Live Search]](playbook.md)
 - [Developer Guide](https://developer.adobe.com/commerce/services/shared-services/storefront-events/)
 - [Return to Commerce Services Home](https://experienceleague.adobe.com/en/docs/commerce/user-guides/home)

@@ -191,7 +191,7 @@ Ensure that each product has relevant content within each searchable attribute. 
 
 #### Troubleshooting
 
-If search results feel random or irrelevant, use this checklist before escalating as a product defect:
+If search results feel random or irrelevant, use this checklist before escalating as a product defect. For specific ranking scenarios, such as a primary product ranking below its accessories, see [Troubleshoot [!DNL Live Search]](playbook.md#relevance).
 
 1. **Review searchable attribute configuration:**
 
