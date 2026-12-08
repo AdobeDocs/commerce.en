@@ -15,6 +15,6 @@ The documentation covers:
 - The Storefront Events Collector for listening for and handling events
 - Verification of storefront event collection
 
-These resources cover storefront events shared by multiple Adobe Commerce services. They are not instructions for installing or updating the [!DNL Live Search] extension.
+These resources cover storefront events shared by multiple Adobe Commerce services.
 
-For extension installation and update instructions, see [Install or update Live Search](./install.md). For data collection guidance in the [!DNL Live Search] workspace, see [Data collection](./workspace.md#data-collection).
+For data collection guidance in the [!DNL Live Search] workspace, see [Data collection](./workspace.md#data-collection).
