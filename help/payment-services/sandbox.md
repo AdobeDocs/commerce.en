@@ -8,6 +8,12 @@ feature: Payments, Checkout, Configuration, Install, Paas, Saas
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
 feature_v2:
   - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
     internal-label: Payments
@@ -87,12 +93,12 @@ If you created a PayPal sandbox account during the sandbox PayPal onboarding pro
 
 To reset your sandbox account:
 
-1. Click **[!UICONTROL Reset sandbox]**. [Create a PayPal business sandbox account](https://developer.paypal.com/docs/api-basics/sandbox/accounts/#create-a-business-sandbox-account).
+1. Click **[!UICONTROL Reset sandbox]**. [Create a PayPal business sandbox account](https://developer.paypal.com/sandbox-testing/accounts#create-a-sandbox-account).
 1. Click **[!UICONTROL Sandbox onboarding]** and complete the next set of steps.
 
 ## Enable contact telephone number
 
-Contact telephone number allows you to obtain the contact telephone numbers that PayPal collects from your customers. PayPal always collects contact telephone numbers from PayPal account holders to help confirm their identities and to contact them to resolve problems on their accounts, or to complete their fulfillment processes. However, PayPal discourages the use of contact phone numbers directly from the merchant because it can negatively impact sales. See the [PayPal get contact telephone numbers](https://www.sandbox.paypal.com/businessmanage/preferences/website) documentation for more information.
+Contact telephone number allows you to obtain the contact telephone numbers that PayPal collects from your customers. PayPal always collects contact telephone numbers from PayPal account holders to help confirm their identities and to contact them to resolve problems on their accounts, or to complete their fulfillment processes. However, PayPal discourages the use of contact phone numbers directly from the merchant because it can negatively impact sales. See the [PayPal get contact telephone numbers](https://www.sandbox.paypal.com/unifiedsettings/webPreferences) documentation for more information.
 
 This feature is `off` by default. When you enable it, store administrators can see phone numbers when a customer completes a Branded Checkout flow outside of the checkout page.
 
