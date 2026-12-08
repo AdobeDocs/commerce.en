@@ -6,7 +6,7 @@ role: Developer
 
 # Storefront events developer documentation
 
-The [Storefront Events documentation](https://developer.adobe.com/commerce/services/shared-services/storefront-events/) in the _Adobe Commerce Storefront Events_  guide explains how to collect behavioral data from shopper interactions on your Adobe Commerce storefront. Use these developer resources to implement and verify event collection for [!DNL Live Search].
+The [Adobe Commerce Storefront Events Guide](https://developer.adobe.com/commerce/services/shared-services/storefront-events/) in the Adobe Developer documentation explains how to collect behavioral data from shopper interactions on your Adobe Commerce storefront. Use these developer resources to implement and verify event collection for [!DNL Live Search].
 
 The documentation covers:
 
