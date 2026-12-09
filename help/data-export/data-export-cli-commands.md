@@ -148,6 +148,12 @@ bin/magento saas:resync --feed products --cleanup-feed
 
 Resumes an interrupted resync operation. Only supported for `products`, `productAttributes`, and `productOverrides` feeds.
 
+The command has no checkpoint. It continues after the highest entity ID already present in the feed table, so it is reliable only in a limited case.
+
+>[!WARNING]
+>
+>This option is intended for the initial resync, when no entity updates happen in the background (for example, by cron jobs). An updated entity with a higher ID is added to the feed table, and the command skips all unsynchronized entities below that ID. In other cases, run a full resync again.
+
 **Example:**
 
 ```shell

@@ -2,8 +2,140 @@
 title: What's new
 description: This page contains the changes made in the last 60 days. Minor updates,
   such as copy editing, are excluded from this list.
-updated: Wed Dec 2 14:17:06 2026
+updated: Tue Dec 8 16:58:21 2026
 entries:
+- description: Added release notes for [SaaS Data Export Extension version 103.6.2](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/release-notes).
+  versions: ''
+  type: release-notes
+  date: '2026-12-08'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/921
+  merge_commit: a3d0ae177889f670ae2d062661e76caf8d5c934a
+  contributor: alugovyi_adobe
+  labels:
+  - release-notes
+  - ai-reviewed
+- description: Added Sandbox [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes)
+    for Adobe Commerce as a Cloud Service.
+  versions: ''
+  type: release-notes
+  date: '2026-12-08'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/926
+  merge_commit: d33802754b9bc251d10e322bc06ab4b948a4c23c
+  contributor: jhoover_adobe
+  labels:
+  - hold for release
+  - release-notes
+  - ai-reviewed
+- description: Updated [Sync feeds using the Commerce CLI](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/reference/data-export-cli-commands#--continue-resync)
+    to clarify that the `--continue-resync` option is reliable only for the initial
+    resync when no background entity updates occur, and that you should run a full
+    resync in other cases.
+  versions: ''
+  type: feedback
+  date: '2026-12-08'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/925
+  merge_commit: 31e1efa762dc083fd472dc8df0112daa494f5de8
+  contributor: alugovyi_adobe
+  labels:
+  - feedback
+  - ai-reviewed
+- description: Added installation guides for the Payment Services compatibility modules
+    for [Hyvä Themes](https://experienceleague.adobe.com/en/docs/commerce/payment-services/get-started/hyva-implementation/hyva-themes)
+    and [Hyvä Checkout](https://experienceleague.adobe.com/en/docs/commerce/payment-services/get-started/hyva-implementation/hyva-checkout),
+    including prerequisites, configuration, and limitations.
+  versions: ''
+  type: major-update, new-topic
+  date: '2026-12-08'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/910
+  merge_commit: 61c5faf508947ee8a9452c1060ab6f4e8d15d485
+  contributor: del_adobe
+  labels:
+  - major-update
+  - new-topic
+- description: Improved navigation in the Live Search guide:<br/>- Added [Storefront
+    events developer documentation](https://experienceleague.adobe.com/en/docs/commerce/live-search/developer-documentation)
+    to explain the scope of the linked developer resources.<br/>- Renamed [Install
+    or update Live Search](https://experienceleague.adobe.com/en/docs/commerce/live-search/install)
+    to make existing update instructions easier to find.
+  versions: ''
+  type: feedback, new-topic
+  date: '2026-12-08'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/930
+  merge_commit: 6e56c436c13802fc9bf9f41dc111d2780cd0aca4
+  contributor: meker_adobe
+  labels:
+  - feedback
+  - new-topic
+  - ai-reviewed
+- description: Added release notes for [Adobe Commerce Optimizer Connector version
+    1.2.2](https://experienceleague.adobe.com/en/docs/commerce/aco-optimizer-connector/release-notes).
+  versions: ''
+  type: release-notes
+  date: '2026-12-07'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/922
+  merge_commit: 7c2f9dd19b7dd7f565d149c975b15e8b32548016
+  contributor: alugovyi_adobe
+  labels:
+  - release-notes
+  - ai-reviewed
+- description: Added a new [Roadmap](https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions)
+    badge to identify documentation related to features that are still in development.
+  versions: ''
+  type: major-update
+  date: '2026-12-07'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/204
+  merge_commit: efefa15af1819d03fab424142ba1c1eaeda7d506
+  contributor: 92f5c7cae13c7d25e23a88665815ee29d_adobe
+  labels:
+  - major-update
+- description: 'Added [Advanced Security: stop unwanted traffic before it reaches
+    your store](https://experienceleague.adobe.com/en/docs/commerce/information-center/implementation-guides/advanced-security-overview),
+    a business-level overview of what Advanced Security for Adobe Commerce on Cloud
+    Infrastructure covers and how to configure it with Adobe Support.'
+  versions: ''
+  type: new-topic
+  date: '2026-12-07'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/918
+  merge_commit: 023bb20c3a161d21b34fad07ebb0ba8798f66b90
+  contributor: jhoover_adobe
+  labels:
+  - new-topic
+  - ai-reviewed
+- description: Added Production [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes)
+    for Adobe Commerce as a Cloud Service.
+  versions: ''
+  type: major-update, release-notes
+  date: '2026-12-03'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/915
+  merge_commit: 9f9423b409be5cfdfb874fb10af53075ba8d539a
+  contributor: jhoover_adobe
+  labels:
+  - major-update
+  - release-notes
+- description: Added a new guide about the [Adobe Commerce Shopper MCP Server](https://experienceleague.adobe.com/en/docs/commerce/shopper-mcp/overview)
+    that includes prerequisites, connection setup, available tools, use cases, and
+    troubleshooting information.
+  versions: ''
+  type: new-topic, technical
+  date: '2026-12-03'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/860
+  merge_commit: 9a872e7e131c8eb5e935d3cd5f145369e2d089a2
+  contributor: emarr_adobe
+  labels:
+  - new-topic
+  - technical
+- description: Added [Agentic commerce capabilities](https://experienceleague.adobe.com/en/docs/commerce/information-center/explore-platforms-and-services/agentic-commerce)
+    to the Commerce Information Center, explaining how Commerce capabilities support
+    AI product discovery, conversational shopping, and brand visibility.
+  versions: ''
+  type: new-topic
+  date: '2026-12-03'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/886
+  merge_commit: f4c86277548aacc756dbdd274ddd48d99fea7c5c
+  contributor: emarr_adobe
+  labels:
+  - new-topic
+  - ai-reviewed
 - description: Added the [Adobe Brand Visibility integration guide](https://experienceleague.adobe.com/en/docs/commerce/abv-integration/overview),
     which explains how to connect an [!DNL Adobe Commerce] on cloud infrastructure
     or on-premises catalog, an [!DNL Adobe Commerce as a Cloud Service] catalog, an
