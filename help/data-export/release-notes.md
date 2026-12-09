@@ -57,6 +57,14 @@ Updates include:
 
 ## 2026 releases {#release-notes-2026}
 
+### 103.6.3 Release
+
+_December 9, 2026_
+
+![Fix](../assets/fix.svg) Admin UI to manage category attributes. <!--MDEE-1463-->
+[MDEE-1494] Fix tier price with mixed discounts by @mslabko in https://github.com/magento-commerce/commerce-data-export/pull/616
+![Fix](../assets/fix.svg) The "inStock" availability do not changes in the products feed on stock switching. <!--MDEE-729-->
+
 ### 103.6.2 Release
 
 _December 4, 2026_
