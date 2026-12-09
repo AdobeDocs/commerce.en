@@ -99,6 +99,7 @@ Log codes related to errors or warnings that occur when scheduling or triggering
 | CDE03-27 | error    | `CDE03-27 Failed to invalidate indexers after config "{config_section}" change. Error: {error_message}`                          |
 | CDE03-28 | warning  | `CDE03-28 StagedCategoryUrlKeyChangeDetector: catalog category staging schema is not present; skipping staged url_key change detection.` |
 | CDE03-29 | warning  | `CDE03-29 Product sync scheduling error on review summary change` |
+| CDE03-30 | error    | `CDE03-30 Product sync scheduling error on stock "{stock_id}" assignment change. Run resync. Error: {error_message}` |
 
 ## Group 04 - General Errors Related to Indexation or Configuration
 
