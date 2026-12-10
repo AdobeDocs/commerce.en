@@ -61,9 +61,9 @@ Updates include:
 
 _December 9, 2026_
 
-![Fix](../assets/fix.svg) Admin UI to manage category attributes. <!--MDEE-1463-->
-![Fix](../assets/fix.svg) Fix tier price with mixed discounts. <!--MDEE-1494-->
-![Fix](../assets/fix.svg) The "inStock" availability do not changes in the products feed on stock switching. <!--MDEE-729-->
+![Fix](../assets/fix.svg) Added the ability to define and manage custom category attributes from the Admin. <!--MDEE-1463-->
+![Fix](../assets/fix.svg) Corrected tier price handling when different discount types are applied. <!--MDEE-1494-->
+![Fix](../assets/fix.svg) Fixed product availability updates when switching stocks. <!--MDEE-729-->
 
 ### 103.6.2 Release
 
