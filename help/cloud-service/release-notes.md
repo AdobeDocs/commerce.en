@@ -103,7 +103,7 @@ Canceling selected items does not void payments or trigger whole-order cancellat
 
 ### Identify unsaved cart items in webhooks
 
-The out-of-process totals collector and tax collection webhooks now use the cart line keys added in [Adobe Commerce Webhooks 1.23.0](https://developer.adobe.com/commerce/extensibility/webhooks/release-notes), so apps can work with cart items before they are saved:
+The out-of-process [totals collector](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/totals-collector-development-considerations#identify-cart-items) and [tax collection](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/tax-use-cases#identify-cart-items) webhooks now use the cart line keys added in [Adobe Commerce Webhooks 1.23.0](https://developer.adobe.com/commerce/extensibility/webhooks/release-notes), so apps can work with cart items before they are saved:
 
 * The totals collector webhook payloads (discounts, custom fees, and item prices) include the `line_key` and `parent_line_key` of each cart item.
 * Product lines in `oopQuote.items` of the tax collection webhook payload include the `line_key` of the matching cart item. <!-- CEXT-7102, ACCS-2275 -->
