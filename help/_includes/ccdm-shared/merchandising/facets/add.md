@@ -66,7 +66,7 @@ The pin changes color when clicked and is used to move the facet to either the *
 1. Click **Delete**.
 1. When prompted to confirm, click **Delete facet**.
 
-   The facet is removed from the storefront.
+   Wait about 15 minutes for the update to appear in your storefront.
 
 ## Additional information
 
