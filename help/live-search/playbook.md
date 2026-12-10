@@ -79,7 +79,7 @@ Text relevance often dominates ranking because its score is unbounded, while beh
 
 **Example:** A shopper searches for `1855pro2`, but the product is stored as `18-55 Pro II`.
 
-**Cause:** Differences in spacing, punctuation, and Roman numerals prevent a keyword match. When keyword search finds no match, [!DNL Live Search] falls back to broader semantic results.
+**Cause:** Differences in spacing, punctuation, and Roman numerals can prevent the query from matching the identifier as it appears in the catalog. As a result, search may return unrelated products or omit the intended product.
 
 **Resolution:**
 
@@ -178,7 +178,11 @@ These issues affect which facets appear and how many options they return.
 
 **Resolution:**
 
-- Confirm that **[!UICONTROL Use in Layered Navigation]** (`filterableInSearch`) is enabled for the attribute.
+- Confirm that the attribute has the following storefront properties. For instructions,
+  see [Add a facet](facets-add.md).
+  - **[!UICONTROL Use in Search]**: `Yes`
+  - **[!UICONTROL Use in Layered Navigation]**: `Filterable (with results)`
+  - **[!UICONTROL Use in Search Results Layered Navigation]**: `Yes`
 - Confirm that the attribute metadata synced successfully to [!DNL Catalog Service].
 
 ### A facet query returns no facets {#no-facets}
