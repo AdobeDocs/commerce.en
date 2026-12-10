@@ -66,7 +66,7 @@ The pin changes color when clicked and is used to move the facet to either the *
 1. Click **Delete**.
 1. When prompted to confirm, click **Delete facet**.
 
-   Wait about 15 minutes for the update to appear in your storefront.
+   The deleted facet disappears from uncached storefront requests immediately. Cached requests can continue to show it for up to 15 minutes.
 
 ## Additional information
 
