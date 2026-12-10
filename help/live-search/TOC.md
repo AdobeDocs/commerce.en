@@ -43,5 +43,7 @@ feature: Services, Search
    - [GraphQL](graphql.md)
    - [Settings](settings.md)
    - [Semantic search](semantic-search.md)
+- [Troubleshoot [!DNL Live Search]](playbook.md)
+- [Developer Guide](https://developer.adobe.com/commerce/services/shared-services/storefront-events/)
 - [Storefront events developer documentation](developer-documentation.md)
 - [Return to Commerce Services Home](https://experienceleague.adobe.com/en/docs/commerce/user-guides/home)
