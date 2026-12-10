@@ -24,7 +24,7 @@ Find the identifier for the Commerce instance and environment that you want to c
 | Deployment | Identifier | Where to find it |
 | --- | --- | --- |
 | [!DNL Adobe Commerce] on cloud infrastructure or on-premises | Environment ID or SaaS Data Space ID (a UUID) | In the Commerce Admin, go to **[!UICONTROL System]** > **[!UICONTROL Services]** > **[!UICONTROL Commerce Services Connector]**, then select the production or non-production data space. |
-| [!DNL Adobe Commerce as a Cloud Service] | Tenant ID or instance ID (a short, non-UUID value) | In [!DNL Commerce Cloud Manager], or in the tenant segment of the storefront GraphQL endpoint or `config.json`. |
+| [!DNL Adobe Commerce as a Cloud Service] | Tenant ID or instance ID (a short, non-UUID value) and cell ID | In [!DNL Commerce Cloud Manager], or in the tenant segment of the storefront GraphQL endpoint or `config.json`. Cell ID is your region. For example, in North America it is `na1` and Europe is `eu1`. |
 | [!DNL Adobe Commerce Optimizer] | Assigned tenant or instance identifier, and the view identifier (`X-View-Id`) | Confirm both values with your [!DNL Adobe Commerce] representative. |
 
 ## Step 2: Get the endpoint {#get-endpoint}
@@ -35,7 +35,7 @@ Use the endpoint assigned to your tenant and environment. The following patterns
 | --- | --- |
 | [!DNL Adobe Commerce] on cloud infrastructure or on-premises (production) | `https://commerce-storefront.adobe.io/mcp` |
 | [!DNL Adobe Commerce] on cloud infrastructure or on-premises (sandbox) | `https://commerce-storefront-sandbox.adobe.io/mcp` |
-| [!DNL Adobe Commerce as a Cloud Service] | `https://<cell-id>[-sandbox].api.commerce.adobe.com/<tenant-id>/storefront/mcp` |
+| [!DNL Adobe Commerce as a Cloud Service] (`<cell-id>` is your region, such as `na1`) | `https://<cell-id>[-sandbox].api.commerce.adobe.com/<tenant-id>/storefront/mcp` |
 | [!DNL Adobe Commerce Optimizer] (production) | `https://commerce-storefront.adobe.io/mcp` |
 | [!DNL Adobe Commerce Optimizer] (sandbox) | `https://commerce-storefront-sandbox.adobe.io/mcp` |
 
