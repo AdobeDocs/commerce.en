@@ -80,41 +80,35 @@ Learn more in [Commerce Admin in Adobe Unified Experience](https://experiencelea
 
 ## December 2026 - release #2 {#latest}
 
-[!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."}
+<!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
 
-<!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
+[!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."}
 
-The following items will be released to Production environments on December 8, 2026.
+The following items were released to Production environments on December 8, 2026.
 
 >[!BEGINSHADEBOX]
 
 ### Attach PDF files to custom emails
 
-The [`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email/) REST endpoint now accepts an optional `attachments` array, which allows you to send files, such as a return label, with an email. <!-- ACCS-2224 -->
+The [`POST /V1/custom-email/send`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/custom-email#attach-files-to-an-email) REST endpoint now accepts an optional `attachments` array, which allows you to send files, such as a return label, with an email. <!-- ACCS-2224 -->
 
 1. Upload the file with the [presigned upload endpoints](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/s3-uploads), setting `mediaResourceType` to `CUSTOM_EMAIL_ATTACHMENT`.
 1. Send the `key` returned by the upload in the `attachments` array, with an optional `filename` to show to the recipient.
 
 ### Cancel selected order items
 
-The new `POST /V1/orders/:orderId/cancel-items` REST endpoint cancels selected order items without affecting the rest of the order.<!-- ACCS-2379, ACCS-2380 -->
+The new [`POST /V1/orders/:orderId/cancel-items`](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/order-management#cancel-selected-order-items) REST endpoint cancels selected order items without affecting the rest of the order. <!-- ACCS-2379, ACCS-2380 -->
 
 Canceling selected items does not void payments or trigger whole-order cancellation webhooks.
 
 ### Identify unsaved cart items in webhooks
 
-The out-of-process totals collector and tax collection webhooks now use the cart line keys added in [Adobe Commerce Webhooks 1.23.0](https://developer.adobe.com/commerce/extensibility/webhooks/release-notes), so apps can work with cart items before they are saved:
+The out-of-process [totals collector](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/totals-collector-development-considerations#identify-cart-items) and [tax collection](https://developer.adobe.com/commerce/extensibility/starter-kit/checkout/tax-use-cases#identify-cart-items) webhooks now use the cart line keys added in [Adobe Commerce Webhooks 1.23.0](https://developer.adobe.com/commerce/extensibility/webhooks/release-notes), so apps can work with cart items before they are saved:
 
 * The totals collector webhook payloads (discounts, custom fees, and item prices) include the `line_key` and `parent_line_key` of each cart item.
 * Product lines in `oopQuote.items` of the tax collection webhook payload include the `line_key` of the matching cart item. <!-- CEXT-7102, ACCS-2275 -->
 * In item price and discount responses, refer to an unsaved item by its `line_key`. Use `line_key` instead of `item_id` in a `price_updates` entry, or list line keys in `discount_item_id_array`.
 * Cart items in the out-of-process totals collector webhook payloads now include `is_virtual`, which includes items that are not saved. <!-- ACCS-2383 -->
-
-### List a customer's order-edit chains
-
-The new GraphQL `Customer.order_chains` object lists a customer's order-edit chains, an original order, and every order edited from it, for the current store view. Chains with the most recent activity are listed first. <!-- ACCS-2226, ACCS-2248 -->
-
-To enable this feature, contact your Adobe Commerce Customer Success Manager or create a support ticket.
 
 ### Mark shipping rates as unavailable
 
@@ -128,7 +122,7 @@ The new synchronous `plugin.magento.out_of_process_payment_methods.api.refund_re
 
 ### Retrieve compared products for Admin order creation
 
-New Admin REST endpoints return a customer's compared products, so a custom Create Order page built with the [!DNL Admin UI SDK] can add them to the cart.
+New [Admin REST endpoints](https://developer.adobe.com/commerce/webapi/rest/saas-integrations/customer-compare-lists) return a customer's compared products, so a custom Create Order page built with the [!DNL Admin UI SDK] can add them to the cart.
 
 * `GET /V1/customers/:customerId/compare-list/items` returns the products in the customer's comparison list. <!-- ACCS-2331 -->
 
@@ -143,9 +137,9 @@ This feature requires you to [enable reports](https://experienceleague.adobe.com
 
 ### Set expiration dates for individual coupons
 
-Cart price rules that use a specific coupon can now set an expiration date for each coupon code. <!-- CCSAAS-5883 -->
+Cart price rules that use a specific coupon can now set an [expiration date for each coupon code](https://experienceleague.adobe.com/en/docs/commerce-admin/marketing/promotions/cart-rules/price-rules-cart-coupon#coupon-expiration-dates). <!-- CCSAAS-5883 -->
 
-To use coupon expiration dates, turn on **[!UICONTROL Use individual coupon expiration dates]** in the cart price rule. This option is available for [!UICONTROL Specific Coupon] rules that do not auto-generate coupon codes. 
+To use coupon expiration dates, turn on **[!UICONTROL Use individual coupon expiration dates]** in the cart price rule. This option is available for [!UICONTROL Specific Coupon] rules that do not auto-generate coupon codes.
 
 ### Enhancements and bug fixes
 

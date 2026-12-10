@@ -33,6 +33,8 @@ To ensure that each functional area on the workspace contains the correct data, 
 1. Luma - Data collection is available by default.
 1. Headless - Data collection must be configured manually, depending on storefront implementation.
 
+For an introduction to the linked developer resources, see [Adobe Commerce Storefront Events Guide](./developer-documentation.md) in the Adobe Developer documentation. This guide explains storefront events, event collection, and configuration.
+
 To get more information about the required events that you need to add for a headless storefront, refer to the following documentation:
 
 - [Required events](https://developer.adobe.com/commerce/services/shared-services/storefront-events/#live-search) for Live Search dashboard.
@@ -190,7 +192,7 @@ The following section describes the supported and unsupported Commerce configura
 |Stores > Configuration > Catalog > Catalog > Catalog Search > Minimal Query Length|The minimum number of characters allowed in a catalog search.|Yes|Yes|
 |Stores > Configuration > Catalog > Catalog > Catalog Search > Products per Page on Grid Allowed Values|Determines the number of products displayed in Grid View.|Yes|Yes|
 |Stores > Configuration > Catalog > Catalog > Catalog Search > Products per Page on Grid Default Value|Determines the number of products displayed per page by default in grid view.|Yes. Max 100 products|Yes. Max 100 products|
-|Stores > Configuration > Catalog > Inventory > Display Out of Stock Products|Displays products that are out of stock.|Yes|Yes|
+|Stores > Configuration > Catalog > Inventory > Display Out of Stock Products|Displays products that are out of stock. Not available in the [!DNL Adobe Commerce as a Cloud Service] Admin. See [Manage out-of-stock products](manage-out-of-stock-products.md#api-filter).|Yes|Yes|
 |Stores > Configuration > Currency > Default Display Currency|The primary currency used to display prices.|Yes|Yes|
 |Stores > Configuration > General > Currency Setup > Currency Options > Base Currency|The primary currency used for all online payment transactions.|Yes|Yes|
 

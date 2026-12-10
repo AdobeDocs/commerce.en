@@ -57,6 +57,14 @@ Updates include:
 
 ## 2026 releases {#release-notes-2026}
 
+### 103.6.3 Release
+
+_December 9, 2026_
+
+![Fix](../assets/fix.svg) Added the ability to define and manage custom category attributes from the Admin. <!--MDEE-1463-->
+![Fix](../assets/fix.svg) Corrected tier price handling when different discount types are applied. <!--MDEE-1494-->
+![Fix](../assets/fix.svg) Fixed product availability updates when switching stocks. <!--MDEE-729-->
+
 ### 103.6.2 Release
 
 _December 4, 2026_
