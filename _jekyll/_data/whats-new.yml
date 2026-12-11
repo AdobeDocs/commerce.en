@@ -2,8 +2,30 @@
 title: What's new
 description: This page contains the changes made in the last 60 days. Minor updates,
   such as copy editing, are excluded from this list.
-updated: Tue Dec 8 16:58:21 2026
+updated: Fri Dec 11 16:12:13 2026
 entries:
+- description: Added release notes for [SaaS Data Export Extension version 103.6.3](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/release-notes).
+  versions: ''
+  type: release-notes
+  date: '2026-12-10'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/934
+  merge_commit: 9101b80cc6682915e61667dc4602f5dc3ac490e7
+  contributor: alugovyi_adobe
+  labels:
+  - release-notes
+  - ai-reviewed
+- description: Updated the [Data Export log codes reference](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/troubleshooting/log-codes-reference)
+    from the latest [source log-codes.md](https://github.com/magento/commerce-data-export/blob/main/dev/tests/log-codes.md).
+  versions: ''
+  type: technical
+  date: '2026-12-09'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/933
+  merge_commit: 9030e9d4f2be4246489824065a6c6dbfa0531529
+  contributor: commercedocs_adobe
+  labels:
+  - devops
+  - technical
+  - ai-reviewed
 - description: Added release notes for [SaaS Data Export Extension version 103.6.2](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/release-notes).
   versions: ''
   type: release-notes
@@ -39,6 +61,17 @@ entries:
   labels:
   - feedback
   - ai-reviewed
+- description: Added Production [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes)
+    for Adobe Commerce as a Cloud Service.
+  versions: ''
+  type: major-update, release-notes
+  date: '2026-12-08'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/931
+  merge_commit: 79b436d55a48884e5c94be317983519ef8c9511a
+  contributor: jhoover_adobe
+  labels:
+  - major-update
+  - release-notes
 - description: Added installation guides for the Payment Services compatibility modules
     for [Hyvä Themes](https://experienceleague.adobe.com/en/docs/commerce/payment-services/get-started/hyva-implementation/hyva-themes)
     and [Hyvä Checkout](https://experienceleague.adobe.com/en/docs/commerce/payment-services/get-started/hyva-implementation/hyva-checkout),
