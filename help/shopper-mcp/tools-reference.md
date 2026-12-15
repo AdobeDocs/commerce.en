@@ -44,7 +44,7 @@ For tenants with an OAuth 2.0 client in the MCP Registry, send `X-Agent-ID`, `X-
 
 ## Checkout and payment {#checkout}
 
-Checkout and payment tools are in [early access](early-access.md).
+Checkout and payment tools are in [early access](early-access.md). Early access payment tools are not available in India (IN) and Japan (JP). See [Regional availability](overview.md#regions).
 
 | Tool | Purpose | Dependency or note |
 | --- | --- | --- |

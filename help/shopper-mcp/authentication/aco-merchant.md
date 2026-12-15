@@ -68,6 +68,8 @@ Later calls with the same session ID reuse the token. When your server issues re
 
 ### Endpoints by environment {#endpoints}
 
+<!-- TBD (SME): Adobe Commerce Optimizer is now available in AU, UK, SG, IN, and JP. Add the production MCP Registry GraphQL API endpoints for these regions (only EU and NA are listed). -->
+
 | Service | Production | Sandbox |
 | --- | --- | --- |
 | Shopper MCP Server (agents) | `https://commerce-storefront.adobe.io/mcp` | `https://commerce-storefront-sandbox.adobe.io/mcp` |

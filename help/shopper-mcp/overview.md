@@ -73,9 +73,13 @@ Tool availability also depends on feature enablement and tenant configuration. T
 
 | Deployment | Supported regions | Other regions |
 | --- | --- | --- |
-| [!DNL Adobe Commerce as a Cloud Service] | North America (NA) and European Union (EU) | Coming soon |
-| [!DNL Adobe Commerce Optimizer] | North America (NA) and European Union (EU) | Coming soon |
+| [!DNL Adobe Commerce as a Cloud Service] | North America (NA), European Union (EU), Australia (AU), United Kingdom (UK), Singapore (SG), India (IN), and Japan (JP) | Coming soon |
+| [!DNL Adobe Commerce Optimizer] | North America (NA), European Union (EU), Australia (AU), United Kingdom (UK), Singapore (SG), India (IN), and Japan (JP) | Coming soon |
 | [!DNL Adobe Commerce] on cloud infrastructure or on-premises | North America (NA) | All regions route to North America |
+
+Early access payment tools are not available in India (IN) and Japan (JP). See [Early access](early-access.md#regions).
+
+<!-- TBD (SME): Confirm whether only the payment tools (get_payment_configuration, create_payment_order, get_payment_order, and Google Pay) are unavailable in India and Japan, or all early access checkout tools. -->
 
 ## Get started {#get-started}
 
