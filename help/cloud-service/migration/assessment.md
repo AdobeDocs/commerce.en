@@ -71,7 +71,7 @@ Any member of your IMS organization can view the shared assessment at: https://e
 
 ## Request a migration assessment
 
-To request a migration assessment report, complete the [Adobe Commerce Migration Assessment Request](https://forms.cloud.microsoft/r/PA6H3FLbJw) form.
+To request a migration assessment report, complete the [Adobe Commerce Migration Assessment Request](https://forms.cloud.microsoft/r/PA6H3FLbJw) form. [!DNL Commerce on Cloud Infrastructure] customers must provide their cloud project ID when submitting the form.
 
 **Find your cloud project ID**
 
