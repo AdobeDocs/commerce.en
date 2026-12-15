@@ -69,6 +69,30 @@ Any member of your IMS organization can view the shared assessment at: https://e
 - A prioritized view of the highest-impact backend and storefront areas requiring migration planning
 - A description of each custom module, that you can use as direct input for Adobe's AI developer tools
 
+## Request a migration assessment
+
+To request a migration assessment report, complete the [Adobe Commerce Migration Assessment Request](https://forms.cloud.microsoft/r/PA6H3FLbJw) form.
+
+**Find your cloud project ID**
+
+[!DNL Adobe Commerce on Cloud Infrastructure] customers must provide their [cloud project ID](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/project/overview#project-overview). [!DNL Adobe Commerce on-premises] customers can enter `N/A`.
+
+1. Log in to the [[!DNL Cloud Console]](https://console.adobecommerce.com).
+1. Select your project from the **[!UICONTROL All projects]** list.
+1. Copy the 13-character project ID listed next to the region.
+
+You can also run the `magento-cloud project:list` command to list your projects.
+
+**Find your IMS organization ID**
+
+The IMS organization ID is optional, but it helps Adobe associate the assessment report with your organization.
+
+1. Sign in to [[!DNL Adobe Experience Cloud]](https://experience.adobe.com).
+1. Press **Ctrl+i** to open the User Profile Tools modal.
+1. On the **[!UICONTROL User Information]** tab, copy the **[!UICONTROL Current Org ID]** value.
+
+Administrators can also [find the organization ID](https://experienceleague.adobe.com/en/docs/core-services/interface/administration/organizations#view-your-organization-id) in the [[!DNL Adobe Admin Console]](https://adminconsole.adobe.com) URL.
+
 ## Access the migration assessment
 
 Adobe connects a completed migration assessment to your organization's Adobe IMS org. Once the assessment is connected, any user in that organization can access the report at https://experience.adobe.com/commerce-migration-assessment/shared-assessments.
