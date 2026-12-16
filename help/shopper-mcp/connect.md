@@ -39,6 +39,31 @@ Use the endpoint assigned to your tenant and environment. The following patterns
 | [!DNL Adobe Commerce Optimizer] (production) | `https://commerce-storefront.adobe.io/mcp` |
 | [!DNL Adobe Commerce Optimizer] (sandbox) | `https://commerce-storefront-sandbox.adobe.io/mcp` |
 
+### Endpoints by region and environment {#endpoints}
+
+[!DNL Adobe Commerce as a Cloud Service] and [!DNL Adobe Commerce Optimizer] use the following MCP Registry and MCP Auth Server endpoints for shopper authentication. For the Shopper MCP Server endpoint, see the table in this step.
+
+| Service | Production | Sandbox |
+| --- | --- | --- |
+| MCP Registry GraphQL API | `https://<region>1.api.commerce.adobe.com/mcp-registry/api/graphql`, where `<region>` is the two-letter code of your region. See [MCP Registry endpoints by region](#registry-endpoints). | `https://na1-sandbox.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| MCP Auth Server callback | `https://commerce-merchandising-mcp-auth-server.adobe.io/oauth2/callback` | `https://commerce-merchandising-mcp-auth-server-sandbox.adobe.io/oauth2/callback` |
+
+Sandbox environments are available only in North America (NA), so every region uses the North America sandbox endpoints.
+
+#### MCP Registry endpoints by region {#registry-endpoints}
+
+Use the production endpoint for the region of your tenant:
+
+| Region | Production MCP Registry GraphQL API |
+| --- | --- |
+| North America (NA) | `https://na1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| European Union (EU) | `https://eu1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| United Kingdom (UK) | `https://uk1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| Singapore (SG) | `https://sg1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| Australia (AU) | `https://au1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| India (IN) | `https://in1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+| Japan (JP) | `https://jp1.api.commerce.adobe.com/mcp-registry/api/graphql` |
+
 ## Step 3: Gather the header values {#headers}
 
 Find website, store, and store view codes in the Commerce Admin under **[!UICONTROL Stores]** > **[!UICONTROL All Stores]**. Copy each value exactly as configured.
