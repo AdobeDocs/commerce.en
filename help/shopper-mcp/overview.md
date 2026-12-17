@@ -6,7 +6,7 @@ feature: Storefront, Integration
 recommendations: noCatalog
 product_v2:
   - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
-    internal-label: Commerce on Prem
+    internal-label: Commerce
   - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
     internal-label: Commerce on Cloud
   - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
