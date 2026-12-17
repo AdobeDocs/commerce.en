@@ -61,7 +61,7 @@ Updates include:
 
 _December 16, 2026_
 
-![Fix](../assets/fix.svg) Require data exporter with feed readiness support. <!--MDEE-1501-->
+![Fix](../assets/fix.svg) Corrected a condition that caused dependency-injection compilation to fail. <!--MDEE-1501-->
 
 ### 103.6.3 Release
 
