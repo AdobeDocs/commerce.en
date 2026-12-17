@@ -88,11 +88,6 @@ The following items were released to Sandbox environments on January 5, 2027.
 
 >[!BEGINSHADEBOX]
 
-<!-- ACCS-2227 trimmed: Admin support for pending invoices and payment recording (ACCS-2363, Code Review) not documented: still open. Docs PRs AdobeDocs/commerce-webapi#671 and Adobe-Enterprise-Docs/commerce-admin.en#997 are still open, so no doc link is added -->
-<!-- ACCS-2226, ACCS-2318 follow-ups not included: ACCS-2354 order_chains filtering (In QA, commerce-core-saas-service#2138) and ACCS-2362 B2B visibility for customer.chain_totals (Code Review, #2153) merged after this deployment's end commit; ACCS-2601 hidden orders when companies are disabled (Code Review, #2224) is still open -->
-<!-- ACCS-2248 (Done) is not on the deployment log: the order chain items field shipped in an earlier deployment with ACCS-2226 (commerce-core-saas-service#2066), which was not in earlier release notes. Included at your request -->
-<!-- ACCS-2291 related bug ACCS-2238 (ProductReview.product fails for out-of-stock products, Options Queue) not included: still open -->
-<!-- ACCS-2335 related docs task ACCS-2321 (approval-status wording for PaaS/Luma, Options Queue) not included: still open documentation work -->
 
 ### Add your own public keys for private catalog views
 
@@ -142,6 +137,13 @@ The `customer.order_chains` GraphQL query returns a customer's order edit chains
 * `anchor_number`, `order_count`, and `order_numbers` identify the original order and list the orders in the chain.
 * `items` consolidates the line items across every order in the chain, with the quantities ordered, invoiced, shipped, and refunded. <!-- ACCS-2248 -->
 * `current_order_number` and `current_order` return the newest order in the chain, `original_order` returns the original order, and `orders` returns every order in the chain, oldest first. <!-- ACCS-2318 -->
+* `totals` returns the aggregated sales totals across every order in the chain. <!-- ACCS-2226 -->
+
+For B2B company users, `order_chains` and `chain_totals` follow the same company order visibility rules as the `customer.orders` query. <!-- ACCS-2318, ACCS-2362 -->
+
+>[!IMPORTANT]
+>
+>This feature is disabled by default. To enable it, contact your Adobe Commerce Customer Success Manager or create a support ticket.
 
 ### Save the Other return reason through REST
 
@@ -203,6 +205,12 @@ The following selected enhancements, optimizations, and bug fixes are included i
 * Adding a product to a cart through the REST API now fails when the product is not assigned to any website.
 
 * Fixed an issue where changing a store's root category returned an error. <!-- PR #2196 (no ticket) -->
+
+* Fixed an issue where saving a bundle product with many options and selections failed. <!-- ACCS-2553 -->
+
+* Fixed an issue where deleting a configurable product could leave carts with hidden items and incorrect quantities and totals, which blocked checkout. <!-- ACCS-2585, AC-20513 -->
+
+* Improved deleting a product that is in negotiable quotes. <!-- ACCS-2585, AC-20514 -->
 
 {{accs-release}}
 
