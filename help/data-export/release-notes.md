@@ -57,6 +57,12 @@ Updates include:
 
 ## 2026 releases {#release-notes-2026}
 
+### 103.6.4 Release
+
+_December 16, 2026_
+
+![Fix](../assets/fix.svg) Corrected a condition that caused dependency-injection compilation to fail. <!--MDEE-1501-->
+
 ### 103.6.3 Release
 
 _December 9, 2026_
