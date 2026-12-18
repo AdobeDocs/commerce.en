@@ -45,6 +45,14 @@ _February 11, 2025_
 
 +++
 
+## v1.4.13
+
+_December 14, 2026_
+
+[!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce version 2.4.6 and later releases.
+
+![Fixed issue](../assets/fix.svg)<!-- Issue ACAP-1368 --> Fixed an issue that caused blank or broken storefront images after removing images without assigned image roles from AEM Assets. These removals now synchronize correctly with Catalog Service.
+
 ## v1.4.12
 
 _October 28, 2026_
