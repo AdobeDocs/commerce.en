@@ -78,7 +78,145 @@ Each Admin experience has its own URL. Instance links in Commerce Cloud Manager 
 
 Learn more in [Commerce Admin in Adobe Unified Experience](https://experienceleague.adobe.com/en/docs/commerce-admin/start/admin/admin-unified-experience).
 
-## December 2026 - release #2 {#latest}
+## January 2027 - release #1 {#latest}
+
+[!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."}
+
+<!-- [!BADGE Production]{type=Neutral tooltip="The items listed are currently available in Production environments."} -->
+
+The following items were released to Sandbox environments on January 5, 2027.
+
+>[!BEGINSHADEBOX]
+
+
+### Add your own public keys for private catalog views
+
+The new **[!UICONTROL Public Access Keys]** page lets you add your own public key and assign it to a catalog view, so you can use an RSA key pair that you generate and manage outside Commerce to access [private catalog views](https://experienceleague.adobe.com/en/docs/commerce/optimizer/setup/restricted-access-keys). <!-- COMOPT-2946 -->
+
+### Allow out-of-stock products in wish lists
+
+The new **[!UICONTROL Allow Out-of-Stock Products in Wish Lists]** setting lets shoppers save out-of-stock products to their wish lists without showing out-of-stock products elsewhere in the storefront. <!-- ACCS-2409 -->
+
+To enable this setting, navigate to [!UICONTROL Stores] > [!UICONTROL Settings] > [!UICONTROL Configuration] > [!UICONTROL Customers] > [!UICONTROL Wish List] > [!UICONTROL General Options] and set **[!UICONTROL Allow Out-of-Stock Products in Wish Lists]** to **Yes**.
+
+### Cancel selected order items from the storefront
+
+The new `cancelOrderItems` GraphQL mutation lets logged-in customers cancel selected items on their own orders: <!-- ACCS-2447 -->
+
+This mutation requires you to enable [order cancellation](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/shopper-tools/cancel-allow) for the store.
+
+### Create unpaid invoices and record external payments
+
+You can now create an invoice in **Pending** status without capturing payment, and then record the payment after you collect it outside Commerce. <!-- ACCS-2227 -->
+
+* To create an unpaid invoice, set `deferred_payment` to `true` in a `POST /V1/order/:orderId/invoice` request. This setting overrides `capture: true`.
+
+  ```json
+  {
+    "capture": true,
+    "arguments": {
+      "extension_attributes": {
+        "deferred_payment": true
+      }
+    }
+  }
+  ```
+
+* After you collect the payment, send a `POST /V1/invoices/:invoiceId/capture` request without an amount. Commerce records the payment for the full invoice amount and updates the invoice, order, and payment totals without contacting a payment provider.
+
+### Identify the Admin user in order events
+
+Event subscriptions can now include the username and email of the Admin user who made a change. Use `context_admin_user.get_username` and `context_admin_user.get_email` as [context field](https://developer.adobe.com/commerce/extensibility/events/context-fields) sources, for example in `observer.sales_order_save_after` and `observer.sales_order_status_history_save_after` subscriptions. <!-- ACCS-1889 -->
+
+### Retrieve order edit chains through GraphQL
+
+The `customer.order_chains` GraphQL query returns a customer's order edit chains. A chain is an original order and every order edited from it. <!-- ACCS-2226 -->
+
+`OrderChain` contains the following:
+
+* `anchor_number`, `order_count`, and `order_numbers` identify the original order and list the orders in the chain.
+* `items` consolidates the line items across every order in the chain, with the quantities ordered, invoiced, shipped, and refunded. <!-- ACCS-2248 -->
+* `current_order_number` and `current_order` return the newest order in the chain, `original_order` returns the original order, and `orders` returns every order in the chain, oldest first. <!-- ACCS-2318 -->
+* `totals` returns the aggregated sales totals across every order in the chain. <!-- ACCS-2226 -->
+
+For B2B company users, `order_chains` and `chain_totals` follow the same company order visibility rules as the `customer.orders` query. <!-- ACCS-2318, ACCS-2362 -->
+
+>[!IMPORTANT]
+>
+>This feature is disabled by default. To enable it, contact your Adobe Commerce Customer Success Manager or create a support ticket.
+
+### Save the Other return reason through REST
+
+The `POST /V1/returns` and `PUT /V1/returns/:id` REST endpoints now accept and return `reason_other` on return items. This field stores the text that explains the return when the item's reason is **Other**. <!-- ACCS-2348 -->
+
+### Send shoppers to the correct sign-in page from AI agents
+
+The [!DNL Commerce Shopper MCP Server] now receives the sign-in URL of each store view, so AI agents send shoppers to the sign-in page of the website where their account exists. See [Configure the storefront settings](/help/shopper-mcp/authentication.md#storefront-settings). <!-- AGENTCOM-2780 -->
+
+### Set user-defined quantities for checkbox and multiselect bundle options
+
+In the [!DNL Commerce Admin], you can now select **[!UICONTROL User Defined]** for selections in **[!UICONTROL Checkbox]** and **[!UICONTROL Multiple Select]** bundle options. Shoppers can then set the quantity of each selected product when they add the bundle to the cart with the `addProductsToCart` GraphQL mutation. <!-- ACCS-2500 -->
+
+>[!IMPORTANT]
+>
+>This feature is disabled by default. To enable it, contact your Adobe Commerce Customer Success Manager or create a support ticket.
+
+### Show credit memo custom attributes in Admin grids
+
+[!DNL Admin UI SDK] apps can now use [credit memo custom attribute grid columns](https://developer.adobe.com/commerce/extensibility/admin-ui-sdk/extension-points/v2/credit-memo/custom-attribute-grid-columns) to show credit memo custom attributes in the credit memo grid. <!-- ACCS-2157 -->
+
+Filtering these columns requires credit memo custom attribute filtering, which is disabled by default. To enable it, contact your Adobe Commerce Customer Success Manager or create a support ticket.
+
+### Subscribe to newsletter subscription events
+
+You can now subscribe to the `observer.newsletter_subscriber_save_after` event to receive newsletter subscriber changes. The event payload includes `subscriber_id`, `store_id`, `customer_id`, `subscriber_email`, `subscriber_status`, and `change_status_at`. <!-- ACCS-2186 -->
+
+Sensitive values in event payloads, such as passwords and tokens, are [masked](https://developer.adobe.com/commerce/extensibility/events/module-development#mask-sensitive-data-in-event-payloads) the same way as on [!DNL Adobe Commerce] on cloud infrastructure and on-premises.
+
+### Switch the cart currency for Admin orders
+
+The new `PUT /V1/carts/:cartId/currency` Admin REST endpoint switches a cart to another currency allowed for its store, like the currency selector on the Admin **[!UICONTROL Create New Order]** page. <!-- ACCS-2316 -->
+
+```json
+{
+  "currencyCode": "EUR"
+}
+```
+
+### Update order item custom attributes
+
+The new `POST /V1/orders/items/:itemId/customAttributes` REST endpoint adds, updates, or removes custom attributes on an existing order item. <!-- ACCS-2304 -->
+
+* Send the attributes in a `customAttributes` array. Attributes are matched by `attribute_code`, and attributes that are not in the request are kept.
+* Send an empty value to remove an attribute.
+
+### Enhancements and bug fixes
+
+The following selected enhancements, optimizations, and bug fixes are included in this release:
+
+* The `ProductReview` GraphQL type now includes `product_sku`, `product_name`, and `product_url_key`. <!-- ACCS-2291 -->
+
+* The `subscribeProductAlertStock` and `subscribeProductAlertPrice` GraphQL mutations now return an error when back-in-stock or price alerts are disabled for the store. <!-- ACCS-2450 -->
+
+* Improved the performance of GraphQL order queries, such as `customer.orders` and `guestOrder`, that return many orders or items. <!-- ACCS-2531 -->
+
+* Corrected an issue with saving website, store, and store view names that contain special characters. <!-- ACCS-2558 -->
+
+* Adding a product to a cart through the REST API now fails when the product is not assigned to any website.
+
+* Fixed an issue where changing a store's root category returned an error. <!-- PR #2196 (no ticket) -->
+
+* Fixed an issue where saving a bundle product with many options and selections failed. <!-- ACCS-2553 -->
+
+* Fixed an issue where deleting a configurable product could leave carts with hidden items and incorrect quantities and totals, which blocked checkout. <!-- ACCS-2585, AC-20513 -->
+
+* Improved deleting a product that is in negotiable quotes. <!-- ACCS-2585, AC-20514 -->
+
+{{accs-release}}
+
+>[!ENDSHADEBOX]
+
+## December 2026 - release #2
 
 <!-- [!BADGE Sandbox]{type=Caution tooltip="The items listed are currently only available in Sandbox environments. Adobe makes new releases available in Sandbox environments first to provide time to test upcoming changes before the release is available on Production environments."} -->
 
