@@ -21,7 +21,7 @@ Product discovery and cart management are generally available and do not require
 
 Checkout and payment tools are available for early access only in North America (NA), European Union (EU), United Kingdom (UK), Singapore (SG), and Australia (AU). They are not yet available in India (IN) and Japan (JP), including for early access.
 
-Custom tools are available for early access in every region where Shopper MCP Server is available. See [Regional availability](overview.md#regions).
+Custom tools are available for early access in every region where Shopper MCP Server is available, for the [supported deployments](#capabilities). See [Regional availability](overview.md#regions).
 
 ## Request early access {#request}
 
