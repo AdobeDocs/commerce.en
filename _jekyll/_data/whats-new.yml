@@ -2,8 +2,51 @@
 title: What's new
 description: This page contains the changes made in the last 60 days. Minor updates,
   such as copy editing, are excluded from this list.
-updated: Fri Dec 11 16:12:13 2026
+updated: Fri Dec 18 15:39:49 2026
 entries:
+- description: Updated [Shopper MCP Server regional availability](https://experienceleague.adobe.com/en/docs/commerce/shopper-mcp/overview)
+    with expanded region coverage for Adobe Commerce as a Cloud Service and Adobe
+    Commerce Optimizer, and clarified payment-tool availability in India and Japan.
+  versions: ''
+  type: major-update
+  date: '2026-12-18'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/945
+  merge_commit: 8be5db4b3c2455ae7bb186e9e83a2e6989d82998
+  contributor: emarr_adobe
+  labels:
+  - major-update
+- description: Added Sandbox [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes)
+    for Adobe Commerce as a Cloud Service.
+  versions: ''
+  type: major-update, release-notes
+  date: '2026-12-18'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/950
+  merge_commit: 03b3d6f4dc185482a65437f5078fc58d39373244
+  contributor: jhoover_adobe
+  labels:
+  - major-update
+  - release-notes
+  - ai-reviewed
+- description: Added release notes for [SaaS Data Export Extension version 103.6.4](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/release-notes).
+  versions: ''
+  type: release-notes
+  date: '2026-12-17'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/946
+  merge_commit: 8b4beba16184251337d789e60b7e933d12ab928b
+  contributor: alugovyi_adobe
+  labels:
+  - release-notes
+  - ai-reviewed
+- description: Added instructions for [requesting a migration assessment](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/migration/migration-tools/assessment#request-a-migration-assessment).
+  versions: ''
+  type: major-update
+  date: '2026-12-16'
+  link: enterprise:Adobe-Enterprise-Docs/commerce.en/pull/944
+  merge_commit: 61db28e1e19bd64a4061496b6be91d3f696d6a94
+  contributor: jhoover_adobe
+  labels:
+  - major-update
+  - ai-reviewed
 - description: Added release notes for [SaaS Data Export Extension version 103.6.3](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/release-notes).
   versions: ''
   type: release-notes
