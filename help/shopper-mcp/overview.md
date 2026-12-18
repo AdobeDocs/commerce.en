@@ -5,12 +5,12 @@ role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
 product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
   - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
     internal-label: Commerce on Cloud
   - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
     internal-label: Commerce as a Cloud Service
-  - id: eadea719-cf89-469b-a6fd-a236a7138047
-    internal-label: Commerce
 feature_v2:
   - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
     internal-label: Integration
