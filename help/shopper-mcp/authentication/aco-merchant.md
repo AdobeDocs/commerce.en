@@ -68,11 +68,7 @@ Later calls with the same session ID reuse the token. When your server issues re
 
 ### Endpoints by environment {#endpoints}
 
-| Service | Production | Sandbox |
-| --- | --- | --- |
-| Shopper MCP Server (agents) | `https://commerce-storefront.adobe.io/mcp` | `https://commerce-storefront-sandbox.adobe.io/mcp` |
-| MCP Registry GraphQL API | EU: `https://eu1.api.commerce.adobe.com/mcp-registry/api/graphql`<br>NA: `https://na1.api.commerce.adobe.com/mcp-registry/api/graphql` | `https://na1-sandbox.api.commerce.adobe.com/mcp-registry/api/graphql` |
-| MCP Auth Server callback | `https://commerce-merchandising-mcp-auth-server.adobe.io/oauth2/callback` | `https://commerce-merchandising-mcp-auth-server-sandbox.adobe.io/oauth2/callback` |
+For the Shopper MCP Server, MCP Registry, and MCP Auth Server endpoints for each region and environment, see [Endpoints by region and environment](../connect.md#endpoints).
 
 >[!TIP]
 >

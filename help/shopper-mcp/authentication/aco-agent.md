@@ -19,7 +19,7 @@ For how the flow works and what the merchant sets up, see [How it works](aco-mer
 - You have a place to store a secret (the agent API key), such as a secrets manager.
 - From the merchant, you have the tenant ID (`X-Environment-Id`) and the view ID (`X-View-Id`).
 
-See [Endpoints by environment](aco-merchant.md#endpoints) for the Shopper MCP Server and MCP Registry URLs.
+For the Shopper MCP Server and MCP Registry URLs, see [Get the endpoint](../connect.md#get-endpoint) and [Endpoints by region and environment](../connect.md#endpoints).
 
 ## Step 1: Register your agent {#register-agent}
 

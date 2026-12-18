@@ -173,7 +173,7 @@ To apply updates after you add or change store views or change the storefront se
 
 To deactivate the Shopper MCP, click **[!UICONTROL Deactivate]**.  Deactivating does not remove your store from the registry.
 
-The Commerce Services Connector environment determines the registry: production keys publish to production, and sandbox keys publish to sandbox.
+The Commerce Services Connector environment determines the registry: production keys publish to production, and sandbox keys publish to sandbox. For the registry endpoints, see [Endpoints by region and environment](connect.md#endpoints).
 
 ## Step 5: Verify the setup {#verify}
 

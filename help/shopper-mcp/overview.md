@@ -5,8 +5,6 @@ role: Admin, Developer
 feature: Storefront, Integration
 recommendations: noCatalog
 product_v2:
-  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
-    internal-label: Commerce on Prem
   - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
     internal-label: Commerce on Cloud
   - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
@@ -24,7 +22,7 @@ role_v2:
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
 topic_v2:
-  - id: b5ce8718-c3af-4fdb-a1e9-fca32f83a87c
+  - id: b5ce8718-c3af-4fdb-a1a9-fca32f83a87c
     internal-label: Implementation
 ---
 
@@ -73,9 +71,11 @@ Tool availability also depends on feature enablement and tenant configuration. T
 
 | Deployment | Supported regions | Other regions |
 | --- | --- | --- |
-| [!DNL Adobe Commerce as a Cloud Service] | North America (NA) and European Union (EU) | Coming soon |
-| [!DNL Adobe Commerce Optimizer] | North America (NA) and European Union (EU) | Coming soon |
+| [!DNL Adobe Commerce as a Cloud Service] | North America (NA), European Union (EU), Australia (AU), United Kingdom (UK), Singapore (SG), India (IN), and Japan (JP) | Coming soon |
+| [!DNL Adobe Commerce Optimizer] | North America (NA), European Union (EU), Australia (AU), United Kingdom (UK), Singapore (SG), India (IN), and Japan (JP) | Coming soon |
 | [!DNL Adobe Commerce] on cloud infrastructure or on-premises | North America (NA) | All regions route to North America |
+
+Checkout and payment tools are available for early access only in North America (NA), European Union (EU), United Kingdom (UK), Singapore (SG), and Australia (AU). They are not yet available in India (IN) and Japan (JP), including for early access. See [Early access](early-access.md#regions).
 
 ## Get started {#get-started}
 

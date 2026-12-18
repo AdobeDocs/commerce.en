@@ -17,6 +17,12 @@ Product discovery and cart management are generally available and do not require
 | [Checkout and payment](tools-reference.md#checkout) | Guest checkout tools, including shipping, billing, and payment method selection, order placement, and guest order lookup. See [Set up [!DNL Google Pay]](payments-integration.md) for [!DNL Google Pay]. | [!DNL Adobe Commerce] on cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service] |
 | [Custom tools](custom-tools/create-server.md) | Your own tools, built on [!DNL Adobe App Builder] and registered with the Shopper MCP Server. Use custom tools to add business-specific functionality or to bring in APIs from other providers, such as a third-party search service. | [!DNL Adobe Commerce] on cloud infrastructure or on-premises, [!DNL Adobe Commerce as a Cloud Service]. Custom tools support for [!DNL Adobe Commerce Optimizer] is planned. |
 
+## Regional availability {#regions}
+
+Checkout and payment tools are available for early access only in North America (NA), European Union (EU), United Kingdom (UK), Singapore (SG), and Australia (AU). They are not yet available in India (IN) and Japan (JP), including for early access.
+
+Custom tools are available for early access in every region where Shopper MCP Server is available, for the [supported deployments](#capabilities). See [Regional availability](overview.md#regions).
+
 ## Request early access {#request}
 
 To request an invitation, send an email to [commerceeap@adobe.com](mailto:commerceeap@adobe.com) that includes:
