@@ -12,7 +12,7 @@ Shoppers can pay with [!DNL Google Pay] in a web or chat interface, or through a
 
 >[!NOTE]
 >
->Checkout and payment tools are in [early access](early-access.md). [!DNL Google Pay] through Shopper MCP Server is available for [!DNL Adobe Commerce] on cloud infrastructure or on-premises and [!DNL Adobe Commerce as a Cloud Service].
+>Checkout and payment tools are in [early access](early-access.md). [!DNL Google Pay] through Shopper MCP Server is available for [!DNL Adobe Commerce] on cloud infrastructure or on-premises and [!DNL Adobe Commerce as a Cloud Service], only in North America (NA), European Union (EU), United Kingdom (UK), Singapore (SG), and Australia (AU). It is not yet available in India (IN) and Japan (JP).
 
 ## Prerequisites {#prerequisites}
 
