@@ -51,7 +51,7 @@ _December 14, 2026_
 
 [!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce version 2.4.6 and later releases.
 
-![Fixed issue](../assets/fix.svg)<!-- Issue ACAP-1368 --> Fixed an issue that caused blank or broken storefront images after removing images without assigned image roles from AEM Assets. These removals now synchronize correctly with Catalog Service.
+![Fixed issue](../assets/fix.svg)<!-- Issue ACAP-1368 --> Fixed an issue where deleting an image from [!DNL AEM Assets] did not remove it from [!DNL Catalog Service] if the image had no assigned image role. These deletions now sync to [!DNL Catalog Service], so the image no longer appears on the storefront.
 
 ## v1.4.12
 
