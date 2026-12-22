@@ -35,6 +35,19 @@ The following release notes contain updates to [!DNL Adobe Commerce Optimizer], 
 
   {{aco-api-updates-and-dropins}}
 
+## December 2026
+
+>[!BEGINSHADEBOX]
+
+_December 22, 2026_
+
+![New](../assets/new.svg) **New `dataType` field**—Added the optional `String` field `dataType` to `ProductViewAttribute` in Catalog Service GraphQL, so storefront consumers can identify an attribute's stored data type when rendering product attributes. The field returns `UNKNOWN_DATA_TYPE` when type metadata is missing or unknown. The type is not inferred from the attribute value.
+<!--DATA-7208-->
+
+{{aco-release}}
+
+>[!ENDSHADEBOX]
+
 ## November 2026
 
 >[!BEGINSHADEBOX]

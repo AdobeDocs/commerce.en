@@ -58,6 +58,13 @@ Support is provided for the latest version. Release notes for older versions are
 
 ## Storefront Catalog Service
 
+### December 2026
+
+**Release date**: December 22, 2026
+
+![New](../assets/new.svg) **New `dataType` field**—Added the optional `String` field `dataType` to `ProductViewAttribute` in Catalog Service GraphQL, so storefront consumers can identify an attribute's stored data type when rendering product attributes. The field returns `UNKNOWN_DATA_TYPE` when type metadata is missing or unknown, rather than inferring the type from the attribute value. For Adobe Commerce on cloud infrastructure (PaaS), the field is available, but data ingestion does not yet populate type metadata, so consumers should expect `UNKNOWN_DATA_TYPE`. Returning stored data types depends on data ingestion populating this metadata.
+<!--DATA-7208-->
+
 ### August 2026
 
 **Release data**: August 24, 2026
