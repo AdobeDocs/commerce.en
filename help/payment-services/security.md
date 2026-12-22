@@ -4,6 +4,29 @@ description: Review security and compliance requirements for your site.
 exl-id: 083c5a12-1d78-48b5-b9e3-612b104ce7e0
 feature: Payments, Checkout, Compliance
 redirect_from: https://experienceleague.adobe.com/docs/commerce-merchant-services/payment-services/security.html
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
+feature_v2:
+  - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
+    internal-label: Payments
+  - id: 8cd50456-5eb0-5364-922a-f14161feb828
+    internal-label: Checkout
+  - id: b5f00040-57a0-4a6d-a39e-383b1936c2c9
+    internal-label: Compliance
+role_v2:
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: f8a45b24-4be7-4f1b-909b-60d06b483a20
+    internal-label: Leader
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
 ---
 # Security and Compliance
 
@@ -21,7 +44,7 @@ The Payment Card Industry (PCI) established a set of requirements for businesses
 
 See [PCI Compliance Guidelines](https://experienceleague.adobe.com/en/docs/commerce-admin/start/compliance/payments/compliance-pci){target="_blank"} for more information.
 
-Merchants can complete a [self-assessment questionnaire (SAQ)](https://www.pcisecuritystandards.org/pci_security/completing_self_assessment){target="_blank"}, which is a self-validation tool to assess security for cardholder data.
+Merchants can complete a [self-assessment questionnaire (SAQ)](https://www.pcisecuritystandards.org/merchants/){target="_blank"}, which is a self-validation tool to assess security for cardholder data.
 
 ### Credit Card Fields
 
@@ -37,16 +60,18 @@ If you are a merchant within the EU or Britain where 3DS compliance is required,
 
 3DS is supported for both **[Credit Card Fields](configure-admin.md#credit-card-fields)** and **[[!DNL Google Pay]](configure-admin.md#google-pay)**. Each payment method has its own 3D Secure authentication setting in the Admin, which can be set to `Always`, `When required`, or `Off`.
 
-   >[!IMPORTANT]
-   >
-   >The 3DS requirement applies to transactions where the business and cardholder's bank are located in the [European Economic Area](https://www.efta.int/eea) (EEA) and Britain. United States merchants do not require 3DS, but can enable it for their transactions if desired.
+In [!DNL Payment Services] 2.17.0 or later, shoppers paying with a [saved credit card](vaulting.md) can also complete issuer-required 3DS authentication challenges. A saved card does not exempt a payment from authentication required by the card issuer.
+
+>[!IMPORTANT]
+>
+>The 3DS requirement applies to transactions where the business and cardholder's bank are located in the [European Economic Area](https://www.efta.int/eea) (EEA) and Britain. United States merchants do not require 3DS, but can enable it for their transactions if desired.
 
 Orders placed for the buyer by the merchant or store personnel are not configured with 3DS compliance measures. However, if the card issuer requires 3DS, this step cannot be bypassed, regardless of the [!UICONTROL Payment Services] configuration.
 
 >[!MORELIKETHIS]
 >
 > * See [3DS in settings](configure-admin.md#3ds) for more information.
-> * See [test cards](https://developer.paypal.com/docs/checkout/advanced/customize/3d-secure/test/) in the PayPal developer documentation for more information on specific credit cards for 3DS testing.
+> * See [test cards](https://developer.paypal.com/v5/expanded/3d-secure/test-scenarios) in the PayPal developer documentation for more information on specific credit cards for 3DS testing.
 
 ### Card vaulting
 

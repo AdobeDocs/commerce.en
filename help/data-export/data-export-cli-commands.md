@@ -21,13 +21,15 @@ feature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
 topic_v2:
   - id: ebde5b41-29c9-4f5e-9ef6-1197e85409e3
     internal-label: Data management
 ---
 # Sync feeds using the Commerce CLI
 
-The `saas:resync` command in the `magento/saas-export` package lets you manage data synchronization for [!DNL Adobe Commerce] SaaS services.
+The `saas:resync` CLI command lets you manage data synchronization for [!DNL Adobe Commerce] SaaS services.
 
 >[!NOTE]
 >
@@ -47,7 +49,7 @@ Monitor sync operations in the `var/log/saas-export.log` file.
 >
 >Initial sync runs automatically when Live Search or Product Recommendations are enabled. Manual commands are not needed.
 >
->For [!DNL Adobe Commerce Optimizer Connector] deployments, the `aco:config:init` command schedules the initial full sync by invalidating all connector feed indexers. See [Enable the [!DNL Commerce Optimizer] integration](../aco-connector/get-started.md#enable-the-adobe-commerce-optimizer-integration) and [Manage synchronization to [!DNL Commerce Optimizer]](../aco-connector/data-sync-manage.md).
+>For [!DNL Adobe Commerce Optimizer Connector] deployments, the `aco:config:init` command schedules the initial full sync by invalidating all connector feed indexers. See [Enable the [!DNL Commerce Optimizer] integration](../aco-connector/get-started.md#enable-the-adobe-commerce-optimizer-integration) and [Manage synchronization to [!DNL Commerce Optimizer]](../aco-connector/data-sync-status.md).
 
 When you trigger a `saas:resync` from the command line, depending on your catalog size, it can take from a few minutes to a few hours for the data to update.
 
@@ -110,7 +112,7 @@ bin/magento saas:resync --feed products
 
 ## `--by-ids`
 
-Partially resync specific entities by their IDs. Supports `products`, `productAttributes`, `productOverrides`, `inventoryStockStatus`, `prices`, `variants`, and `categoryPermissions` feeds.
+Partially resync specific entities by their IDs. Supports `products`, `productAttributes`, `productOverrides`, `prices`, `variants`, and `categoryPermissions` feeds.
 
 By default, when you use the `--by-ids` option you specify values using product SKU values. To use product IDs instead, add the `--id-type=productId` option.
 
@@ -128,7 +130,7 @@ bin/magento saas:resync --feed products --by-ids='1,2,3' --id-type='productId'
 
 ## `--cleanup-feed`
 
-Clean up the feed indexer table before reindexing and sending data to SaaS. Only supported for `products`, `productAttributes`, `productOverrides`, `inventoryStockStatus`, `prices`, `variants`, and `categoryPermissions`.
+Clean up the feed indexer table before reindexing and sending data to SaaS. Only supported for `products`, `productAttributes`, `productOverrides`, `prices`, `variants`, and `categoryPermissions`.
 
 If used with the `--dry-run` option, the operation performs a dry-run resync operation for all items.
 
@@ -145,6 +147,12 @@ bin/magento saas:resync --feed products --cleanup-feed
 ## `--continue-resync`
 
 Resumes an interrupted resync operation. Only supported for `products`, `productAttributes`, and `productOverrides` feeds.
+
+The command has no checkpoint. It continues after the highest entity ID already present in the feed table, so it is reliable only in a limited case.
+
+>[!WARNING]
+>
+>This option is intended for the initial resync, when no entity updates happen in the background (for example, by cron jobs). An updated entity with a higher ID is added to the feed table, and the command skips all unsynchronized entities below that ID. In other cases, run a full resync again.
 
 **Example:**
 
@@ -182,6 +190,20 @@ By default, the feed submitted during a `resync --dry-run` operation includes on
 
 ```shell
 bin/magento saas:resync --feed products --dry-run --cleanup-feed
+```
+
+## `--force`
+
+Forces resync of feed items regardless of whether their data changed, without clearing feed export state.
+
+>[!NOTE]
+>
+>Requires version 103.4.30 or later of the [Data Export extension](manage-extension.md#update-a-module-to-a-specific-version).
+
+**Example:**
+
+```shell
+bin/magento saas:resync --feed products --force
 ```
 
 ## `--no-reindex`

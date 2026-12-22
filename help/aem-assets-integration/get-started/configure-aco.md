@@ -1,7 +1,23 @@
 ---
 title: Configure AEM Assets for Commerce Optimizer
 description: Learn how to configure AEM Assets Integration for [!DNL Adobe Commerce Optimizer].
+hide: true
 feature: CMS, Media, Configuration, Integration
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+feature_v2:
+  - id: ddbd0f6e-b569-5a04-8a70-55058777c373
+    internal-label: CMS
+  - id: 4ca54350-01cb-5b22-8966-5f2873dc6d90
+    internal-label: Media
+  - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
+    internal-label: Configuration
+  - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
+    internal-label: Integration
+role_v2:
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
 ---
 
 # Configure AEM Assets for [!DNL Adobe Commerce Optimizer]
@@ -79,7 +95,7 @@ To onboard AEM Assets Integration with [!DNL Commerce Optimizer], Adobe Support 
 * AEM Assets events (asset approved, updated, removed)
 * [!DNL Commerce Optimizer] catalog events (product created, updated)
 
-To initiate this process, [create a support ticket](https://experienceleague.adobe.com/en/docs/commerce-knowledge-base/kb/help-center-guide/magento-help-center-user-guide#submit-ticket) that includes the following information:
+To initiate this process, [create a support ticket](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#support-case) that includes the following information:
 
 * **[!DNL Adobe Commerce Optimizer] Tenant ID** (Instance ID) found in your [!DNL Commerce Optimizer] URL or Commerce Cloud Manager UI.
 * **AEM Program ID and Environment ID** that you set up when you [configured AEM Assets](#configure-aem-assets-first) for the integration.

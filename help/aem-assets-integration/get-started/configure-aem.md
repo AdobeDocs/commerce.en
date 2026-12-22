@@ -3,13 +3,19 @@ title: Configure the AEM Assets Project
 description: Learn how to sync assets between Adobe Commerce and AEM Assets by deploying the assets-commerce package and configuring Commerce metadata in your AEM project.
 feature: CMS, Media, Integration
 exl-id: a5d2cbab-5ea1-446b-8ab2-2c638128a40c
-TQID: https://experienceleague.adobe.com/QPlM-eeRjJ0gwmpGO4SSYR4PLtL97O-NeozWorDWtv0
+TQID: 'https://experienceleague.adobe.com/QPlM-eeRjJ0gwmpGO4SSYR4PLtL97O-NeozWorDWtv0'
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
 feature_v2:
   - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
     internal-label: Configuration
+  - id: ddbd0f6e-b569-5a04-8a70-55058777c373
+    internal-label: CMS
+  - id: 4ca54350-01cb-5b22-8966-5f2873dc6d90
+    internal-label: Media
+  - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
+    internal-label: Integration
 role_v2:
   - id: b69b2659-1057-424e-8fc5-ed9e016dc554
     internal-label: User
@@ -35,6 +41,10 @@ You have two options to configure the AEM Assets project:
 >
 >You can check the current AEM version from the top right menu: **[!UICONTROL Help]** > **[!UICONTROL About AEM]**.
 
+>[!IMPORTANT]
+>
+>Regardless of which option you use, [configure the metadata schema for asset approval](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/dynamic-media-open-apis/approve-assets#configuration) in the AEM Metadata Schema editor so you can approve Commerce assets.
+
 ## Enable the Commerce integration (self-service) {#enable-aem-commerce-self-service}
 
 [!BADGE Supported]{type=Informative tooltip="Supported"} AEM release `2026.5.26309` and later.
@@ -51,9 +61,13 @@ On supported AEM releases, you enable the Commerce integration from Cloud Manage
 
   Both your Commerce instance and AEM Assets authoring environment must be in the same IMS organization.
 
+>[!NOTE]
+>
+>AEM Assets Stage and Development environments require AEM Assets Ultimate. Review [Product Visuals limits](../../optimizer/boundaries-limits.md#product-visuals-limits) before planning these environments. This requirement applies to AEM Assets environments, not Commerce sandbox environments.
+
 ### Step 1: Create the program and environments
 
-Creating a program in Cloud Manager is a single wizard process — the program and its environments are configured across multiple steps and saved together at the end.
+Creating a program in Cloud Manager is a multi-step process — the program and its environments are configured across multiple steps and saved together.
 
 1. In Cloud Manager, select **[!UICONTROL Add Program]**.
 
@@ -63,7 +77,11 @@ Creating a program in Cloud Manager is a single wizard process — the program a
 
    ![Cloud Manager Solutions and Add-ons step with Dynamic Media selected](../assets/aem-cloud-manager-program-addons.png){width="600" zoomable="yes"}
 
-1. On the **[!UICONTROL Add Environment]** step, enter names for the **Production** and **Staging** environments, then select a region.
+1. On the **[!UICONTROL Add Environment]** step, enter the **Production** environment name, then select a region. If your entitlement includes a Stage environment, also enter the **Staging** environment name.
+
+   >[!IMPORTANT]
+   >
+   >[!BADGE SaaS only]{type=Positive url="https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions" tooltip="Applies to Adobe Commerce as a Cloud Service and Adobe Commerce Optimizer projects only (Adobe-managed SaaS infrastructure)."} When creating the AEM Assets environments for this integration, select a supported AEM deployment region geographically close to your Adobe Commerce as a Cloud Service cell.
 
    ![Cloud Manager Add environment dialog with Production and Stage details](../assets/aem-cloud-manager-add-environment.png){width="600" zoomable="yes"}
 
@@ -193,11 +211,13 @@ Once you submit the support ticket, Adobe enables Dynamic Media with OpenAPI cap
 
    * Product SKUs and the `Eligible for Commerce` fields are visible.
 
+   * The **[!UICONTROL Alt texts]** multifield is available with **[!UICONTROL Store View Code]** and **[!UICONTROL Alt Text]** inputs.
+
 ### Commerce tab is not visible in properties
 
-If the **Commerce** tab does not appear in properties, you must manually complete the following steps in the metadata schema editor:
+If the **Commerce** tab does not appear in properties, you must manually complete the following steps in the Metadata Schema Editor:
 
-1. Navigate to the metadata schema editor.
+1. Navigate to the Metadata Schema Editor.
 
 1. Select **Edit** to modify the default metadata schema form.
 
@@ -209,7 +229,9 @@ If the **Commerce** tab does not appear in properties, you must manually complet
 
 1. Drag and drop a **checkbox** component into the **Commerce** tab, and map it to the property `commerce:isCommerce`. Define **Yes** and **No** as the options.
 
-If you encounter any other issues, create a [support ticket](https://experienceleague.adobe.com/en/docs/commerce-knowledge-base/kb/help-center-guide/magento-help-center-user-guide#submit-ticket) or contact your AEM Assets Integration sales representative for help.
+1. Add the **[!UICONTROL Alt texts]** multifield to the **Commerce** tab. Configure its two index-aligned properties as `commerce:altTextStoreViews` and `commerce:altTextValues`.
+
+If you encounter any other issues, create a [support ticket](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#support-case) or contact your AEM Assets Integration sales representative for help.
 
 ## Configure a metadata profile (optional)
 
@@ -231,7 +253,7 @@ The Product Data UI component is added automatically based on the template.
 
    ![AEM Assets authoring](../assets/aem-assets-authoring.png){width="600" zoomable="yes"}
 
-1. Open the Administrator tools by selecting the hammer icon.
+1. Open the administration tools by selecting the hammer icon.
 
    ![AEM Author Admin manage metadata profiles](../assets/aem-manage-metadata-profiles.png){width="600" zoomable="yes"}
 
@@ -267,17 +289,17 @@ The Product Data UI component is added automatically based on the template.
      ./jcr:content/metadata/commerce:isCommerce
      ```
 
-1. Optional. To synchronize approved Commerce assets automatically as they are uploaded to the AEM Assets environment, set the default value for the _[!UICONTROL Review Status]_ field on the `Basic` tab to `approved`.
+1. Optional. To synchronize approved Commerce Assets automatically as they are uploaded to the AEM Assets environment, set the default value for the _[!UICONTROL Review Status]_ field on the `Basic` tab to `approved`.
 
 1. Save the update.
 
-### Apply the metadata profile to the Commerce assets source folder
+### Apply the metadata profile to the Commerce Assets source folder
 
    1. From the **[!UICONTROL Metadata Profiles]** page, select the Commerce integration profile.
 
    1. From the action menu, select **[!UICONTROL Apply Metadata Profiles to Folders]**.
 
-   1. Select the folder containing Commerce assets.
+   1. Select the folder containing Commerce Assets.
 
       Create a Commerce folder if it does not exist.
 

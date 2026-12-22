@@ -1,15 +1,21 @@
 ---
-title: "[!DNL Commerce Storefront Catalog Service Release Notes]"
+title: '[!DNL Commerce Storefront Catalog Service Release Notes]'
 description: The latest release information for [!DNL Catalog Service] for Adobe Commerce.
 feature: Services, Catalog Service, Release Notes
 exl-id: 74f2e46a-5592-4857-a6d7-b95b85d8b4cc
-TQID: https://experienceleague.adobe.com/-yxW4sTuk7LPjGy5YsQ65phtkBLiByg8SmBaQPHMevM
+TQID: 'https://experienceleague.adobe.com/-yxW4sTuk7LPjGy5YsQ65phtkBLiByg8SmBaQPHMevM'
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
     internal-label: Commerce
 feature_v2:
   - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
     internal-label: Configuration
+  - id: da76473c-f99b-5ad0-9b14-896aed473f8a
+    internal-label: Services
+  - id: 4273989f-0bf2-5361-a17a-6909488d18ab
+    internal-label: Catalog Service
+  - id: adedf70c-c1e1-5734-acdc-c5c43b114964
+    internal-label: Release Notes
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
@@ -52,7 +58,24 @@ Support is provided for the latest version. Release notes for older versions are
 
 ## Storefront Catalog Service
 
-## June 2026
+### December 2026
+
+**Release date**: December 22, 2026
+
+![New](../assets/new.svg) **New `dataType` field**—The Catalog Service GraphQL API now includes a `dataType` (`String`) field on the `ProductViewAttribute` type, so storefront consumers can identify an attribute's stored data type when rendering product attributes. The field returns `UNKNOWN_DATA_TYPE` when type metadata is missing or unknown, rather than inferring the type from the attribute value. For Adobe Commerce on cloud infrastructure (PaaS), the field is available, but data ingestion does not yet populate type metadata, so consumers should expect `UNKNOWN_DATA_TYPE`. Returning stored data types depends on data ingestion populating this metadata.<!--DATA-7208-->
+
+
+### August 2026
+
+**Release data**: August 24, 2026
+
+![New](../assets/new.svg) **Support for the `categoryTree` query on Adobe Commerce as a Cloud Service**—The `categoryTree` GraphQL query is now available for [!DNL Adobe Commerce as a Cloud Service], so storefronts can resolve categories by slug and render category trees. <!-- DATA-7299 -->
+
+**Release date**: August 7, 2026
+
+![Fix](../assets/fix.svg) Fixed an issue with the `products` GraphQL query where the `title` field for customizable options (`inputOptions` and `options`) incorrectly returned `null` instead of the option's own title when the option's `sku` field was empty or not indexed. <!--DATA-7304-->
+
+### July 2026
 
 **Release date**: July 1, 2026
 
@@ -106,7 +129,7 @@ This query is available only for customers using Adobe Commerce Optimizer Mercha
 **Release date**: December 11, 2025
 <!-- v1.46 -->
 
-![Fix](../assets/fix.svg) System-level and infrastructure improvements to enhance performance and stability. 
+![Fix](../assets/fix.svg) System-level and infrastructure improvements to enhance performance and stability.
 <!--DATA-6852, DATA-6864-->
 
 ### November 2025
@@ -332,7 +355,7 @@ Applies to:
 
 Major release: [composable catalog data model](https://developer.adobe.com/commerce/services/optimizer/) for headless storefronts, header management, and product data handling.
 
-![New](../assets/new.svg) **Composable Catalog Data Model (CCDM)**—Supports customers using the composable catalog for headless storefronts. New endpoints accept Catalog View and Policy IDs (backward compatible). Configurable product details and prices with built-in pagination.<!--DATA-6018, DATA-6288-->
+![New](../assets/new.svg) **composable catalog data model (CCDM)**—Supports customers using the composable catalog for headless storefronts. New endpoints accept Catalog View and Policy IDs (backward compatible). Configurable product details and prices with built-in pagination.<!--DATA-6018, DATA-6288-->
 
 ![New](../assets/new.svg) **Header Management**–`AC-Locale` renamed to `AC-Scope-Locale` for composable catalog API operations; header mapping and default values specified.<!--DATA-6303, DATA-6078-->
 
@@ -442,7 +465,7 @@ For details and examples, see [Catalog Service and API Mesh](mesh.md).
 
 [!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce versions 2.4.4 and newer
 
-![New](../assets/new.svg) The [[!DNL Data Management Dashboard]](https://experienceleague.adobe.com/docs/commerce-admin/systems/data-transfer/data-sync/data-dashboard.html) is now available for data streams (Product Recommendations, Live Search, Catalog Service). Requires `catalog-service` metapackage v3.1.0+.
+![New](../assets/new.svg) The [[!DNL Data Management Dashboard]](https://experienceleague.adobe.com/en/docs/commerce-admin/systems/data-transfer/data-sync/data-dashboard) is now available for data streams (Product Recommendations, Live Search, Catalog Service). Requires `catalog-service` metapackage v3.1.0+.
 
 **Release date**: February 13, 2024
 <!-- v1.16 -->
@@ -614,6 +637,16 @@ Updates to the Catalog Service PHP metapackage (`magento/catalog-service`).
 
 - For Adobe Commerce on cloud or on premises, Adobe recommends using Composer to upgrade the Catalog Service metapackage in your cloud environments the latest release.
 
+### v3.6.0 release
+
+**Release date**: August 31, 2026
+
+[!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce versions 2.4.4 and newer
+
+![New](../assets/new.svg) **Customizable options export**—Updated the Catalog Service metapackage dependencies to include the Customizable Options Data Exporter module (`magento/module-customizable-options-data-exporter`). This module exports a product's Adobe Commerce customizable options—both selectable options (drop-down, radio button, checkbox, multiple select) and shopper-input options (text field, text area, file, date, date and time, time)—so they propagate to the SaaS catalog consumed by Catalog Service. <!--DATA-7366-->
+
+![New](../assets/new.svg) Updated dependencies to maintain compatibility between the Catalog Service and your Commerce stack.
+
 ### v3.5.0 release
 
 **Release date**: July 10, 2026
@@ -687,9 +720,9 @@ Whenever you use Composer to upgrade the `magento/catalog-service`, the installe
 
   - [Catalog Service Guide](overview.md)
   - [Catalog Service GraphQL API Reference](https://developer.adobe.com/commerce/webapi/graphql/schema/catalog-service/)
-  - [Adobe Commerce Admin Guide](https://experienceleague.adobe.com/en/docs/commerce-admin/)
-  - [Adobe Commerce as a Cloud Service Guide](https://experienceleague.adobe.com/en/docs/commerce-cloud-service/)
-  - [Adobe Commerce on Cloud Guide](https://experienceleague.adobe.com/en/docs/commerce-cloud/)
+  - [Adobe Commerce Admin Guide](https://experienceleague.adobe.com/en/docs/commerce-admin/user-guides/home)
+  - [Adobe Commerce as a Cloud Service Guide](../cloud-service/overview.md)
+  - [Adobe Commerce on Cloud Guide](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/overview)
 
 - For projects using **Adobe Commerce Optimizer** or **Adobe Commerce Optimizer Connector**, see the following documentation:
 

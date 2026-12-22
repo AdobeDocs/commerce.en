@@ -2,456 +2,54 @@
 
 ## What's new
 
-This page contains the changes made in the last 60 days. We exclude all minor updates, such as copy editing, from this list.
+This page contains the changes made in the last 60 days. Minor updates, such as copy editing, are excluded from this list.
 
-### July 15, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Documented <a href="https://experienceleague.adobe.com/en/docs/commerce/aem-assets-integration/get-started/configure-aem#enable-aem-commerce-self-service">self-service onboarding</a> for the AEM Assets integration on AEM release <code>2026.5.26309</code> and later, added a new <a href="https://experienceleague.adobe.com/en/docs/commerce/aem-assets-integration/metadata">Commerce metadata in AEM Assets</a> topic, and added a guide to <a href="https://experienceleague.adobe.com/en/docs/commerce/aem-assets-integration/get-started/configure-storefront#connect-aem-assets-authoring">connect AEM Assets to your storefront</a> via Da.live.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/21d305eaa87cd70d82c530e4ee5a4ea34574d400">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### July 7, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Added Sandbox <a href="https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes">release notes</a> for Adobe Commerce as a Cloud Service.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/976a43b367be87363307dc27c55f98df18271eb1">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### July 6, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Removed the LLM Optimizer and Commerce integration documentation. The feature has been re-scoped and moved to the <a href="https://experienceleague.adobe.com/en/docs/commerce-admin/catalog/products/catalog-enrichment">Commerce Admin guide</a>.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/edab7c8b3c7965425c5d3008a537f7e4a1fc374b">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### June 23, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Updated catalog data sync verification guidance across Commerce service documentation. Service installation and configuration topics now use a consistent two-step workflow—confirm export on the <a href="https://experienceleague.adobe.com/en/docs/commerce-admin/systems/data-transfer/data-sync/data-feed-sync-status">Data Feed Sync Status page</a>, then confirm delivery on the <a href="https://experienceleague.adobe.com/en/docs/commerce-admin/systems/data-transfer/data-sync/data-dashboard">Data Management Dashboard</a>—with updated instructions in <a href="https://experienceleague.adobe.com/en/docs/commerce/catalog-service/get-started#monitor-and-troubleshoot-data-export">Catalog Service Get Started</a>, <a href="https://experienceleague.adobe.com/en/docs/commerce/live-search/install#monitor-sync-progress">Live Search Install</a>, <a href="https://experienceleague.adobe.com/en/docs/commerce/product-recommendations/getting-started/install-configure#monitor-and-troubleshoot-data-synchronization">Product Recommendations Install</a>, and <a href="https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/data-synchronization/data-sync-manage#verify-that-the-data-sync-is-working">Manage synchronization</a> in the <em>SaaS Data Export Guide</em>.</p>
-</td>
-      <td>
-        Feedback
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/82bdfd342d2d745721ed2b35f2dbfd8fa394ab5a">commit</a></td>
-    </tr>
-    <tr>
-      <td><p>Added a new <a href="https://experienceleague.adobe.com/en/docs/commerce/aco-optimizer-connector/reference/feed-table-reference">Adobe Commerce Optimizer Connector feed table schema reference</a> and updated <a href="https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/data-synchronization/sync-overview">SaaS Data Export synchronization</a>, <a href="https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/data-synchronization/data-sync-manage">manual sync management</a>, <a href="https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/reference/data-export-cli-commands">Commerce CLI resync commands</a>, and <a href="https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/reference/feed-table-reference">feed table schema</a> guidance.</p>
-</td>
-      <td>
-        Major update, new topic
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/601d02435f388096d59ce7f8e2a9e3e7c8bec65b">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### June 17, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Updated documentation for managing catalog data synchronization between Adobe Commerce and connected Commerce services.<br />- Added <a href="https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/data-synchronization/data-sync-manage">View and manage the synchronization process</a> topic to the <em>SaaS Data Export Guide</em> to monitor export status, confirm data delivery, and manually resync feeds for Commerce Services and Adobe Commerce Optimizer integrations.<br />- Added <a href="https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/troubleshooting/troubleshooting-scenarios">troubleshooting scenarios</a>, <a href="https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/reference/manage-extension">feed table schema reference</a>, and other troubleshooting and reference information to the <em>SaaS Data Export Guide</em> .<br />- Updated <a href="https://experienceleague.adobe.com/en/docs/commerce/aco-optimizer-connector/get-started">Get started with the Adobe Commerce Optimizer Connector</a> and added <a href="https://experienceleague.adobe.com/en/docs/commerce/aco-optimizer-connector/data-sync-manage">Manage synchronization to Commerce Optimizer</a>, <a href="https://experienceleague.adobe.com/en/docs/commerce/aco-optimizer-connector/troubleshooting/troubleshooting">Troubleshoot the Adobe Commerce Optimizer Connector</a>, <a href="https://experienceleague.adobe.com/en/docs/commerce/aco-optimizer-connector/reference/connector-reference">Connector modules and feed endpoints</a>, and instructions for estimating data volume and sync time to the <em>Adobe Commerce Optimizer Connector Guide</em>.</p>
-</td>
-      <td>
-        Major update, new topic
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/66d9db3ab63102a0fd639f274a4131bf69ac868a">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### June 16, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Added Sandbox <a href="https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes">release notes</a> for Adobe Commerce as a Cloud Service.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/0321b64a787b37a95af0568473bfcfc5e5d4189e">commit</a></td>
-    </tr>
-    <tr>
-      <td><p>Updated <a href="https://experienceleague.adobe.com/en/docs/commerce/payment-services/financial-reports/order-payment-status#asynchronous-monitoring-of-pending-capture-transactions">Order payment status report</a> to clarify that asynchronous monitoring of pending capture transactions is disabled by default, and to document the steps to enable it.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/7be26764bc3f3878c3c78a881ad8912038c7f07f">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### June 15, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Updated <a href="https://experienceleague.adobe.com/en/docs/commerce/payment-services/release-notes">Payment Services release notes</a> for v2.15.0 (Google Pay and Apple Pay express updates, Skip Review); aligned <a href="https://experienceleague.adobe.com/en/docs/commerce/payment-services/payments-checkout/payments-options">Payment options</a> and <a href="https://experienceleague.adobe.com/en/docs/commerce/payment-services/configure/configure-admin">Payment Services configuration</a> with the new behaviors.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/b0eb472bfcb3fb568d4e8a70e63356d60873b641">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### June 12, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Documented search match prioritization (exact/near phrase, same-field, cross-field) and ranking tradeoffs in <a href="https://experienceleague.adobe.com/en/docs/commerce/live-search/live-search-admin/search-relevance-matching">Search matching and ranking (Live Search)</a> and <a href="https://experienceleague.adobe.com/en/docs/commerce/optimizer/manage-results/search-relevance-matching">Search matching and ranking (Adobe Commerce Optimizer)</a>, with links from overview, indexing, best practices, and search performance topics.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/6f9744e6a0b3390b9e29a1d973fa44456db1612c">commit</a></td>
-    </tr>
-    <tr>
-      <td><p>Updated <a href="https://experienceleague.adobe.com/en/docs/commerce/aem-assets-integration/release-notes">AEM Assets Integration release notes</a> with v1.3.8.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/8937c04dcb4da5f19bce017ef0da8a48bd61c3a6">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### June 10, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Expanded the Adobe Commerce Optimizer Connector integration guide with new technical and operational topics:<br />- <a href="https://experienceleague.adobe.com/en/docs/commerce/aco-optimizer-connector/connector-sync-pipeline">Connector sync pipeline</a> — cron jobs, initialization, feed submission, and error handling<br />- <a href="https://experienceleague.adobe.com/en/docs/commerce/aco-optimizer-connector/headless-storefront">Headless storefront integration</a> — GraphQL <code>commerceOptimizer</code> query and bundle product encoding<br />- <a href="https://experienceleague.adobe.com/en/docs/commerce/aco-optimizer-connector/troubleshooting/troubleshooting">Troubleshooting</a> — credential, sync, and scope configuration issues<br />- <a href="https://experienceleague.adobe.com/en/docs/commerce/aco-optimizer-connector/reference/connector-reference">Connector reference</a> — modules, feed endpoints, batch limits, and config paths<br />- <a href="https://experienceleague.adobe.com/en/docs/commerce/aco-optimizer-connector/reference/field-mapping">Field mappings</a> — Commerce-to-Optimizer field mapping for all feeds</p>
-</td>
-      <td>
-        Major update, new topic
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/2973937a78f4ea425da7876ac006eb2023a35bb3">commit</a></td>
-    </tr>
-    <tr>
-      <td><p>Added a page on <a href="https://experienceleague.adobe.com/en/docs/commerce/cloud-service/overview">migration assessments</a> for users migrating to [!DNL Adobe Commerce as a Cloud Service].</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/8f260d114983890872281115f74b1f98b32e524d">commit</a></td>
-    </tr>
-    <tr>
-      <td><ul>
-  <li>Added a June 8, 2026 hosted service update for semantic search in the <a href="https://experienceleague.adobe.com/en/docs/commerce/live-search/release-notes#hosted-service-updates">Live Search release notes</a>, including default-on behavior for Adobe Commerce as a Cloud Service, manual enablement for PaaS, and English-catalog support.<br />- Added a June 2026 section to the <a href="https://experienceleague.adobe.com/en/docs/commerce/optimizer/release-notes#june-2026">Adobe Commerce Optimizer release notes</a> for semantic search and recommendation price filters (beta).</li>
-</ul>
-</td>
-      <td>
-        Major update, new topic
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/4c5b282a83b75c07d82dc34b5500916f22e08a44">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### June 9, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Documented dynamic and static <a href="https://experienceleague.adobe.com/en/docs/commerce/optimizer/merchandising/recommendations/filters#price">price filters</a> for [!DNL Adobe Commerce Optimizer] recommendations, including PDP-relative operators, offset semantics, and setup guidance for SKU-related recommendation types.</p>
-</td>
-      <td>
-        Feedback, major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/bccb739bbbfcc7e3bfa645c2a0245933014b934f">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### June 8, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Added a new reference page to provide more detailed information describing Adobe Commerce Optimizer <a href="https://experienceleague.adobe.com/en/docs/commerce/optimizer/setup/catalog-sources">catalog sources</a> and how they are created.</p>
-</td>
-      <td>
-        Feedback, new topic, technical
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/8b4d08af43cbff9aaf9fc8f417ddab12185f5565">commit</a></td>
-    </tr>
-    <tr>
-      <td><ul>
-  <li>Added <a href="https://experienceleague.adobe.com/en/docs/commerce/live-search/live-search-admin/semantic-search">Semantic search</a> for [!DNL Live Search] with enable steps, best practices, and English-catalog limitations.<br />- Added <a href="https://experienceleague.adobe.com/en/docs/commerce/optimizer/setup/semantic-search">Semantic search</a> for [!DNL Adobe Commerce Optimizer] and updated <a href="https://experienceleague.adobe.com/en/docs/commerce/optimizer/settings">Settings — Advanced search</a> with simplified enablement and optional tuning controls.</li>
-</ul>
-</td>
-      <td>
-        Major update, new topic
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/475c99e18380c961e400a75de1c06cd8cdb929d1">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### June 3, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Added Production <a href="https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes">release notes</a> for Adobe Commerce as a Cloud Service.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/8ec59cfc8c9d4d1e804adefe7f88806843e3caa3">commit</a></td>
-    </tr>
-    <tr>
-      <td><p>Added <a href="https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/data-synchronization/feed-lock-mechanism">Feed lock mechanism for SaaS Data Export</a> to explain how feed locks prevent concurrent sync conflicts and how to interpret normal skip messages included in the Commerce data export log (<code>commerce-data-export.log</code>).</p>
-</td>
-      <td>
-        New topic
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/cb045b490482649a65bac9d763062700a90e9ecd">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### June 2, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>The Commerce Admin adds an asset-centric <a href="https://experienceleague.adobe.com/en/docs/commerce/aem-assets-integration/get-started/sync-status">Sync Status</a> list to search, filter, and troubleshoot synchronized AEM Assets by asset attributes.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/a1cb3a063d9c4595220ca431356d34e6cbe8ea33">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### June 1, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Added Sandbox <a href="https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes">release notes</a> for Adobe Commerce as a Cloud Service.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/3e5f1a5366cb57cbdd1ed3f5721a82cd0c5c5271">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### May 28, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><ul>
-  <li>Improved <a href="https://experienceleague.adobe.com/en/docs/commerce/aem-assets-integration/get-started/configure-aco">Configure AEM Assets for Commerce Optimizer</a> onboarding so AEM Assets setup comes before tenant registration, with clearer guidance on dedicated catalog layers and layer-related limitations.<br />- Updated <a href="https://experienceleague.adobe.com/en/docs/commerce/aem-assets-integration/get-started/configure-aem">Configure the AEM Assets project</a> with reordered installation steps and Cloud Manager screenshots for repository access and pipeline deployment.<br />- Clarified IMS-based Program ID and Environment ID selection in <a href="https://experienceleague.adobe.com/en/docs/commerce/aem-assets-integration/get-started/setup-synchronization">Configure the integration</a>.</li>
-</ul>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/de94aaad29313b3e8254d11d8801ba0d7efff3dc">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### May 22, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>Added release notes for API updates to <a href="https://experienceleague.adobe.com/en/docs/commerce/optimizer/release-notes">Adobe Commerce Optimizer</a> and Commerce <a href="https://experienceleague.adobe.com/en/docs/commerce/optimizer/release-notes">Catalog Service</a> for the May 20, 2026 release which now enforces the documented the 100-SKU limit per request when retrieving product data.</p>
-</td>
-      <td>
-        Technical
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/342a3015f743e12b7089e4d430a517804a7cd40c">commit</a></td>
-    </tr>
-    <tr>
-      <td><p>Documented Intelligent ranking boost (configurable behavioral weight per rule, default 5.0) for [!DNL Live Search] in <a href="https://experienceleague.adobe.com/en/docs/commerce/live-search/live-search-admin/rules/rules-add#intelligent-ranking-boost">Add Rules</a> and <a href="https://experienceleague.adobe.com/en/docs/commerce/live-search/best-practice">Best practices</a>, with a cross-reference from <a href="https://experienceleague.adobe.com/en/docs/commerce/live-search/live-search-admin/category-merch">Category Merchandising</a>. Added the same guidance for [!DNL Adobe Commerce Optimizer] in <a href="https://experienceleague.adobe.com/en/docs/commerce/optimizer/merchandising/rules/add#intelligent-ranking-boost">Create and manage</a> and <a href="https://experienceleague.adobe.com/en/docs/commerce/optimizer/merchandising/rules/best-practice">Merchandising rules best practices</a>.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/40b4528d417a4df09ac9ae9fb0d97b0f678b55ac">commit</a></td>
-    </tr>
-  </tbody>
-</table>
-
-### May 19, 2026
-
-<table style="table-layout:auto;">
-  <thead>
-    <tr>
-      <th>Description</th>
-      <th>Type</th>
-      <th>Source</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><p>The AEM Assets integration guide describes how editors set <a href="https://experienceleague.adobe.com/en/docs/commerce/aem-assets-integration/get-started/configure-aem#localized-alt-text-in-aem-assets-metadata">alternative text</a> in the <a href="https://experienceleague.adobe.com/en/docs/commerce/aem-assets-integration/release-notes">AEM Assets integration v1.3.6 </a>.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/6d3dfbc59e72c00c3552af5805b57c69e60b38b4">commit</a></td>
-    </tr>
-    <tr>
-      <td><p>Added Sandbox <a href="https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes">release notes</a> for Adobe Commerce as a Cloud Service.</p>
-</td>
-      <td>
-        Major update
-      </td>
-      <td><a href="https://github.com/AdobeDocs/commerce.en/commit/14aa082c1f0f8ce4c51328eb8ee9f4af25adf859">commit</a></td>
-    </tr>
-  </tbody>
-</table>
+| Description | Type | Date/source |
+| --- | --- | --- |
+| Updated [Shopper MCP Server regional availability](https://experienceleague.adobe.com/en/docs/commerce/shopper-mcp/overview) with expanded region coverage for Adobe Commerce as a Cloud Service and Adobe Commerce Optimizer, and clarified payment-tool availability in India and Japan. | Major update | [December 18, 2026](https://github.com/AdobeDocs/commerce.en/commit/8be5db4b3c2455ae7bb186e9e83a2e6989d82998) |
+| Added Sandbox [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes) for Adobe Commerce as a Cloud Service. | Major update, release notes | [December 18, 2026](https://github.com/AdobeDocs/commerce.en/commit/03b3d6f4dc185482a65437f5078fc58d39373244) |
+| Added release notes for [SaaS Data Export Extension version 103.6.4](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/release-notes). | Release notes | [December 17, 2026](https://github.com/AdobeDocs/commerce.en/commit/8b4beba16184251337d789e60b7e933d12ab928b) |
+| Added instructions for [requesting a migration assessment](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/migration/migration-tools/assessment#request-a-migration-assessment). | Major update | [December 16, 2026](https://github.com/AdobeDocs/commerce.en/commit/61db28e1e19bd64a4061496b6be91d3f696d6a94) |
+| Added release notes for [SaaS Data Export Extension version 103.6.3](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/release-notes). | Release notes | [December 10, 2026](https://github.com/AdobeDocs/commerce.en/commit/9101b80cc6682915e61667dc4602f5dc3ac490e7) |
+| Updated the [Data Export log codes reference](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/troubleshooting/log-codes-reference) from the latest [source log-codes.md](https://github.com/magento/commerce-data-export/blob/main/dev/tests/log-codes.md). | Technical | [December 9, 2026](https://github.com/AdobeDocs/commerce.en/commit/9030e9d4f2be4246489824065a6c6dbfa0531529) |
+| Added release notes for [SaaS Data Export Extension version 103.6.2](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/release-notes). | Release notes | [December 8, 2026](https://github.com/AdobeDocs/commerce.en/commit/a3d0ae177889f670ae2d062661e76caf8d5c934a) |
+| Added Sandbox [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes) for Adobe Commerce as a Cloud Service. | Release notes | [December 8, 2026](https://github.com/AdobeDocs/commerce.en/commit/d33802754b9bc251d10e322bc06ab4b948a4c23c) |
+| Updated [Sync feeds using the Commerce CLI](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/reference/data-export-cli-commands#--continue-resync) to clarify that the `--continue-resync` option is reliable only for the initial resync when no background entity updates occur, and that you should run a full resync in other cases. | Feedback | [December 8, 2026](https://github.com/AdobeDocs/commerce.en/commit/31e1efa762dc083fd472dc8df0112daa494f5de8) |
+| Added Production [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes) for Adobe Commerce as a Cloud Service. | Major update, release notes | [December 8, 2026](https://github.com/AdobeDocs/commerce.en/commit/79b436d55a48884e5c94be317983519ef8c9511a) |
+| Added installation guides for the Payment Services compatibility modules for [Hyvä Themes](https://experienceleague.adobe.com/en/docs/commerce/payment-services/get-started/hyva-implementation/hyva-themes) and [Hyvä Checkout](https://experienceleague.adobe.com/en/docs/commerce/payment-services/get-started/hyva-implementation/hyva-checkout), including prerequisites, configuration, and limitations. | Major update, new topic | [December 8, 2026](https://github.com/AdobeDocs/commerce.en/commit/61c5faf508947ee8a9452c1060ab6f4e8d15d485) |
+| Improved navigation in the Live Search guide:<br/>- Added [Storefront events developer documentation](https://experienceleague.adobe.com/en/docs/commerce/live-search/developer-documentation) to explain the scope of the linked developer resources.<br/>- Renamed [Install or update Live Search](https://experienceleague.adobe.com/en/docs/commerce/live-search/install) to make existing update instructions easier to find. | Feedback, new topic | [December 8, 2026](https://github.com/AdobeDocs/commerce.en/commit/6e56c436c13802fc9bf9f41dc111d2780cd0aca4) |
+| Added release notes for [Adobe Commerce Optimizer Connector version 1.2.2](https://experienceleague.adobe.com/en/docs/commerce/aco-optimizer-connector/release-notes). | Release notes | [December 7, 2026](https://github.com/AdobeDocs/commerce.en/commit/7c2f9dd19b7dd7f565d149c975b15e8b32548016) |
+| Added a new [Roadmap](https://experienceleague.adobe.com/en/docs/commerce/user-guides/product-solutions) badge to identify documentation related to features that are still in development. | Major update | [December 7, 2026](https://github.com/AdobeDocs/commerce.en/commit/efefa15af1819d03fab424142ba1c1eaeda7d506) |
+| Added [Advanced Security: stop unwanted traffic before it reaches your store](https://experienceleague.adobe.com/en/docs/commerce/information-center/implementation-guides/advanced-security-overview), a business-level overview of what Advanced Security for Adobe Commerce on Cloud Infrastructure covers and how to configure it with Adobe Support. | New topic | [December 7, 2026](https://github.com/AdobeDocs/commerce.en/commit/023bb20c3a161d21b34fad07ebb0ba8798f66b90) |
+| Added Production [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes) for Adobe Commerce as a Cloud Service. | Major update, release notes | [December 3, 2026](https://github.com/AdobeDocs/commerce.en/commit/9f9423b409be5cfdfb874fb10af53075ba8d539a) |
+| Added a new guide about the [Adobe Commerce Shopper MCP Server](https://experienceleague.adobe.com/en/docs/commerce/shopper-mcp/overview) that includes prerequisites, connection setup, available tools, use cases, and troubleshooting information. | New topic, technical | [December 3, 2026](https://github.com/AdobeDocs/commerce.en/commit/9a872e7e131c8eb5e935d3cd5f145369e2d089a2) |
+| Added [Agentic commerce capabilities](https://experienceleague.adobe.com/en/docs/commerce/information-center/explore-platforms-and-services/agentic-commerce) to the Commerce Information Center, explaining how Commerce capabilities support AI product discovery, conversational shopping, and brand visibility. | New topic | [December 3, 2026](https://github.com/AdobeDocs/commerce.en/commit/f4c86277548aacc756dbdd274ddd48d99fea7c5c) |
+| Added the [Adobe Brand Visibility integration guide](https://experienceleague.adobe.com/en/docs/commerce/abv-integration/overview), which explains how to connect an [!DNL Adobe Commerce] on cloud infrastructure or on-premises catalog, an [!DNL Adobe Commerce as a Cloud Service] catalog, an [!DNL Adobe Commerce Optimizer] catalog, or a third-party catalog ingested into [!DNL Adobe Commerce Optimizer] to review catalog opportunities in [!DNL Adobe Brand Visibility] and deploy product catalog and product detail page enrichment for AI discovery. | New topic | [December 1, 2026](https://github.com/AdobeDocs/commerce.en/commit/17227300e6bae6d21fc3f16b9f7c5b51860063a2) |
+| Added [Product discovery on AI surfaces](https://experienceleague.adobe.com/en/docs/commerce/information-center/insights-and-guidance/product-discovery-ai-surfaces) with guidance on making product facts accessible to AI systems and aligning catalog content with shopper intent. | New topic | [December 1, 2026](https://github.com/AdobeDocs/commerce.en/commit/648228f2a530dc5fd9ea161f145381c5bd0efca4) |
+| Added [Merchandising API guidance](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/merchandising-services) with Get Started links for the REST and GraphQL APIs. | Feedback, technical | [November 25, 2026](https://github.com/AdobeDocs/commerce.en/commit/f35140dc239c7a8682e4aa6533fd952016371b6c) |
+| Added Sandbox [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes) for Adobe Commerce as a Cloud Service. | Release notes | [November 23, 2026](https://github.com/AdobeDocs/commerce.en/commit/6cc38f7099ab33ba06677e804dc42034995a8935) |
+| Updated the _Adobe Commerce as a Cloud Service Guide_ to notify customers that projects for customers that onboard after November 18, 2026 are now provisioned to use Merchandising Services with the composable catalog data model. | Technical | [November 23, 2026](https://github.com/AdobeDocs/commerce.en/commit/a3c7e121397281fae0b8e9fd05697d71243eeb9d) |
+| Added Production [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes) for Adobe Commerce as a Cloud Service. | Release notes | [November 20, 2026](https://github.com/AdobeDocs/commerce.en/commit/740feb6b01d0acc7c99fcbef5d91029d1a3cb15a) |
+| Updated the [AEM Assets integration setup guidance](https://experienceleague.adobe.com/en/docs/commerce/aem-assets-integration/get-started/setup-synchronization) with clearer configuration instructions, SKU matching guidance, and end-to-end verification steps. Clarified [Product Visuals entitlement boundaries](https://experienceleague.adobe.com/en/docs/commerce/optimizer/boundaries-limits#product-visuals-limits), including Author API access, API-driven metadata integrations, and the distinction between supported bulk operations and API-based automation. | Major update | [November 20, 2026](https://github.com/AdobeDocs/commerce.en/commit/5e9c42e5c93ac81604aa38bf3e55c5df729650a0) |
+| You can now [suppress storefront results for search queries](https://experienceleague.adobe.com/en/docs/commerce/optimizer/merchandising/rules/add) that match specified conditions without configuring product-level ranking actions. When a query matches, the storefront displays a search-results page with zero products. | Major update, technical | [November 18, 2026](https://github.com/AdobeDocs/commerce.en/commit/c3d0ecebd6c2bcad189435bcddb7765c487e39ab) |
+| Added a [Limits and boundaries](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/boundaries-limits) topic that lists the license limits and system boundaries for Adobe Commerce as a Cloud Service. | New topic | [November 18, 2026](https://github.com/AdobeDocs/commerce.en/commit/e0897ddc675f0281bec971e505585683b7ac7ed8) |
+| Added [role troubleshooting](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/user-management#troubleshooting-roles) information to help users with issues accessing the Admin in Adobe Commerce as a Cloud Service. | Feedback | [November 17, 2026](https://github.com/AdobeDocs/commerce.en/commit/b019c35fcb86c4c2b346c368234657981ae37a1e) |
+| Added release notes for [SaaS Data Export Extension version 103.6.1](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/release-notes). | Release notes | [November 16, 2026](https://github.com/AdobeDocs/commerce.en/commit/3e18a278391e4352c7482557fa76f8bb9b3451c7) |
+| Updated the [facet limits and boundaries](https://experienceleague.adobe.com/en/docs/commerce/optimizer/boundaries-limits) to reflect that the maximum configured facets can be increased through a support request. | Technical | [November 16, 2026](https://github.com/AdobeDocs/commerce.en/commit/d21c7401d0111c3e6b8dd1d65b26d4b480008011) |
+| Added the [Agentic commerce in 2027: five priorities for commerce leaders](https://experienceleague.adobe.com/en/docs/commerce/information-center/insights-and-guidance/five-priorities-commerce-leaders-2027) article to help commerce leaders prepare for AI-assisted shopping by focusing on product data readiness, discoverability, agent-ready commerce infrastructure, measurement, and experimentation. | New topic | [November 16, 2026](https://github.com/AdobeDocs/commerce.en/commit/b16b6868cabf8bfe6682c4e512c192713a408cfa) |
+| Added Sandbox [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes) for Adobe Commerce as a Cloud Service. | Release notes | [November 13, 2026](https://github.com/AdobeDocs/commerce.en/commit/c109643e7791468bfae958025144c968e8595f95) |
+| Updated the Adobe Commerce Optimizer documentation to cover Adobe Commerce as a Cloud Service with the composable catalog data model (CCDM), including instructions for opening each workspace from the Commerce Admin and from Optimizer Studio:<br/>- Updated [Settings](https://experienceleague.adobe.com/en/docs/commerce/optimizer/settings) with navigation for both products.<br/>- Updated [Data Sync](https://experienceleague.adobe.com/en/docs/commerce/optimizer/setup/data-sync) with navigation for both products.<br/>- Updated [Policies](https://experienceleague.adobe.com/en/docs/commerce/optimizer/setup/policies) with navigation for both products.<br/>- Updated [Restricted Access Keys](https://experienceleague.adobe.com/en/docs/commerce/optimizer/setup/restricted-access-keys) with navigation and steps for both products.<br/>- Updated [Events Overview](https://experienceleague.adobe.com/en/docs/commerce/optimizer/setup/events/overview) with navigation for both products.<br/>- Updated [Success metrics](https://experienceleague.adobe.com/en/docs/commerce/optimizer/manage-results/success-metrics) with navigation for both products.<br/>- Updated [Search Performance](https://experienceleague.adobe.com/en/docs/commerce/optimizer/manage-results/search-performance) with navigation for both products.<br/>- Updated [Opportunities](https://experienceleague.adobe.com/en/docs/commerce/optimizer/manage-results/opportunities) with navigation for both products. | Major update | [November 12, 2026](https://github.com/AdobeDocs/commerce.en/commit/4d359fed500408f4207581bcb2a9dfbc558f1c06) |
+| Added Production [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes) for Adobe Commerce as a Cloud Service. | Release notes | [November 11, 2026](https://github.com/AdobeDocs/commerce.en/commit/03d9f91906fd99c90437560a3f076feafc717eae) |
+| Added [Merchandising Services](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/merchandising-services), a guide to CCDM and its impact on catalog management, storefronts, and migration. | New topic | [November 11, 2026](https://github.com/AdobeDocs/commerce.en/commit/342e938a7f18e06a25f574a73edbe747822a8a14) |
+| Documented the new Reference Key field for product recommendations, which you can use instead of the recommendation ID to configure the storefront `product-recommendations` block:<br/>- Updated [Create and Manage Recommendations](https://experienceleague.adobe.com/en/docs/commerce/optimizer/merchandising/recommendations/create) with reference key creation, retrieval, and management steps.<br/>- Updated [Create New Recommendation](https://experienceleague.adobe.com/en/docs/commerce/product-recommendations/admin/create) with reference key creation and retrieval steps.<br/>- Updated [Edit Recommendation](https://experienceleague.adobe.com/en/docs/commerce/product-recommendations/admin/edit) with the editable Reference Key setting. | Major update | [November 6, 2026](https://github.com/AdobeDocs/commerce.en/commit/a69eec87f2386d06741f6cd865de0f37567b0b3b) |
+| Added Sandbox [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes) for Adobe Commerce as a Cloud Service. | Release notes | [November 5, 2026](https://github.com/AdobeDocs/commerce.en/commit/8da72aa99416dc0925c1a033859bc70cb30a2aa4) |
+| Added [Managed Operations](https://experienceleague.adobe.com/en/docs/commerce/information-center/explore-platforms-and-services/managed-operations), which describes a new, premium offering for Adobe Commerce as a Cloud Service that adds a named Customer Success Engineer and 24/7 monitoring. | New topic | [November 5, 2026](https://github.com/AdobeDocs/commerce.en/commit/489e7d71d58d1ad8d2a804bddddabdfebb746935) |
+| Added Sandbox [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes) for Adobe Commerce as a Cloud Service. | Release notes | [October 29, 2026](https://github.com/AdobeDocs/commerce.en/commit/88e85aa9c9456a52c9efb18505389fb99ef113c5) |
+| Added information about how to [request an increase](https://experienceleague.adobe.com/en/docs/commerce/live-search/boundaries-limits) of the supported [!DNL Live Search] facet limit from 100 up to 500 facets through Adobe Support. | Feedback, technical | [October 29, 2026](https://github.com/AdobeDocs/commerce.en/commit/bcb4f6eefcd1a2d11e01a3bef92b1a0fb878f091) |
+| Added release notes for [SaaS Data Export Extension 103.6.0](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/release-notes), which adds export support for review count (ac_review_count) and average rating (ac_rating_summary) to display review counts and star ratings in Commerce frontends. | Release notes | [October 28, 2026](https://github.com/AdobeDocs/commerce.en/commit/ce6eb687b61b03ae15856575a83a83a866eb090c) |
+| Added a [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes) section to explain the new Commerce Admin UI in Unified Shell. | Major update | [October 28, 2026](https://github.com/AdobeDocs/commerce.en/commit/deeb39e389025bc472e7a8e1502ad846b8844fa0) |
+| Added Production [release notes](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/release-notes) for Adobe Commerce as a Cloud Service. | Release notes | [October 28, 2026](https://github.com/AdobeDocs/commerce.en/commit/602e3adbbe2e238c46b249ec9dd057a46e2b6456) |
+| Updated the [Data Export log codes reference](https://experienceleague.adobe.com/en/docs/commerce/saas-data-export/logs-troubleshooting/log-codes-reference) from the latest [source log-codes.md](https://github.com/magento/commerce-data-export/blob/main/dev/tests/log-codes.md). | Technical | [October 26, 2026](https://github.com/AdobeDocs/commerce.en/commit/fd4ea4603999043844c786da3ab1e84fb8d4d4aa) |
+| <br/>Payment Services 2.17.0 documentation adds guidance for the optional [PayPal Express review page](https://experienceleague.adobe.com/en/docs/commerce/payment-services/payments-checkout/payments-options#paypal-express-review-page) and [overcapture](https://experienceleague.adobe.com/en/docs/commerce/payment-services/payments-checkout/manage/over-capture), including configuration, eligibility, and invoicing workflows. | Major update | [October 23, 2026](https://github.com/AdobeDocs/commerce.en/commit/d2bcc58f34af50f26d4a4f082e5b3fc30089ab58) |
+| Added the [Commerce Information Center](https://experienceleague.adobe.com/en/docs/commerce/information-center/overview), a new starting point for customers and partners to explore Adobe Commerce offerings, compare implementation architectures, and plan migrations and integrations. Includes role-based navigation and implementation guides for storefronts, payments, Commerce services, AEM Assets, Adobe Commerce Optimizer, sandbox environments, and Adobe Experience Platform, with links to detailed product documentation. | Major update, new topic | [October 21, 2026](https://github.com/AdobeDocs/commerce.en/commit/fcb3c575a9af82ee75408fba4b4fe7cee5dbffa4) |
+| Updated the [shared responsibility](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/security/shared-responsibility) table for Adobe Commerce as a Cloud Service to include Adobe Managed Services. | Major update | [October 21, 2026](https://github.com/AdobeDocs/commerce.en/commit/56bb1f5c9723842386af60afe5611c85213f4aeb) |

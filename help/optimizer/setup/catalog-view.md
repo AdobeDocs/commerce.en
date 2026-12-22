@@ -1,5 +1,5 @@
 ---
-title: Catalog view
+title: Catalog Views
 description: Learn what catalog views are and how to create them to organize your product catalog by business structure, policies, and pricing.
 autotag-review: '2026-06-17T15:08:59.000Z'
 role: Admin, Developer
@@ -29,39 +29,37 @@ topic_v2:
     internal-label: Optimization
   - id: e0eb8757-182f-49f3-94a4-1587d16f5094
     internal-label: Personalization
+nudge: true
+last-update: 2026-11-16
 ---
-# Catalog Views for Merchandising Services
+# Catalog views for Merchandising Services
 
-Catalog views are the foundation of [!DNL Adobe Commerce Optimizer] Merchandising Services, enabling you to organize your product catalog by business structure, policies, and pricing. This flexible data model supports multi-brand, multi-business unit, and multi-language scenarios while maintaining operational efficiency.
+{{$include /help/_includes/ccdm-shared/setup/catalog-view.md}}
 
-## What are Catalog Views?
+## Manage catalog views
 
-Catalog views define how your product catalog is organized and displayed. They act as filters that determine:
+Use these instructions to manage catalog views:
 
-- **Which products are visible** based on business structure (brands, regions, dealers)
-- **What pricing is shown** through linked price books
-- **How products are filtered** using policies (attributes like brand, model, category)
-- **What [catalog source](catalog-sources.md) is used** based on attributes like locale
-  
-Think of catalog views as different "lenses" through which customers see your catalog. For example:
+- [Create a catalog view](#create-a-catalog-view)—Set the name, catalog source, policies, and price book. Then [specify the catalog view for recommendations and product discovery rules](#specify-catalog-views-for-recommendations-and-product-discovery-rules), review [catalog layers](#catalog-layers) that override product attributes, or [make the catalog view private](#make-a-catalog-view-private).
+- [Edit a catalog view](#edit-a-catalog-view)—Update its sources, policies, price book, and protection settings.
+- [Delete a catalog view](#delete-a-catalog-view)—Remove a catalog view you no longer need.
+- [View catalog view details](#view-catalog-view-details)—Review a catalog view's configuration from the Catalog views table.
 
-- A dealer catalog view might show only products available to that specific dealer
-- A regional catalog view might show products and pricing specific to a geographic area
-- A brand catalog view might show only products from a particular brand
+### Create a catalog view
 
-## Create a catalog view
+Before creating a catalog view, prepare the following items as needed:
+
+- A [catalog source](catalog-sources.md)
+- [Policies](policies.md) that define product filters
+- [Catalog layers](catalog-layer.md) if you need to override product attributes
+- [Price books](pricebooks.md) for the pricing displayed in the view
+- [Restricted access keys](restricted-access-keys.md) if you want to create a private catalog view
+
+#### Configuration
 
 In this section, you create a catalog view, select a [policy](policies.md), and a [price book](pricebooks.md).
 
-Before creating a catalog view, ensure you have:
-
-- [Created policies](policies.md) to define product filters.
-
-- [Defined catalog layers](catalog-layer.md) to define variants of your products.
-
-- [Ingested price books](pricebooks.md) for pricing.
-
-1. From the left menu, go to _Store setup_ , and click **[!UICONTROL Catalog views]**.
+1. From the left menu, go to **[!UICONTROL Store setup]**, and click **[!UICONTROL Catalog views]**.
 
 1. Click **[!UICONTROL Create catalog view]**. ​
 
@@ -69,14 +67,21 @@ Before creating a catalog view, ensure you have:
 
     - **Name**—Enter the name of the catalog view, for example `Celport`. ​
     - **Catalog sources**—Select the [catalog source](catalog-sources.md), for example `en-US`.
-    - **Catalog layers**-Review ingested layers and priority.
+    - **Catalog layers**—Review ingested layers and priority.
     - **Policies**—Use the drop-down to select the relevant policies. For example, "Brand," "Model". ​Make sure you have already [created a policy](policies.md).
 
 1. Select the price book to link to the catalog view.
 
-    - **Use all available price books**-This option pulls pricing data from all available price books.
-    - **Allow selected price books only**-This option displays the **Add allowed price books** dialog where you can select which specific price book to use for the catalog view.
-    - **Disable pricing**-This option is not available at this time.
+    - **Use all available price books**—This option pulls pricing data from all available price books.
+    - **Allow selected price books only**—This option displays the **Add allowed price books** dialog. Use this dialog to select which specific price book to use for the catalog view.
+    - **Single price book only**—Select this option if only one price book applies. This option is required if you want to configure a private catalog view, which can reference only one price book. See [Price book restriction on private catalog views](private-catalog-view.md#price-book-restriction-on-private-catalog-views).
+    - **Disable pricing**—This option is not available at this time.
+
+   >[!NOTE]
+   >
+   >A price book ID controls which pricing is requested. It does not restrict access to the catalog view. To restrict access, enable Catalog Protection to create a [private catalog view](private-catalog-view.md).
+
+1. (Optional) Toggle **[!UICONTROL Catalog Protection]** to **[!UICONTROL Enabled]** to restrict this catalog view's data to clients with a valid signed token. See [Protect a catalog view](private-catalog-view.md#protect-a-catalog-view) for setup steps.
 
 1. Click **[!UICONTROL Add]** to create the catalog view with the linked price books and policies.
 
@@ -84,47 +89,44 @@ The Catalog views page updates to display the new catalog view.​
 
 After you complete these steps, the catalog view is now configured to display products and pricing based on your selected sources and policies.
 
-### Specify catalog views for recommendations and product discovery rules
+#### Specify catalog views for recommendations and product discovery rules
 
 You can specify a catalog view when you [create recommendation units](../merchandising/recommendations/create.md) or [merchandising rules](../merchandising/rules/add.md).
 
-## Catalog layers
+#### Catalog layers
 
-Catalog layers allow you to modify product data within a catalog view without changing the original source data. Layers apply changes to specific product attributes, such as name, description, images, links, and metadata, by creating a layer on top of your base catalog. Your original product data remains intact, allowing you to safely customize products and revert changes at any time.
+Catalog layers let you override selected product attributes without changing the source catalog data. Use layers to customize names, descriptions, images, links, or metadata for a catalog view.
 
-Common use cases for catalog layers include:
+See [Catalog layers](catalog-layer.md).
 
-- **SEO optimization**—Override product meta titles and descriptions based on AI recommendations from [Sites Optimizer](../manage-results/opportunities.md)
-- **Seasonal campaigns**—Temporarily update product names, descriptions, or images for promotions
-- **Regional customization**—Display different product information based on geographic location or language
-- **A/B testing**—Test different product presentations to optimize conversion rates
-- **Multi-brand management**—Customize product attributes for different brand catalog views
+#### Make a catalog view private
 
-To learn more about creating, managing, and prioritizing catalog layers, see [Catalog layers](catalog-layer.md).
+By default, a catalog view is public to client applications that can access the GraphQL Merchandising API. To restrict access, configure a private catalog view by enabling **[!UICONTROL Catalog Protection]**.
 
-## Manage catalog view
+To learn how to protect a catalog view and verify that access is enforced, see [Private catalog views](private-catalog-view.md).
 
-Follow these instructions to update or view the properties of existing catalog views.
+### Edit a catalog view
 
-### Edit catalog view
+1. In the **[!UICONTROL Catalog views]** workspace, locate the catalog view.
+1. To open the actions menu, select (**[!UICONTROL ...]**).
+1. Select **[!UICONTROL Edit]** to access the catalog view editor.
+1. Update the name, catalog sources, policies, price book information, and **[!UICONTROL Catalog Protection]** settings (including assigned restricted access keys) as needed.
+1. Click **[!UICONTROL Save]**.
 
-1. On the *Catalog views* workspace, find the catalog view in the grid that you want to edit and click **...** to open the actions menu.
-1. Click **Edit** to access the catalog view editor.
-1. Update the name, catalog sources, policies, and price book information as needed.
-1. Save the changes.
+### Delete a catalog view
 
-### Delete catalog view
+1. In the **[!UICONTROL Catalog views]** workspace, locate the catalog view.
+1. To open the actions menu, select (**[!UICONTROL ...]**).
+1. Select **[!UICONTROL Delete]**.
+1. Confirm the deletion.
 
-1. In the *Catalog views* workspace, find the catalog view in the grid that you want to edit and click **...** to open the actions menu.
-1. Click **Delete**.
+   When the confirmation dialog appears, click **[!UICONTROL Delete]**.
 
-    When the confirmation dialog appears, click **[!UICONTROL Delete]**.
+### View catalog view details
 
-### View details
+This option provides a quick way to see all the catalog view parameters, while staying on the **[!UICONTROL Catalog views]** table.
 
-This option provides a quick way to see all the catalog view parameters, while staying on the *Catalog views* table.
-
-On the *Catalog views* worksapce, find the catalog view in the grid that you want to edit and click the ![information icon](../assets/info-icon.png).
+In the **[!UICONTROL Catalog views]** workspace, select the ![information icon](/help/assets/ccdm-shared/recommendations/info-icon.png) for a catalog view to view its configuration details.
 
 ![Catalog view details](../assets/catalog-view-details.png)
 
@@ -138,76 +140,3 @@ From here you can see catalog view configuration details, such as:
 - Data Modified
 
 Some of these configuration settings are needed as you set up your storefront or use the data ingestion API.
-
-## Architecture overview
-
-Catalog views are part of the Merchandising Services framework that replaces the website, store, storeview framework used in Adobe Commerce foundations with a more flexible model:
-
-![[!DNL Merchandising Services] Architecture](../assets/merchandising-svcs-architecture.png)
-
-### How it works
-
-**1. Data Ingestion**
-Catalog data from PIM, ERP, and other systems is ingested into the Merchandising Services framework. Each SKU contains locale information and product attributes that map to catalog views, policies, and locales. For more information about data ingestion, see the [developer documentation](https://developer.adobe.com/commerce/services/optimizer/).
-
-**2. Unified Base Catalog**
-The ingested data creates a unified base catalog in the Catalog Service data pipeline. This single source eliminates data duplication across business units.
-
-**3. Catalog Views**
-Multiple catalog views represent different business units (for example, "Texas Retail," "Texas Retail Seasonal"). Locales, policies, and price books can be shared across catalog views for flexibility.
-
-**4. Multi-Channel Delivery**
-The filtered catalog data is delivered to various destinations including Edge Delivery Services storefronts, marketplaces, advertising platforms, and custom micro-storefronts. For more information about catalog data delivery, see the [developer documentation](https://developer.adobe.com/commerce/services/optimizer/).
-
-### Key components
-
-|Component|Purpose|Example|
-|---|---|---|
-|**Catalog view**|Business unit or distribution channel|Dealer network, Regional store|
-|**Policy**|Product filter based on attributes|Brand, Model, Category|
-|**Locale**|Language/region setting|en-US, fr-CA, es-MX|
-|**Price Book**|Pricing structure|Retail, Wholesale, Employee|
-
-### Data flow
-
-1. **Ingest** - Product data from PIM/ERP systems
-2. **Process** - Apply catalog views, policies, and pricing
-3. **Deliver** - Serve filtered catalog to storefronts, marketplaces, etc.
-
-## Key features
-
-|Feature|Benefit|
-|---|---|
-|**Single Base Catalog**|Eliminate data duplication across business units|
-|**Flexible Pricing**|Multiple price books per SKU for different customer segments|
-|**Scalable**|Manage 200M+ SKUs efficiently|
-|**Multi-Channel**|Serve catalogs to storefronts, marketplaces, and advertising platforms|
-|**Real-time Updates**|Quickly update catalog data for promotions and campaigns|
-
-## Use cases
-
-### Multi-brand conglomerate
-
-**Challenge**: Manage multiple brands, countries, and languages<br>
-**Solution**: Single catalog with catalog views for each brand/region combination
-
-### Automotive parts dealer
-
-**Challenge**: 3,000 dealers with same products but different pricing<br>
-**Solution**: One catalog with dealer-specific catalog views and price books
-
-### Multi-location retailer
-
-**Challenge**: Different pricing and inventory per location<br>
-**Solution**: Location-based catalog views with region-specific policies
-
->[!INFO]
->
->For detailed information about catalog data ingestion and delivery, see the [developer documentation](https://developer.adobe.com/commerce/services/optimizer/).
-
-## More like this
-
-- [Catalog sources](catalog-sources.md) - Define the authoritative scope of products, attributes, and categories for search, filter, and sort behavior
-- [Catalog layers](catalog-layer.md) - Learn how to modify product data without changing the original source
-- [Policies](policies.md) - Create policies to filter products in catalog views
-- [Price books](pricebooks.md) - Manage pricing structures for different customer segments

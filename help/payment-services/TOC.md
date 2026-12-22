@@ -20,10 +20,14 @@ nudge: true
   - [Install the [!DNL Payment Services] extension](install.md)
   - [Connect your instance](connect.md)
   - [Set up testing sandbox](sandbox.md)
+  - Hyvä implementation {#hyva-implementation}
+    - [Hyvä Themes](hyva-themes.md)
+    - [Hyvä Checkout](hyva-checkout.md)
   - [Enable for production](production.md)
 - Configure [!DNL Payment Services] {#configure}
   - [[!DNL Payment Services] Home](payments-home.md)
   - [[!DNL Payment Services] configuration](configure-admin.md)
+  - [Connect a different PayPal account for a website](connect-website-account.md)
   - [Command line configuration](configure-cli.md)
   - [Test and validate](test-validate.md)
 - Payments and checkout {#payments-checkout}
@@ -32,6 +36,7 @@ nudge: true
   - [Checkout in [!DNL Payment Services]](checkout.md)
   - Manage payments {#manage}
     - [Line items for [!DNL Payment Services]](line-items.md)
+    - [Overcapture](over-capture.md)
     - [Refunds](refunds.md)
     - [Voids](voids.md)
   - [Create an order in the Admin](create-order.md)
@@ -45,4 +50,4 @@ nudge: true
 - Security and compliance {#security-compliance}
   - [Security](security.md)
   - [Signifyd fraud protection](fraud-protection.md)
-- [Return to Commerce Services Home](https://experienceleague.adobe.com/docs/commerce-merchant-services/user-guides/home.html)
+- [Return to Commerce Services Home](https://experienceleague.adobe.com/en/docs/commerce/user-guides/home)

@@ -1,10 +1,32 @@
 ---
-title: "[!DNL Payment Services] Release Notes"
+title: '[!DNL Payment Services] Release Notes'
 description: Review the release notes for information about all [!DNL Payment Services] releases.
 role: Admin, User
 level: Intermediate
 exl-id: 104aa2c7-7735-4ac2-8ed1-a03cd9911273
 feature: Payments, Release Notes
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+  - id: de2e2e68-c5d7-4efe-be7b-27528698f06b
+    internal-label: Commerce as a Cloud Service
+  - id: cdf0c6dd-1717-4e20-9530-a24eee57088b
+    internal-label: Commerce on Cloud
+  - id: b974b164-8a4e-43b8-a9e2-8e67ec131677
+    internal-label: Commerce on Prem
+feature_v2:
+  - id: 3dcbfa9e-51f8-569c-a0e4-7f59098f730f
+    internal-label: Payments
+  - id: adedf70c-c1e1-5734-acdc-c5c43b114964
+    internal-label: Release Notes
+role_v2:
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: b69b2659-1057-424e-8fc5-ed9e016dc554
+    internal-label: User
+level_v2:
+  - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
+    internal-label: Intermediate
 ---
 
 # Release Notes
@@ -111,11 +133,53 @@ _June 28, 2021_
 >
 > Releases occur frequently to deliver new features and fixes as needed. The release schedule is not fixed.
 
+## v2.17.1
+
+_November 16, 2026_
+
+[!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce versions 2.4.6 and newer
+
+![Fixed issue](../assets/fix.svg)<!-- PAY-7254 --> Fixed an issue where the terms and conditions checkbox was cleared after PayPal payment approval, preventing shoppers from completing checkout.
+
+## v2.17.0
+
+_October 22, 2026_
+
+[!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce versions 2.4.6 and newer
+
+![New](../assets/new.svg)<!-- PAY-6722 --> Now, merchants can configure an optional review page for PayPal Express checkout so shoppers can review final total quantities and applicable terms and conditions before placing an order. See [PayPal Express review page](payments-options.md#paypal-express-review-page) for more information.
+
+![New](../assets/new.svg)<!-- PAY-6668 --> Eligible merchants with a PayPal overcapture agreement can now capture more than the originally authorized amount when invoicing an order, within PayPal's approved limit. See [Overcapture](over-capture.md) for requirements and configuration.
+
+![Fixed issue](../assets/fix.svg)<!-- PAY-7062 --> Fixed an issue where the [!DNL Google Pay] **[!UICONTROL Button Type]** setting did not change the button label when displaying the Google Pay button on the checkout page.
+
+![Fixed issue](../assets/fix.svg)<!-- PAY-7063 --> Fixed an issue that prevented shoppers from completing PayPal, Pay Later, or Venmo express checkout after closing and reopening the payment window.
+
+![Fixed issue](../assets/fix.svg)<!-- PAY-6952 --> Fixed a shipping-tax amount mismatch that could prevent PayPal express checkout from completing when shoppers selected a paid shipping option.
+
+![Fixed issue](../assets/fix.svg)<!-- PAY-6939 --> Added support for [3D Secure authentication challenges](security.md#3ds) when shoppers pay with a saved credit card.
+
+## v2.16.1
+
+_August 10, 2026_
+
+[!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce versions 2.4.6 and newer
+
+![Fixed issue](../assets/fix.svg)<!-- PAY-6769 --> Corrected an intermittent issue on EDS storefronts that use PayPal smart buttons and that caused some payment methods to be unavailable on the checkout page.
+
+## v2.16.0
+
+_July 27, 2026_
+
+[!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce versions 2.4.6 and newer
+
+![New issue](../assets/new.svg)<!-- Issue PAY-6510 --> Merchants can now self-service the onboarding of a different PayPal account at the website scope directly from the [!DNL Commerce Admin]. [!DNL Payment Services] Home now includes a **[!UICONTROL Connect a different PayPal account for a website]** button that redirects to the Admin configuration page for payment methods. See [Connect a different PayPal account for a website](connect-website-account.md) for more information.
+
 ## v2.15.0
 
 _June 15, 2026_
 
-[!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce versions 2.4.4 and newer
+[!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce versions 2.4.6 and newer
 
 ![New](../assets/new.svg)<!-- PAY-6564 --> Now, [!DNL Google Pay] express checkout can show shipping methods in the Google Pay sheet using client-side shipping callbacks, so shoppers select shipping before they confirm payment. Merchants can show or hide a separate Google Pay review step using **[!UICONTROL Skip Review]** in [Google Pay configuration](configure-admin.md#google-pay). When the review step is skipped, shipping options stay in the sheet when the wallet address or shipping method changes.
 
@@ -211,7 +275,7 @@ _September 18, 2025_
 
 [!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce versions 2.4.4 and newer
 
-![Fixed issue](../assets/fix.svg)<!-- PAY-6164 --> Now, [!DNL Payment Services] uses base currency for the available shipping methods in the [PayPal server-side shipping callback (SSSC)](https://developer.paypal.com/docs/multiparty/checkout/standard/customize/shipping-module/).
+![Fixed issue](../assets/fix.svg)<!-- PAY-6164 --> Now, [!DNL Payment Services] uses base currency for the available shipping methods in the [PayPal server-side shipping callback (SSSC)](https://developer.paypal.com/platforms/checkout/standard/customize/shipping-module).
 
 ![Fixed issue](../assets/fix.svg)<!-- PAY-6267 --> The **Ship To** block is hidden on the checkout page when **In-Store Pickup (ISPU)** is selected.
 
@@ -308,7 +372,7 @@ _December 13, 2024_
 
 ![New](../assets/fix.svg)<!-- PAY-5789 --> [!DNL Payment Services] now supports [3D Secure authentication with Google Pay](security.md#3ds), enhancing security for merchants and customers during payment transactions.
 
-![Fix](../assets/fix.svg)<!-- PAY-5703 --> [!DNL Payment Services] adds the ability for [customers to save cards directly in their **My Account**](vaulting.md#vaulting-without-purchase), improving convenience and simplifying future checkouts. `Vault without purchase functionality might not be 100% compatible with Adobe Commerce 2.4.4 due to a known issue with` [`GraphQL authorization mechanisms`](https://developer.adobe.com/commerce/webapi/graphql/usage/authorization-tokens/).
+![Fix](../assets/fix.svg)<!-- PAY-5703 --> [!DNL Payment Services] adds the ability for [customers to save cards directly in their **My Account**](vaulting.md#vaulting-without-purchase), improving convenience and simplifying future checkouts. `Vault without purchase functionality might not be 100% compatible with Adobe Commerce 2.4.4 due to a known issue with` [`GraphQL authorization mechanisms`](https://developer.adobe.com/commerce/webapi/graphql/usage/authorization-tokens).
 
 ![Fix](../assets/fix.svg)<!-- PAY-5762 --> Fixed an issue where coupon codes were not applied on the order review page when the order was initiated from the product detail page (PDP).
 
@@ -384,7 +448,7 @@ _June 4, 2024_
 
 ![New](../assets/new.svg)<!-- PAY-4877 --> Now, [!DNL Payment Services] supports [L2/L3 pricing capabilities](levels-card-payment-transactions.md#level-2-and-level-3). This feature is only available for [!DNL Payment Services] customers with IC++ pricing enabled. If you want to use L2/L3 processing data for [!DNL Payment Services], contact your [!DNL Payment Services] account manager.
 
-![Fix](../assets/fix.svg)<!-- PAY-5455 -->[!DNL Payment Services] allows you to enable Apple Pay directly from the extension without downloading and hosting the [domain association file](https://developer.paypal.com/docs/checkout/apm/apple-pay/#register-your-live-domain).
+![Fix](../assets/fix.svg)<!-- PAY-5455 -->[!DNL Payment Services] allows you to enable Apple Pay directly from the extension without downloading and hosting the [domain association file](https://developer.paypal.com/v5/apple-pay/integrate#register-your-live-domain-on-paypal).
 
 ## v2.5.0
 
@@ -428,7 +492,7 @@ _March 20, 2024_
 
 ![New](../assets/new.svg)<!-- PAY-4868 --> Merchants can successfully [configure Google Pay throughout the purchase experience](payments-options.md), similar to other payment buttons in [!DNL Payment Services] through the Admin.
 
-![New](../assets/new.svg)<!-- PAY-4381 --> [Payment Services supports Google Pay through GraphQL](https://developer.adobe.com/commerce/webapi/graphql/payment-services/) allowing merchants to have a headless Commerce experience with the Google Pay payment method.
+![New](../assets/new.svg)<!-- PAY-4381 --> [Payment Services supports Google Pay through GraphQL](https://developer.adobe.com/commerce/webapi/graphql/payment-services-extension/) allowing merchants to have a headless Commerce experience with the Google Pay payment method.
 
 ![New](../assets/new.svg)<!-- PAY-4878 --> Now, the [!DNL Payment Services] basic checkout feature is bundled for Adobe Commerce and Magento Open Source merchants.[!DNL Payment Services] can now support merchants with businesses in any of 200 geographies worldwide.[!DNL Payment Services] basic checkout provides debit/credit, PayPal, Venmo (where available), and PayLater (where available) options in a self-service onboarding.
 
@@ -472,7 +536,7 @@ _December 7, 2023_
 
 - the customer order page on the storefront
 - the order confirmation email sent to the shopper
-- from the [order details view](https://experienceleague.adobe.com/docs/commerce-admin/stores-sales/order-management/orders/order-processing.html#view-an-order) in the Commerce Admin.
+- from the [order details view](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/orders/order-processing#view-an-order) in the Commerce Admin.
 
 ## v2.3.0
 
@@ -480,7 +544,7 @@ _December 1, 2023_
 
 [!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce versions 2.4.4 and newer
 
-![New](../assets/new.svg)<!-- PAY-4381 --> [Payment Services now supports GraphQL integration](https://developer.adobe.com/commerce/webapi/graphql/payment-services/). With GraphQL support for PayPal payment buttons, hosted fields, and Apple Pay,[!DNL Payment Services] now supports a headless Commerce setup.
+![New](../assets/new.svg)<!-- PAY-4381 --> [Payment Services now supports GraphQL integration](https://developer.adobe.com/commerce/webapi/graphql/payment-services-extension/). With GraphQL support for PayPal payment buttons, hosted fields, and Apple Pay,[!DNL Payment Services] now supports a headless Commerce setup.
 
 ## v2.2.1
 
@@ -488,7 +552,7 @@ _September 27, 2023_
 
 [!BADGE Supported]{type=Informative tooltip="Supported"} Adobe Commerce versions 2.4.4 and newer
 
-![Fixed issue](../assets/fix.svg)<!-- Issue PAY-4870 --> Fixed an issue that incorrectly populated the new header attribute correctly in Storefront when sending the extension version with the latest release. Previously, with the `1.3.0` release of the Commerce Services connector, you could not extend the `User-Agent header` from the [!DNL Payment Services] extension.
+<!-- Issue PAY-4870 --> Fixed an issue that incorrectly populated the new header attribute correctly in Storefront when sending the extension version with the latest release. Previously, with the `1.3.0` release of the Commerce Services connector, you could not extend the `User-Agent header` from the [!DNL Payment Services] extension.
 
 ## v2.2.0
 
@@ -596,7 +660,7 @@ _November 18, 2022_
 
 ![New](../assets/new.svg)<!-- Issue PAY-3880 --> A shopper can now [vault (save) their credit card information during checkout](vaulting.md) to use in a later purchase for the same or another store within the same merchant account.
 
-![New](../assets/new.svg)<!-- Issue PAY-3950 --> Merchants can now enable the [Instant Purchase Commerce feature](https://experienceleague.adobe.com/docs/commerce-admin/stores-sales/point-of-purchase/checkout-instant-purchase.html) for their stores so that shoppers can (use [vaulted credit card information](vaulting.md)) to expedite checkout.
+![New](../assets/new.svg)<!-- Issue PAY-3950 --> Merchants can now enable the [Instant Purchase Commerce feature](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/point-of-purchase/checkout-instant-purchase) for their stores so that shoppers can (use [vaulted credit card information](vaulting.md)) to expedite checkout.
 
 ## v1.4.1
 
@@ -654,7 +718,7 @@ _June 29, 2022_
 
 ![Fixed issue](../assets/fix.svg)<!-- Issue PAY-3338 PAY-2502 --> When Commerce Services credentials are invalid,[!DNL Payment Services] now alerts you by displaying a credentials error from the [!DNL Payment Services] Home in the Admin.
 
-![Known issue](../assets/bug.svg)<!-- Issue PAY-0 --> [!DNL Payment Services] is incompatible with `commerce-data-export` v101.20 and higher, which renders it incompatible with the [[!DNL Channel manager] extension](https://experienceleague.adobe.com/docs/commerce-channels/channel-manager/guide-overview.html).
+![Known issue](../assets/bug.svg)<!-- Issue PAY-0 --> [!DNL Payment Services] is incompatible with `commerce-data-export` v101.20 and higher, which renders it incompatible with the [[!DNL Channel manager] extension](https://experienceleague.adobe.com/en/docs/discontinued/using/commerce-channels) (discontinued).
 
 ## v1.1.0
 
@@ -682,7 +746,7 @@ _March 31, 2022_
 
 ![Fixed issue](../assets/fix.svg)<!-- Issue PAY-2561 --> Previously removed products do not appear in the cart on the _Review Order_ page.
 
-![Known issue](../assets/bug.svg)<!-- Issue PAY-2842 --> Test credit card transactions [may fail with PayPal](https://experienceleague.adobe.com/docs/commerce-knowledge-base/kb/troubleshooting/payments/payservices-cc-sandbox-failure.html) when processing payments in a sandbox environment.
+![Known issue](../assets/bug.svg)<!-- Issue PAY-2842 --> Test credit card transactions [may fail with PayPal](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-26825) when processing payments in a sandbox environment.
 
 ## v1.0.0
 
@@ -706,9 +770,8 @@ _November 29, 2021_
 
 ![New](../assets/new.svg)<!-- Issue PAY-1443 --> You can easily [customize the look and feel](payments-options.md) of PayPal payment buttons and credit card fields for the [!DNL Payment Services] extension.
 
-![Known issue](../assets/bug.svg)<!-- Issue PAY-2473 --> Using [incorrect Composer keys](https://experienceleague.adobe.com/docs/commerce-knowledge-base/kb/troubleshooting/payments/payservices-install.html) during installation of the extension prevents the user from [authenticating](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/prerequisites/authentication-keys) with the correct `MAGEID`.
+![Known issue](../assets/bug.svg)<!-- Issue PAY-2473 --> Using [incorrect Composer keys](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-26826) during installation of the extension prevents the user from [authenticating](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/prerequisites/authentication-keys) with the correct `MAGEID`.
 
-![Known issue](../assets/bug.svg)<!-- Issue PAY-2474 --> [!DNL Payment Services] reports [may not synchronize immediately](https://experienceleague.adobe.com/docs/commerce-knowledge-base/kb/troubleshooting/payments/payservices-report-info-delayed.html).
+![Known issue](../assets/bug.svg)<!-- Issue PAY-2474 --> [!DNL Payment Services] reports [may not synchronize immediately](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-26837).
 
-![Known issue](../assets/bug.svg)<!-- Issue PAY-2475 --> Your [PayPal sandbox account](https://experienceleague.adobe.com/docs/commerce-knowledge-base/kb/troubleshooting/payments/payservices-paypal-acct.html) for [!DNL Payment Services] cannot be verified  if you create that account during onboarding.
-
+![Known issue](../assets/bug.svg)<!-- Issue PAY-2475 --> Your [PayPal sandbox account](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-26836) for [!DNL Payment Services] cannot be verified  if you create that account during onboarding.

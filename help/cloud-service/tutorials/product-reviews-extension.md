@@ -26,6 +26,8 @@ feature_v2:
     internal-label: Configuration
   - id: e8818fe6-9c8b-4bc0-9ef8-377a10b7bc75
     internal-label: Architecture
+  - id: 5a951749-fac9-5bc7-9a98-ebe4ff066437
+    internal-label: Cloud
 subfeature_v2:
   - id: a743e5dc-8f37-4b5d-a848-03c32ca30598
     internal-label: App Builder
@@ -83,7 +85,7 @@ If any of the preceding commands do not return the expected results, see the [pr
 Additionally, verify the following:
 
 - You have an [!DNL Adobe Commerce as a Cloud Service] instance with product data. See [Commerce Cloud Service instances](https://experienceleague.adobe.com/en/docs/commerce/cloud-service/overview){target="_blank"}.
-- You have a storefront project connected to your [!DNL Commerce] instance. If you do not have one, follow the steps in [Create a storefront](https://experienceleague.adobe.com/developer/commerce/storefront/get-started/create-storefront/){target="_blank"}.
+- You have a storefront project connected to your [!DNL Commerce] instance. If you do not have one, follow the steps in [Create a storefront](https://experienceleague.adobe.com/en/tools/commerce-storefront/get-started/create-storefront/){target="_blank"}.
 - The `aem` CLI is installed:
 
   ```bash

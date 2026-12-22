@@ -17,6 +17,11 @@ feature_v2:
     internal-label: Storefront
   - id: c32adafa-ed01-4b31-997e-2413013911b0
     internal-label: Integrations
+  - id: cc04bd17-78d5-5120-8c3d-1b8a57e49280
+    internal-label: Integration
+subfeature_v2:
+  - id: e396cff5-f586-484c-89f0-7f1da3308f92
+    internal-label: GraphQL
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
@@ -69,6 +74,10 @@ How `priceBookId` is resolved:
 | Logged-in customer    | `websiteCode::sha1(customerGroupId)`                                |
 
 The `Store` request header determines the website scope and therefore the `websiteCode` component. The `sha1(customerGroupId)` component matches the price book ID formula used during data sync. See [Price books](reference/field-mapping.md#price-books).
+
+>[!NOTE]
+>
+>If the target catalog view has [!UICONTROL Catalog Protection] enabled, include a signed `AC-Catalog-View-Access-Token` header alongside `AC-View-ID` and `AC-Price-Book-ID` in Merchandising API requests, or the request is denied. See [Private catalog views](../optimizer/setup/private-catalog-view.md).
 
 ## Bundle products: add-to-cart format {#bundle-products-add-to-cart-format}
 

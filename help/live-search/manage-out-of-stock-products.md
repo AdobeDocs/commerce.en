@@ -1,9 +1,28 @@
 ---
 title: Manage Out-of-Stock Products in [!DNL Live Search]
-description: 'Learn how to manage out-of-stock products in [!DNL Live Search] for Adobe Commerce. Configure inventory display, the inStock filter, and GraphQL API filtering.'
+description: Learn how to manage out-of-stock products in [!DNL Live Search] for Adobe Commerce. Configure inventory display, the inStock filter, and GraphQL API filtering.
 feature: Services, Search
 role: Admin, Developer
 level: Intermediate
+product_v2:
+  - id: eadea719-cf89-469b-a6fd-a236a7138047
+    internal-label: Commerce
+feature_v2:
+  - id: da76473c-f99b-5ad0-9b14-896aed473f8a
+    internal-label: Services
+  - id: dac87252-6066-4d6e-a9d2-f6d84c323de7
+    internal-label: Configuration
+subfeature_v2:
+  - id: a1d22079-48b9-5e69-9ee6-eb236068ef34
+    internal-label: Search
+role_v2:
+  - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
+    internal-label: Admin
+  - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
+    internal-label: Developer
+level_v2:
+  - id: b5a62a22-46f7-4f0d-b151-3fc640bef588
+    internal-label: Intermediate
 ---
 # Manage out-of-stock products
 
@@ -17,17 +36,23 @@ The Adobe Commerce stock attribute `quantity_and_stock_status` is not supported 
 
 Use one of the following approaches to hide out-of-stock products.
 
-### Commerce configuration
+### Commerce configuration {#commerce-configuration}
 
-1.From the *Admin*, go to **[!UICONTROL Stores]** > _[!UICONTROL Settings]_ > **[!UICONTROL Configuration]** > **[!UICONTROL Catalog]** > **[!UICONTROL Inventory]**.
+Use the inventory configuration to hide out-of-stock products from storefront queries that go through the PLP widget.
 
-1.Set **[!UICONTROL Display Out of Stock Products]** to **[!UICONTROL No]**.
+>[!IMPORTANT]
+>
+>The **[!UICONTROL Display Out of Stock Products]** setting is available only in [!DNL Adobe Commerce] on cloud infrastructure and on-premises. It is not available in the [!DNL Adobe Commerce as a Cloud Service] Admin. For [!DNL Adobe Commerce as a Cloud Service], use the [API filter](#api-filter) instead.
+
+1. From the *Admin*, go to **[!UICONTROL Stores]** > _[!UICONTROL Settings]_ > **[!UICONTROL Configuration]** > **[!UICONTROL Catalog]** > **[!UICONTROL Inventory]**.
+
+1. Set **[!UICONTROL Display Out of Stock Products]** to **[!UICONTROL No]**.
 
 1. Click **[!UICONTROL Save Config]**.
 
-When **[!UICONTROL Display Out of Stock Products]** is set to `No`, [!DNL Live Search] adds `inStock = 'no` to storefront queries through the PLP widget, so out-of-stock products are not returned.
+When **[!UICONTROL Display Out of Stock Products]** is set to `No`, [!DNL Live Search] adds an `inStock` = `true` filter to storefront queries through the PLP widget, so out-of-stock products are not returned.
 
-### API filter
+### API filter {#api-filter}
 
 When you call the [!DNL Live Search] API directly (GraphQL or REST), filter out-of-stock products explicitly, for example:
 
@@ -58,7 +83,7 @@ Use this approach when you do not route the request through the [Live Search PLP
 To keep out-of-stock products in the result set but always after in-stock products when sorting by relevance, Adobe can enable an internal feature flag for your environment.
 
 - This feature flag is not exposed in the [!DNL Live Search] Admin UI.
-- To request it, [contact Adobe Support](https://experienceleague.adobe.com/en/docs/commerce-knowledge-base/kb/help-center-guide/magento-help-center-user-guide){target="_blank"} and reference the feature to move out-of-stock products to the end of search results.
+- To request it, [contact Adobe Support](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide){target="_blank"} and reference the feature to move out-of-stock products to the end of search results.
 
 >[!NOTE]
 >
