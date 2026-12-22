@@ -33,7 +33,7 @@ The following release notes contain updates to [!DNL Adobe Commerce Optimizer], 
 * New features and improvements to [[!DNL Adobe Commerce Optimizer Studio]](overview.md#quick-tour).
 * Updates to the [data ingestion REST API](https://developer.adobe.com/commerce/services/reference/rest/) and [GraphQL API for storefront catalog data retrieval](https://developer.adobe.com/commerce/services/reference/graphql/).
 
-  {{aco-api-updates-and-dropins}}
+{{aco-api-updates-and-dropins}}
 
 ## December 2026
 
@@ -41,8 +41,7 @@ The following release notes contain updates to [!DNL Adobe Commerce Optimizer], 
 
 _December 22, 2026_
 
-![New](../assets/new.svg) **Query product attribute data types**—The Catalog Service GraphQL API for CCDM now includes a `dataType` (`String`) field on the `ProductViewAttribute` type. Use it to choose how to parse and format attribute values. The field returns `UNKNOWN_DATA_TYPE` when type metadata is missing or unknown, so include a fallback in your code. The type is not inferred from the attribute value.
-<!--DATA-7208-->
+![New](../assets/new.svg) **Query product attribute data types**—The Catalog Service GraphQL API for CCDM now includes a `dataType` (`String`) field on the `ProductViewAttribute` type, so storefront consumers can identify an attributes's stored data type and choose how to parse and format its values. The type is not inferred from the attribute value. The field returns `UNKNOWN_DATA_TYPE` when type metadata is missing or unknown, so include a fallback in your code. <!--DATA-7208-->
 
 {{aco-release}}
 
