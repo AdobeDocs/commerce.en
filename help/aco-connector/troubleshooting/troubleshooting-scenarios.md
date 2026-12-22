@@ -47,7 +47,7 @@ This page describes behaviors you may observe when working with the [!DNL Adobe 
 
 **Issue:** The **[!UICONTROL Data Feed Sync Status]** page reports a successful sync, but products, prices, etc. are not appearing as expected in [!DNL Adobe Commerce Optimizer].
 
-**Cause:** A successful feed status means the data was accepted by the ingestion endpoint, not that it has finished propagating through to [!DNL Adobe Commerce Optimizer]. Uncached queries typically reflect updates within 3 minutes. Changes served through a storefront or CDN cache can take up to 20 minutes to appear.
+**Cause:** A successful feed status means the data was accepted by the ingestion endpoint, not that it has finished propagating to [!DNL Adobe Commerce Optimizer]. Uncached queries typically reflect updates within 3 minutes. Changes served through a storefront or CDN cache can take up to 20 minutes to appear.
 
 **Solution:**
 
