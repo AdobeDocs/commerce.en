@@ -41,7 +41,7 @@ The following release notes contain updates to [!DNL Adobe Commerce Optimizer], 
 
 _December 22, 2026_
 
-![New](../assets/new.svg) **New `dataType` field**—Added the optional `String` field `dataType` to `ProductViewAttribute` in Catalog Service GraphQL, so storefront consumers can identify an attribute's stored data type when rendering product attributes. The field returns `UNKNOWN_DATA_TYPE` when type metadata is missing or unknown. The type is not inferred from the attribute value.
+![New](../assets/new.svg) **Query product attribute data types**—Catalog Service GraphQL for CCDM now includes a `dataType` (`String`) field on the `ProductViewAttribute` type. Use it to choose how to parse and format attribute values. The field returns `UNKNOWN_DATA_TYPE` when type metadata is missing or unknown, so include a fallback in your code. The type is not inferred from the attribute value.
 <!--DATA-7208-->
 
 {{aco-release}}
